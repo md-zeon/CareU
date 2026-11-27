@@ -28,7 +28,7 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | 9 | Customer cart and wishlist journey | Phase 1 · Customer journeys | done |
 | 10 | Customer checkout and order confirmation journey | Phase 1 · Customer journeys | in-progress |
 | 11 | Customer account, addresses, orders, and tracking journey | Phase 1 · Customer journeys | done |
-| 12 | Customer support and trust pages journey | Phase 1 · Customer journeys | planned |
+| 12 | Customer support and trust pages journey | Phase 1 · Customer journeys | done |
 | 13 | Seller entry, onboarding, and shop setup journey | Phase 2 · Seller journeys | planned |
 | 14 | Seller dashboard and shop management journey | Phase 2 · Seller journeys | planned |
 | 15 | Seller catalog, listings, and inventory journey | Phase 2 · Seller journeys | planned |
@@ -219,10 +219,17 @@ spec [0011](../specs/0011-customer-account-orders-tracking-journey/index.md) · 
   - [x] Milestone 4: build the tracking view from shipment status events with progress steps, timeline, and the exception alert and support link, then extend the prototype switcher with all account scenarios and the unknown value fallback, satisfies **AC-7**, **AC-8**, **AC-9**, **AC-13**
   - [x] Milestone 5: run the boundary pass over ownership filtering, bilingual strings, Intl dates, integer BDT money, local assets, responsive layout, and the no backend guarantee, satisfies **AC-2**, **AC-10**, **AC-11**, **AC-14**
 
-### 12. Customer support and trust pages journey · needs a decision
+### 12. Customer support and trust pages journey · done
 Prototype help and trust surfaces: contact and FAQ, order linked support entry points, return and policy information, and legal pages (privacy, terms, consent) as navigable content screens.
 **Done when:** a customer can find help, start a support style flow in UI, and read trust and legal pages with consistent navigation and states.
-- [ ] Design it (spec): `/architect customer support and trust pages journey`
+spec [0012](../specs/0012-customer-support-and-trust-pages-journey/index.md) · code in `lib/mock/support/`, `lib/store/support/`, `lib/support/`, `components/support/`, `app/[locale]/(storefront)/support/`, `app/[locale]/(storefront)/policies/[slug]/page.tsx`, `app/sitemap.ts`, `app/robots.ts`, `lib/prototype/config.ts`, `lib/i18n/messages/en.json`, `lib/i18n/messages/bn.json`
+- [x] Design it (spec): `/architect customer support and trust pages journey`
+- [x] Build it: `/develop customer support and trust pages journey`
+  - [x] Milestone 1: add support and policy message namespaces for en and bn, replace the stub footer with grouped links, and create the `lib/mock/support` contract with help and policy fixtures, pending markers, and scenario helpers, satisfies **AC-2**, **AC-4**, **AC-5**, **AC-6**, **AC-11**, **AC-12**, **AC-13**, **AC-17**
+  - [x] Milestone 2: build the public support hub with URL bound search, categories, popular articles, contact card, and policy links, then article detail and policy routes with breadcrumbs and not found states, satisfies **AC-1**, **AC-3**, **AC-4**, **AC-5**, **AC-6**
+  - [x] Milestone 3: replace the tracking and order detail support placeholder with a validated order linked entry and create the versioned support draft store with persona reset, satisfies **AC-1**, **AC-7**, **AC-10**
+  - [x] Milestone 4: build the gated contact intake, case list, and case detail with ownership filtering, status events, retry, and every switcher scenario, satisfies **AC-8**, **AC-9**, **AC-11**, **AC-12**, **AC-13**, **AC-14**
+  - [x] Milestone 5: add metadata base, canonical and language alternates, BreadcrumbList and Organization structured data, sitemap and robots, then run the boundary pass, satisfies **AC-15**, **AC-16**, **AC-17**
 
 ## Phase 2: Seller journeys (UI prototype)
 

@@ -3,7 +3,7 @@
 import { useMemo } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { ArrowLeftIcon, PackageIcon, TruckIcon } from "lucide-react";
+import { ArrowLeftIcon, LifeBuoyIcon, PackageIcon, TruckIcon } from "lucide-react";
 import { formatPrice } from "@/lib/catalog/price";
 import type { Locale } from "@/lib/i18n/routing";
 import {
@@ -32,6 +32,7 @@ function ShipmentCard({
 }) {
   const t = useTranslations("OrderDetail");
   const account = useTranslations("Account");
+  const support = useTranslations("Support");
   return (
     <div className="flex flex-col gap-3 rounded-xl border p-4 sm:flex-row sm:items-center sm:justify-between">
       <div className="min-w-0 space-y-1">
@@ -51,6 +52,16 @@ function ShipmentCard({
         >
           <TruckIcon aria-hidden="true" />
           {t("trackShipment")}
+        </Link>
+        <Link
+          href={withLocale(
+            locale,
+            `/support/contact?order=${encodeURIComponent(shipment.orderNumber)}&shipment=${encodeURIComponent(shipment.shipmentId)}`,
+          )}
+          className={buttonVariants({ variant: "outline", size: "sm" })}
+        >
+          <LifeBuoyIcon aria-hidden="true" />
+          {support("contactAction")}
         </Link>
       </div>
     </div>

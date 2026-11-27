@@ -469,7 +469,7 @@ export function getTracking(
     deliveryException: shipment.status === "delivery_exception",
     trackingNumber: shipment.trackingNumber,
     shopName: shipment.shopName,
-    supportHref: `/${locale}/support`,
+    supportHref: `/${locale}/support/contact?order=${encodeURIComponent(shipment.orderNumber)}&shipment=${encodeURIComponent(shipment.shipmentId)}`,
   });
 }
 

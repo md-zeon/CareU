@@ -12,6 +12,7 @@ import { routing } from "@/lib/i18n/routing";
 import { PrototypeSessionProvider } from "@/lib/prototype/session";
 import { SharedPrototypeStoreProvider } from "@/lib/store/shared/provider";
 import { AccountStoreProvider } from "@/lib/store/account/provider";
+import { SupportStoreProvider } from "@/lib/store/support/provider";
 import { PrototypeChrome } from "@/components/prototype/PrototypeChrome";
 
 const inter = Inter({
@@ -35,6 +36,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Metadata");
 
   return {
+    metadataBase: new URL("https://careu.bd"),
     title: {
       default: t("title"),
       template: `%s | ${t("title")}`,
@@ -65,6 +67,7 @@ export default async function LocaleLayout({ children }: LocaleLayoutProps) {
     Orders?: AbstractIntlMessages;
     OrderDetail?: AbstractIntlMessages;
     Tracking?: AbstractIntlMessages;
+    Support?: AbstractIntlMessages;
   };
   const clientMessages = {
     PrototypeAccess: messages.PrototypeAccess ?? {},
@@ -77,6 +80,7 @@ export default async function LocaleLayout({ children }: LocaleLayoutProps) {
     Orders: messages.Orders ?? {},
     OrderDetail: messages.OrderDetail ?? {},
     Tracking: messages.Tracking ?? {},
+    Support: messages.Support ?? {},
   };
 
   return (
@@ -89,8 +93,10 @@ export default async function LocaleLayout({ children }: LocaleLayoutProps) {
           <PrototypeSessionProvider>
             <SharedPrototypeStoreProvider>
               <AccountStoreProvider>
-                {children}
-                <PrototypeChrome />
+                <SupportStoreProvider>
+                  {children}
+                  <PrototypeChrome />
+                </SupportStoreProvider>
               </AccountStoreProvider>
             </SharedPrototypeStoreProvider>
           </PrototypeSessionProvider>
