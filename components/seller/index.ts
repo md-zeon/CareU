@@ -8,3 +8,8 @@ export { SellerDashboardView } from "./SellerDashboardView";
 export { SellerProfileView } from "./SellerProfileView";
 export { SellerStaffView } from "./SellerStaffView";
 export { SellerShopStatusView } from "./SellerShopStatusView";
+export { SellerListingListView } from "./catalog/SellerListingListView";
+export { SellerListingDetailView } from "./catalog/SellerListingDetailView";
+export { SellerListingCreateView } from "./catalog/SellerListingCreateView";
+export { SellerInventoryListView } from "./catalog/SellerInventoryListView";
+export { SellerInventoryDetailView } from "./catalog/SellerInventoryDetailView";

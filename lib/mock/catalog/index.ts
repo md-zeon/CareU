@@ -1,7 +1,9 @@
 import type { ScenarioOptions, ScenarioResult } from "../types";
 import { l, scenarioError, withScenario } from "../types";
+import { listingMatchesStatus, type SellerListingOptions } from "../seller/scenarios";
 import type {
   MockBrand,
+  MockCatalogOptions,
   MockCategory,
   MockListing,
   MockMenuCategory,
@@ -10,6 +12,7 @@ import type {
 } from "./types";
 
 export * from "./types";
+export * from "./media";
 
 export const mockCategories: MockCategory[] = [
   { id: "cat-mobile", slug: "mobile-phones-accessories", name: l("Mobile & Accessories", "মোবাইল ও আনুষাঙ্গিক"), parentId: null, image: "/products/product-1.svg", sortOrder: 1, description: l("Phones, chargers, and everyday accessories.", "ফোন, চার্জার এবং দৈনন্দিন আনুষাঙ্গিক।") },
@@ -53,6 +56,8 @@ export const mockProducts: MockProduct[] = [
       { label: l("Battery", "ব্যাটারি"), value: l("5000 mAh", "৫০০০ mAh") },
       { label: l("Warranty", "ওয়ারেন্টি"), value: l("1 year service warranty (prototype info)", "১ বছর সার্ভিস ওয়ারেন্টি (প্রোটোটাইপ তথ্য)") },
     ],
+    attributeSummary: l("Storage and colour are the main variants", "স্টোরেজ ও রঙ প্রধান ভ্যারিয়েন্ট"),
+    claimLabel: l("5G ready", "৫জি প্রস্তুত"),
     frequentlyBoughtTogetherProductIds: ["prod-fast-charger", "prod-cleanser"],
   },
   {
@@ -135,6 +140,8 @@ export const mockProducts: MockProduct[] = [
       { label: l("Fit", "ফিট"), value: l("Regular fit", "রেগুলার ফিট") },
       { label: l("Care", "যত্ন"), value: l("Machine wash cold (prototype info)", "ঠান্ডা পানিতে মেশিন ওয়াশ (প্রোটোটাইপ তথ্য)") },
     ],
+    attributeSummary: l("Size is the main variant", "সাইজ প্রধান ভ্যারিয়েন্ট"),
+    claimLabel: l("Breathable cotton", "শ্বাসপ্রশ্বাসযোগ্য কটন"),
     frequentlyBoughtTogetherProductIds: ["prod-cookware"],
   },
   {
@@ -208,8 +215,11 @@ export const mockListings: MockListing[] = [
   { id: "list-vivo-y28-caru", shopId: "shop-caru", productId: "prod-vivo-y28", variantId: "var-vivo-y28-128", status: "active", moderationState: "approved", priceBdt: 2699900, compareAtPriceBdt: 2999900, visible: true },
   { id: "list-charger-caru", shopId: "shop-caru", productId: "prod-fast-charger", variantId: "var-charger-white", status: "active", moderationState: "approved", priceBdt: 149900, visible: true },
   { id: "list-laptop-caru", shopId: "shop-caru", productId: "prod-laptop", variantId: "var-laptop-8", status: "active", moderationState: "approved", priceBdt: 7299900, compareAtPriceBdt: 7999900, visible: true },
-  { id: "list-shirt-urban", shopId: "shop-urban", productId: "prod-cotton-shirt", variantId: "var-shirt-m", status: "pending", moderationState: "pending_review", priceBdt: 129000, compareAtPriceBdt: 159000, visible: false },
+  { id: "list-shirt-urban", shopId: "shop-urban", productId: "prod-cotton-shirt", variantId: "var-shirt-m", status: "pending", moderationState: "pending_review", priceBdt: 129000, compareAtPriceBdt: 159000, visible: false, moderationNote: l("Untrusted seller listing awaiting CareU review", "অবিশ্বস্ত বিক্রেতার তালিকা কেয়ারইউ পর্যালোচনার অপেক্ষায়") },
+  { id: "list-shirt-urban-l", shopId: "shop-urban", productId: "prod-cotton-shirt", variantId: "var-shirt-l", status: "paused", moderationState: "approved", priceBdt: 129000, visible: false, moderationNote: l("Seller paused this listing, so new sales are stopped", "বিক্রেতা এই তালিকা থামিয়েছেন, নতুন বিক্রি বন্ধ") },
+  { id: "list-shirt-urban-rejected", shopId: "shop-urban", productId: "prod-cotton-shirt", status: "rejected", moderationState: "rejected", priceBdt: 129000, visible: false, moderationNote: l("Correction requested before this listing can be reviewed again", "আবার পর্যালোচনার আগে সংশোধন প্রয়োজন") },
   { id: "list-cookware-home", shopId: "shop-homecraft", productId: "prod-cookware", variantId: "var-cookware-6", status: "active", moderationState: "approved", priceBdt: 349900, compareAtPriceBdt: 429900, visible: true },
+  { id: "list-cookware-home-pending", shopId: "shop-homecraft", productId: "prod-cookware", variantId: "var-cookware-6", status: "pending", moderationState: "pending_review", priceBdt: 349900, visible: false, moderationNote: l("Sensitive edit awaiting review", "সংবেদনশীল সম্পাদনা পর্যালোচনার অপেক্ষায়") },
   { id: "list-cleanser-caru", shopId: "shop-caru", productId: "prod-cleanser", variantId: "var-cleanser-150", status: "active", moderationState: "approved", priceBdt: 59000, visible: true },
 ];
 
@@ -297,4 +307,34 @@ export function getMockVariants(options?: ScenarioOptions): ScenarioResult<MockP
 }
 export function getMockListings(options?: ScenarioOptions): ScenarioResult<MockListing[]> {
   return withScenario(mockListings, { ...options, emptyData: [] });
+}
+
+/** Shop scope always comes from trusted persona config in the caller, never the route. */
+export function getMockSellerListings(shopId: string, options?: SellerListingOptions): ScenarioResult<MockListing[]> {
+  const scoped = mockListings.filter(
+    (listing) => listing.shopId === shopId && listingMatchesStatus(listing, options?.status),
+  );
+  return withScenario(scoped, { ...options, emptyData: [] });
+}
+
+export function getMockSellerListingById(
+  id: string,
+  options?: ScenarioOptions,
+): ScenarioResult<MockListing | null> {
+  const listing = mockListings.find((item) => item.id === id) ?? null;
+  return withScenario(listing, { ...options, emptyData: null });
+}
+
+export function getMockCatalogOptions(): MockCatalogOptions {
+  return {
+    categories: mockCategories.map((category) => ({ id: category.id, label: category.name })),
+    brands: mockBrands.map((brand) => ({ id: brand.id, label: brand.name })),
+    attributeKeys: [
+      { id: "storage", label: l("Storage", "স্টোরেজ") },
+      { id: "colour", label: l("Colour", "রঙ") },
+      { id: "size", label: l("Size", "সাইজ") },
+      { id: "material", label: l("Material", "উপাদান") },
+    ],
+    noBrandId: "brand-none",
+  };
 }

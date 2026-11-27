@@ -45,6 +45,8 @@ export function SellerShell({ locale, children }: { locale: Locale; children: Re
         ]
       : []),
     { key: "nav.dashboard", href: "/seller/dashboard", exact: false },
+    { key: "nav.listings", href: "/seller/listings", exact: false },
+    { key: "nav.inventory", href: "/seller/inventory", exact: false },
     { key: "nav.profile", href: "/seller/profile", exact: false },
     { key: "nav.staff", href: "/seller/staff", exact: false },
     { key: "nav.shopStatus", href: "/seller/shop-status", exact: false },

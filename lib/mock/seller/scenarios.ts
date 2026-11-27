@@ -1,4 +1,5 @@
-import { DEFAULT_SCENARIO, type MockScenario } from "../types.ts";
+import type { MockListing } from "../catalog/types.ts";
+import { DEFAULT_SCENARIO, type MockScenario, type ScenarioOptions } from "../types.ts";
 
 export const SELLER_SCENARIOS: readonly MockScenario[] = [
   "default",
@@ -51,6 +52,40 @@ export type SellerSetupScenario = (typeof SELLER_SETUP_SCENARIOS)[number];
 
 export const SELLER_SHOP_STATUSES = ["active", "paused", "suspended"] as const;
 export type SellerShopStatusView = (typeof SELLER_SHOP_STATUSES)[number];
+
+/** `all` is a filter choice, not a listing state. */
+export const SELLER_LISTING_STATUSES = ["all", "active", "pending", "approved", "rejected", "paused"] as const;
+export type SellerListingStatusView = (typeof SELLER_LISTING_STATUSES)[number];
+export type SellerListingOptions = ScenarioOptions & { status?: SellerListingStatusView };
+
+export const SELLER_INVENTORY_VIEWS = ["all", "available", "reserved", "low_stock"] as const;
+export type SellerInventoryView = (typeof SELLER_INVENTORY_VIEWS)[number];
+export type SellerInventoryOptions = ScenarioOptions & { view?: SellerInventoryView };
+
+/** Unknown listing and inventory filters fall back to the unfiltered view. */
+export function getSellerListingStatus(raw?: string | string[] | null): SellerListingStatusView {
+  const value = firstValue(raw);
+  return SELLER_LISTING_STATUSES.includes(value as SellerListingStatusView)
+    ? (value as SellerListingStatusView)
+    : "all";
+}
+
+export function getSellerInventoryView(raw?: string | string[] | null): SellerInventoryView {
+  const value = firstValue(raw);
+  return SELLER_INVENTORY_VIEWS.includes(value as SellerInventoryView) ? (value as SellerInventoryView) : "all";
+}
+
+/** Approval, pending review, rejection, and pause are represented by existing fixture fields. */
+export function listingMatchesStatus(
+  listing: Pick<MockListing, "status" | "moderationState">,
+  status: SellerListingStatusView | undefined,
+): boolean {
+  if (!status || status === "all") return true;
+  if (status === "pending") return listing.moderationState === "pending_review";
+  if (status === "approved") return listing.moderationState === "approved" && listing.status !== "paused";
+  if (status === "rejected") return listing.moderationState === "rejected";
+  return listing.status === status;
+}
 
 /** Unknown application scenario values fall back to the default view. */
 export function getSellerApplicationScenario(raw?: string | string[] | null): SellerApplicationScenario {

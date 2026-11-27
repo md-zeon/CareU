@@ -104,10 +104,10 @@ None.
 
 Build approach: **Facade**. Lead with list and detail screens, then add the editor and stock simulation.
 
-1. Add listing, media placeholder, catalog option, and inventory getters plus the versioned listing store with persona reset, satisfies **AC-1**, **AC-2**, **AC-4**.
-2. Build listing list and detail screens with status, moderation, and first party labels, satisfies **AC-1**, **AC-5**.
-3. Build product and variant editors with validation, integer BDT pricing, and media placeholders, satisfies **AC-2**, **AC-3**, **AC-6**.
-4. Build inventory views and simulated adjustments, then run the scenario, bilingual, noindex, and switcher shortcut pass, satisfies **AC-4**, **AC-5**, **AC-6**.
+1. [x] Add listing, media placeholder, catalog option, and inventory getters plus the versioned listing store with persona reset, satisfies **AC-1**, **AC-2**, **AC-4**.
+2. [x] Build listing list and detail screens with status, moderation, and first party labels, satisfies **AC-1**, **AC-5**.
+3. [x] Build product and variant editors with validation, integer BDT pricing, and media placeholders, satisfies **AC-2**, **AC-3**, **AC-6**.
+4. [x] Build inventory views and simulated adjustments, then run the scenario, bilingual, noindex, and switcher shortcut pass, satisfies **AC-4**, **AC-5**, **AC-6**.
 
 ## Consequences
 
@@ -118,6 +118,6 @@ Build approach: **Facade**. Lead with list and detail screens, then add the edit
 ## Follow-up
 
 1. [ ] Confirm the final category attribute schema before backend wiring.
-2. [ ] Register every listing and inventory scenario in `prototypeJourneyShortcuts`.
+2. [x] Register every listing and inventory scenario in `prototypeJourneyShortcuts`.
 
 Inline rationale: the customer catalogue already has stable product and variant fixtures, so seller screens extend those contracts rather than inventing a parallel catalogue.

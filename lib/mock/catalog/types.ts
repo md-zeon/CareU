@@ -32,6 +32,9 @@ export type MockProduct = {
   highlights?: LocalizedText[];
   specifications?: { label: LocalizedText; value: LocalizedText }[];
   frequentlyBoughtTogetherProductIds?: string[];
+  /** Representative attribute and claim copy for the seller editor prototype. */
+  attributeSummary?: LocalizedText;
+  claimLabel?: LocalizedText;
 };
 
 export type MockProductVariant = {
@@ -56,6 +59,33 @@ export type MockListing = {
   priceBdt: number;
   compareAtPriceBdt?: number;
   visible: boolean;
+  /** Representative review note. It is not a recorded moderation decision. */
+  moderationNote?: LocalizedText;
+};
+
+export type MockMediaSlot = "primary" | "gallery" | "detail";
+
+/** A media tile with no file reference. Uploads and signed links are out of scope. */
+export type MockMediaPlaceholder = {
+  id: string;
+  productId: string;
+  slot: MockMediaSlot;
+  label: LocalizedText;
+  altText: LocalizedText;
+  placeholderOnly: true;
+};
+
+export type MockCatalogOption = {
+  id: string;
+  label: LocalizedText;
+};
+
+/** Field options for the seller catalogue editor, with a safe no brand choice. */
+export type MockCatalogOptions = {
+  categories: MockCatalogOption[];
+  brands: MockCatalogOption[];
+  attributeKeys: MockCatalogOption[];
+  noBrandId: string;
 };
 
 export type MockMenuColumn = {

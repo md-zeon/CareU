@@ -261,10 +261,10 @@ Prototype listing and inventory management screens: create and edit products and
 **Done when:** a mock seller or CareU shop user can move through listing and inventory screens with believable data, validation style feedback, and all key states.
 spec [0013](../specs/0013-seller-journeys/index.md)
 - [x] Design it (spec): `/architect seller catalog, listings, and inventory journey`
-- [ ] Build it: `/develop seller catalog, listings, and inventory journey`
-  - [ ] Milestone 1: add listing, media placeholder, catalog option, and inventory getters plus the versioned listing store, satisfies **AC-1**, **AC-2**, **AC-4**
-  - [ ] Milestone 2: build listing list and detail screens and product and variant editors with validation, integer BDT pricing, media placeholders, and moderation labels, satisfies **AC-1**, **AC-2**, **AC-3**, **AC-5**
-  - [ ] Milestone 3: build inventory views and simulated adjustments, then run the scenario, bilingual, noindex, and switcher shortcut pass, satisfies **AC-4**, **AC-5**, **AC-6**
+- [x] Build it: `/develop seller catalog, listings, and inventory journey`
+  - [x] Milestone 1: add listing, media placeholder, catalog option, and inventory getters plus the versioned listing store, satisfies **AC-1**, **AC-2**, **AC-4**
+  - [x] Milestone 2: build listing list and detail screens and product and variant editors with validation, integer BDT pricing, media placeholders, and moderation labels, satisfies **AC-1**, **AC-2**, **AC-3**, **AC-5**
+  - [x] Milestone 3: build inventory views and simulated adjustments, then run the scenario, bilingual, noindex, and switcher shortcut pass, satisfies **AC-4**, **AC-5**, **AC-6**
 
 ### 16. Seller orders, fulfillment, and delivery journey · in-progress
 Prototype seller order management: order and shipment lists, detail views, fulfillment status steps, delivery and tracking fields, and proof of delivery capture views as UI only mock flows.
