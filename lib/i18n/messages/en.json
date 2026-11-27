@@ -838,7 +838,8 @@
       "inventory": "Inventory",
       "profile": "Shop profile",
       "staff": "Shop staff",
-      "shopStatus": "Shop status"
+      "shopStatus": "Shop status",
+      "orders": "Orders"
     },
     "roles": {
       "owner": "Shop owner",
@@ -1255,6 +1256,236 @@
       "readOnlyNote": "Your role can view this stock line but cannot simulate adjustments.",
       "noWriteNote": "This adjustment changes only a browser draft. No stock decrement, reservation, or real write happens."
     },
+    "orders": {
+      "eyebrow": "Seller orders",
+      "title": "Orders and shipments",
+      "intro": "Review this shop's shipments, order snapshots, and separate payment status. Filter by fulfillment state; nothing here changes a real order.",
+      "scopeNote": "A multi-seller order appears as one row per shop. You only see this shop's shipment.",
+      "filtersTitle": "Filter by fulfillment status",
+      "filterLabels": {
+        "all": "All",
+        "pending": "Pending",
+        "packed": "Packed",
+        "shipped": "Shipped",
+        "out_for_delivery": "Out for delivery",
+        "delivered": "Delivered",
+        "cancelled": "Cancelled",
+        "returned": "Returned"
+      },
+      "statusLabels": {
+        "pending": "Pending",
+        "packed": "Packed",
+        "shipped": "Shipped",
+        "out_for_delivery": "Out for delivery",
+        "delivered": "Delivered",
+        "cancelled": "Cancelled",
+        "returned": "Returned"
+      },
+      "paymentLabels": {
+        "pending": "Pending",
+        "authorized": "Authorized",
+        "paid": "Paid",
+        "failed": "Failed",
+        "refunded": "Refunded",
+        "none": "Not available"
+      },
+      "codLabels": {
+        "pending": "Pending",
+        "collected": "Collected",
+        "remitted": "Remitted",
+        "reconciled": "Reconciled",
+        "discrepancy": "Discrepancy",
+        "none": "Not applicable"
+      },
+      "deliveryLabels": {
+        "seller": "Seller managed",
+        "careu": "CareU managed"
+      },
+      "listTitle": "Shipments in this shop",
+      "shipmentColumn": "Shipment",
+      "orderColumn": "Order",
+      "placedAtColumn": "Placed",
+      "fulfillmentColumn": "Fulfillment",
+      "paymentColumn": "Payment",
+      "codColumn": "COD status",
+      "deliveryFeeColumn": "Delivery fee",
+      "actionColumn": "Action",
+      "viewShipment": "Open shipment",
+      "countLabel": "shipments shown",
+      "successTitle": "Shipment view ready",
+      "successMessage": "These are representative records for the active shop.",
+      "noCodNote": "COD status is shown only where a collection record exists. CareU owns collection and reconciliation.",
+      "detailEyebrow": "Shipment detail",
+      "detailTitle": "Shipment and order snapshot",
+      "detailIntro": "Follow one shop shipment from order snapshot through fulfillment and delivery. Payment and COD status stay separate.",
+      "backToList": "Back to orders",
+      "tabs": {
+        "overview": "Overview",
+        "fulfillment": "Fulfillment",
+        "delivery": "Delivery",
+        "proof": "Proof",
+        "cod": "COD",
+        "partial": "Partial actions"
+      },
+      "overallStatusLabels": {
+        "pending": "Pending",
+        "confirmed": "Confirmed",
+        "partially_fulfilled": "Partially fulfilled",
+        "delivered": "Delivered",
+        "cancelled": "Cancelled"
+      },
+      "paymentMethods": {
+        "cod": "Cash on delivery",
+        "online": "Online payment"
+      },
+      "contextTitle": "Order context",
+      "shipmentLabel": "Shipment",
+      "orderNumberLabel": "Order number",
+      "placedAtLabel": "Placed",
+      "orderStatusLabel": "Order status",
+      "paymentStatusLabel": "Payment status",
+      "fulfillmentStatusLabel": "Fulfillment status",
+      "paymentReferenceLabel": "Payment reference",
+      "itemsTitle": "Order line snapshots",
+      "quantityLabel": "Quantity",
+      "unitPriceLabel": "Unit price",
+      "lineTotalLabel": "Line total",
+      "historyTitle": "Status history",
+      "noHistory": "No status history recorded.",
+      "snapshotNote": "Lines, prices, and totals are historical snapshots and are never recalculated here."
+    },
+    "fulfillment": {
+      "eyebrow": "Fulfillment simulation",
+      "title": "Fulfillment steps",
+      "intro": "Advance a local step or preview any state. No stock, order, or payment record changes.",
+      "currentLabel": "Simulated status",
+      "fixtureLabel": "Fixture status",
+      "stepLabels": {
+        "pending": "Pending",
+        "packed": "Packed",
+        "shipped": "Shipped",
+        "out_for_delivery": "Out for delivery",
+        "delivered": "Delivered",
+        "cancelled": "Cancelled",
+        "returned": "Returned"
+      },
+      "advanceAction": "Advance to",
+      "previewLabel": "Preview a state",
+      "previewNote": "Preview changes only this screen. It is not stored and does not grant a new status.",
+      "historyTitle": "Status history",
+      "noHistory": "No simulated history yet.",
+      "terminalNote": "This state is terminal in the mock view. No further step is simulated.",
+      "advanceSuccessTitle": "Step simulated",
+      "advanceSuccessMessage": "The mock status and history updated in this browser only.",
+      "forbiddenMessage": "This shipment belongs to another shop view. Switch back to continue.",
+      "notFoundMessage": "That shipment is not available in this shop scope.",
+      "invalidStepMessage": "Choose a valid fulfillment step.",
+      "terminalStepMessage": "This shipment is already in a terminal state.",
+      "invalidAssigneeMessage": "Choose a valid delivery assignee.",
+      "notCareUManagedMessage": "Only CareU managed shipments can be assigned here.",
+      "next": {
+        "packed": "Pack order",
+        "shipped": "Mark shipped",
+        "out_for_delivery": "Start out for delivery",
+        "delivered": "Mark delivered",
+        "cancelled": "Cancel shipment",
+        "returned": "Mark returned"
+      }
+    },
+    "delivery": {
+      "eyebrow": "Delivery view",
+      "title": "Delivery and assignment",
+      "intro": "Review how this shipment is delivered. CareU managed shipments allow a manual mock assignment only; no courier API is called.",
+      "managementLabel": "Delivery managed by",
+      "trackingLabel": "Tracking reference",
+      "noTracking": "No tracking reference in this view",
+      "noDestination": "No destination label in this view",
+      "destinationLabel": "Destination",
+      "assignmentTitle": "Assignment view",
+      "noAssignment": "No assignment recorded for this shipment.",
+      "unassignedLabel": "Unassigned",
+      "assignStaff": "Assign staff",
+      "assignCourier": "Assign courier",
+      "assigning": "Recording assignment",
+      "scheduledLabel": "Scheduled",
+      "updatedLabel": "Updated",
+      "localAssignmentNote": "Manual assignment is local only. No courier or staff system was contacted.",
+      "sellerManagedNote": "This seller managed shipment has no CareU assignment control.",
+      "assignedTitle": "Mock assignment recorded",
+      "assignedMessage": "The assignee label is stored in this browser only.",
+      "statusLabels": {
+        "unassigned": "Unassigned",
+        "assigned": "Assigned",
+        "picked_up": "Picked up",
+        "completed": "Completed"
+      }
+    },
+    "proof": {
+      "eyebrow": "Proof of delivery",
+      "title": "Proof capture view",
+      "intro": "Sample proof fields for this shipment. There is no upload, file URL, or signed link.",
+      "recipientLabel": "Recipient name",
+      "recipientHelp": "Name of the person who received the shipment.",
+      "confirmationLabel": "Delivery confirmed",
+      "photoLabel": "Photo placeholder",
+      "signatureLabel": "Signature placeholder",
+      "placeholderNote": "Placeholder only. No file is uploaded or stored.",
+      "timestampLabel": "Recorded at",
+      "identityLabel": "Confirmed by",
+      "unknownIdentity": "No assignee in this mock view",
+      "saveAction": "Save mock proof",
+      "saving": "Saving mock proof",
+      "savedTitle": "Mock proof saved",
+      "savedMessage": "The proof draft is stored in this browser only.",
+      "emptyDraft": "No mock proof captured yet.",
+      "noUploadNote": "This screen never collects a real file or creates a signed link.",
+      "confirmationRequired": "Confirm delivery before saving."
+    },
+    "cod": {
+      "eyebrow": "Cash on delivery",
+      "title": "COD status, CareU owned",
+      "intro": "Sellers see collection status only. CareU collects, remits, reconciles, investigates discrepancies, and coordinates refunds.",
+      "ownershipTitle": "CareU owns the full COD workflow",
+      "ownershipBody": "No seller collection, remittance, or reconciliation action appears here.",
+      "currentLabel": "Collection status",
+      "amountLabel": "COD amount",
+      "notesLabel": "CareU note",
+      "statusLabels": {
+        "pending": "Pending collection",
+        "collected": "Collected by CareU",
+        "remitted": "Remitted to payout batch",
+        "reconciled": "Reconciled",
+        "discrepancy": "Discrepancy under review"
+      },
+      "statusPreviewLabel": "Preview a collection state",
+      "statusPreviewNote": "This read-only preview changes no collection record.",
+      "collectionTitle": "Collection records",
+      "noCollection": "No COD collection record for this shipment.",
+      "pendingPolicyTitle": "Values still unconfirmed",
+      "pendingPolicyBody": "Return shipping cost, refund limits, and payout timing are not decided in this prototype.",
+      "returnNote": "Return and refund status is shown for context only; no money moves here."
+    },
+    "partial": {
+      "eyebrow": "Partial actions",
+      "title": "Partial fulfillment, cancellation, return and refund",
+      "intro": "These are capability views. Eligibility, deadlines, shipping cost, and refund limits are pending policy and never invented here.",
+      "actionLabels": {
+        "fulfillment": "Partial fulfillment",
+        "cancellation": "Partial cancellation",
+        "return": "Partial return",
+        "refund": "Partial refund"
+      },
+      "actionBodies": {
+        "fulfillment": "Some items in this shipment can be fulfilled while others stay open. No item state changes here.",
+        "cancellation": "Some items can be cancelled without cancelling the whole shipment. No cancellation is applied here.",
+        "return": "Some delivered items can be returned. The return window and cost responsibility are not confirmed.",
+        "refund": "A partial refund can be reviewed by CareU. Refund limits and COD payout methods are not confirmed."
+      },
+      "policyBadge": "Policy pending",
+      "policyNote": "No policy value is confirmed in this prototype. CareU review is required before backend wiring.",
+      "readOnlyBadge": "Read only",
+      "scopeNote": "The view stays inside this shipment and shop scope."
+    },
     "states": {
       "emptyTitle": "Nothing to show yet",
       "emptyMessage": "This preview has no records for the selected scenario.",
@@ -1310,7 +1541,9 @@
       "catalogProductKindInvalid": "Choose a simple or variant based product type.",
       "catalogReviewStateInvalid": "Choose a review state.",
       "stockDeltaRequired": "Enter a stock adjustment quantity.",
-      "stockDeltaPattern": "Quantity must be a positive or negative whole number."
+      "stockDeltaPattern": "Quantity must be a positive or negative whole number.",
+      "fulfillmentRecipientRequired": "Enter the recipient name, 2 to 80 characters.",
+      "fulfillmentConfirmationRequired": "Confirm delivery before saving."
     }
   }
 }

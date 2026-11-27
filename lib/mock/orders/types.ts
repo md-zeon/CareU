@@ -13,15 +13,37 @@ export type MockOrder = {
   currency: "BDT";
 };
 
+export type MockShipmentStatus = "pending" | "packed" | "shipped" | "out_for_delivery" | "delivered" | "cancelled" | "returned";
+
 export type MockShipment = {
   id: string;
   orderId: string;
   shopId: string;
-  status: "pending" | "packed" | "shipped" | "out_for_delivery" | "delivered" | "cancelled" | "returned";
+  status: MockShipmentStatus;
   trackingCode?: string;
   deliveryFeeBdt: number;
   proofOfDeliveryRef?: string;
   statusHistory: { status: string; at: string; note?: LocalizedText }[];
+  /** Seller managed or CareU managed delivery. Missing means seller managed. */
+  deliveryManagedBy?: "seller" | "careu";
+  destinationLabel?: LocalizedText;
+};
+
+/** One shipment joined to its order context for a seller side list. */
+export type MockSellerShipmentRow = {
+  shipment: MockShipment;
+  order: MockOrder;
+  paymentStatus: MockPayment["status"] | null;
+  codCollectionStatus: MockCodView["collectionStatus"] | null;
+};
+
+/** Everything a seller sees for one shipment, with snapshots kept as fixtures. */
+export type MockSellerShipmentDetail = {
+  shipment: MockShipment;
+  order: MockOrder;
+  items: MockOrderItem[];
+  payment: MockPayment | null;
+  codViews: MockCodView[];
 };
 
 export type MockOrderItem = {

@@ -62,6 +62,73 @@ export const SELLER_INVENTORY_VIEWS = ["all", "available", "reserved", "low_stoc
 export type SellerInventoryView = (typeof SELLER_INVENTORY_VIEWS)[number];
 export type SellerInventoryOptions = ScenarioOptions & { view?: SellerInventoryView };
 
+/** `all` is a filter choice, not a shipment state. */
+export const SELLER_SHIPMENT_STATUSES = [
+  "all",
+  "pending",
+  "packed",
+  "shipped",
+  "out_for_delivery",
+  "delivered",
+  "cancelled",
+  "returned",
+] as const;
+export type SellerShipmentStatusView = (typeof SELLER_SHIPMENT_STATUSES)[number];
+export type SellerShipmentOptions = ScenarioOptions & { status?: SellerShipmentStatusView };
+
+/** Unknown shipment filters fall back to the unfiltered view. */
+export function getSellerShipmentStatus(raw?: string | string[] | null): SellerShipmentStatusView {
+  const value = firstValue(raw);
+  return SELLER_SHIPMENT_STATUSES.includes(value as SellerShipmentStatusView)
+    ? (value as SellerShipmentStatusView)
+    : "all";
+}
+
+export const SELLER_SHIPMENT_VIEWS = ["overview", "fulfillment", "delivery", "proof", "cod", "partial"] as const;
+export type SellerShipmentView = (typeof SELLER_SHIPMENT_VIEWS)[number];
+
+/** Deep links to each shipment panel fall back to the overview. */
+export function getSellerShipmentView(raw?: string | string[] | null): SellerShipmentView {
+  const value = firstValue(raw);
+  return SELLER_SHIPMENT_VIEWS.includes(value as SellerShipmentView)
+    ? (value as SellerShipmentView)
+    : "overview";
+}
+
+export const SELLER_COD_STATUSES = [
+  "pending",
+  "collected",
+  "remitted",
+  "reconciled",
+  "discrepancy",
+] as const;
+export type SellerCodStatusView = (typeof SELLER_COD_STATUSES)[number];
+
+/** COD status previews are read only and never change a collection record. */
+export function getSellerCodStatus(
+  raw?: string | string[] | null,
+  fallback: SellerCodStatusView = "pending",
+): SellerCodStatusView {
+  const value = firstValue(raw);
+  return SELLER_COD_STATUSES.includes(value as SellerCodStatusView)
+    ? (value as SellerCodStatusView)
+    : fallback;
+}
+
+export const SELLER_PARTIAL_ACTIONS = ["fulfillment", "cancellation", "return", "refund"] as const;
+export type SellerPartialActionView = (typeof SELLER_PARTIAL_ACTIONS)[number];
+
+/** Unknown partial action views fall back to the fulfillment capability card. */
+export function getSellerPartialAction(
+  raw?: string | string[] | null,
+  fallback: SellerPartialActionView = "fulfillment",
+): SellerPartialActionView {
+  const value = firstValue(raw);
+  return SELLER_PARTIAL_ACTIONS.includes(value as SellerPartialActionView)
+    ? (value as SellerPartialActionView)
+    : fallback;
+}
+
 /** Unknown listing and inventory filters fall back to the unfiltered view. */
 export function getSellerListingStatus(raw?: string | string[] | null): SellerListingStatusView {
   const value = firstValue(raw);

@@ -104,10 +104,10 @@ None.
 
 Build approach: **Facade**. Lead with lists and detail, then add simulated fulfillment and delivery views.
 
-1. Add shipment, order context, delivery assignment, and cash on delivery getters plus the versioned fulfillment store, satisfies **AC-1**, **AC-2**.
-2. Build shipment lists and detail screens with snapshots, status history, and separate payment status, satisfies **AC-1**, **AC-2**, **AC-3**.
-3. Build fulfillment step views, partial action views, and delivery assignment screens, satisfies **AC-3**, **AC-4**.
-4. Build proof of delivery placeholders and cash on delivery status views, then run the scenario, bilingual, noindex, and switcher shortcut pass, satisfies **AC-5**, **AC-6**.
+1. [x] Add shipment, order context, delivery assignment, and cash on delivery getters plus the versioned fulfillment store, satisfies **AC-1**, **AC-2**.
+2. [x] Build shipment lists and detail screens with snapshots, status history, and separate payment status, satisfies **AC-1**, **AC-2**, **AC-3**.
+3. [x] Build fulfillment step views, partial action views, and delivery assignment screens, satisfies **AC-3**, **AC-4**.
+4. [x] Build proof of delivery placeholders and cash on delivery status views, then run the scenario, bilingual, noindex, and switcher shortcut pass, satisfies **AC-5**, **AC-6**.
 
 ## Consequences
 
@@ -118,6 +118,6 @@ Build approach: **Facade**. Lead with lists and detail, then add simulated fulfi
 ## Follow-up
 
 1. [ ] Confirm the final return and refund policy details before backend wiring.
-2. [ ] Register every order, delivery, and cash on delivery scenario in `prototypeJourneyShortcuts`.
+2. [x] Register every order, delivery, and cash on delivery scenario in `prototypeJourneyShortcuts`.
 
 Inline rationale: the order and shipment fixtures already carry the required snapshots and status separation, so this journey is a seller side view over accepted records.

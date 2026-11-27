@@ -271,10 +271,10 @@ Prototype seller order management: order and shipment lists, detail views, fulfi
 **Done when:** a mock seller can review orders, progress shipment states, and view delivery details through complete UI flows.
 spec [0013](../specs/0013-seller-journeys/index.md)
 - [x] Design it (spec): `/architect seller orders, fulfillment, and delivery journey`
-- [ ] Build it: `/develop seller orders, fulfillment, and delivery journey`
-  - [ ] Milestone 1: add shipment, order context, delivery assignment, and cash on delivery getters plus the versioned fulfillment store, satisfies **AC-1**, **AC-2**
-  - [ ] Milestone 2: build shipment lists and detail with snapshots, status history, separate payment status, fulfillment steps, and partial action views, satisfies **AC-1**, **AC-2**, **AC-3**
-  - [ ] Milestone 3: build delivery assignment, proof of delivery placeholders, and cash on delivery status views, then run the scenario, bilingual, noindex, and switcher shortcut pass, satisfies **AC-4**, **AC-5**, **AC-6**
+- [x] Build it: `/develop seller orders, fulfillment, and delivery journey`
+  - [x] Milestone 1: add shipment, order context, delivery assignment, and cash on delivery getters plus the versioned fulfillment store, satisfies **AC-1**, **AC-2**
+  - [x] Milestone 2: build shipment lists and detail with snapshots, status history, separate payment status, fulfillment steps, and partial action views, satisfies **AC-1**, **AC-2**, **AC-3**
+  - [x] Milestone 3: build delivery assignment, proof of delivery placeholders, and cash on delivery status views, then run the scenario, bilingual, noindex, and switcher shortcut pass, satisfies **AC-4**, **AC-5**, **AC-6**
 
 ### 17. Seller earnings, payouts, and support journey · in-progress
 Prototype seller facing money and help views: commission and balance summaries, payout history, COD related status views, and support or dispute entry points, clearly separated from CareU first party treatment in labels and mock data.

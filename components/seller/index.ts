@@ -13,3 +13,5 @@ export { SellerListingDetailView } from "./catalog/SellerListingDetailView";
 export { SellerListingCreateView } from "./catalog/SellerListingCreateView";
 export { SellerInventoryListView } from "./catalog/SellerInventoryListView";
 export { SellerInventoryDetailView } from "./catalog/SellerInventoryDetailView";
+export { SellerOrdersListView } from "./orders/SellerOrdersListView";
+export { SellerShipmentDetailView } from "./orders/SellerShipmentDetailView";

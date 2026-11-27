@@ -12,6 +12,8 @@ export const mockModerationItems: MockModerationItem[] = [
 export const mockDeliveryAssignments: MockDeliveryAssignment[] = [
   { id: "da-1", shipmentId: "ship-2", assigneeLabel: l("Courier: Rahim", "কুরিয়ার: রহিম"), status: "assigned", scheduledAt: "2026-11-14T10:00:00Z", updatedAt: "2026-11-13T16:00:00Z" },
   { id: "da-2", shipmentId: "ship-3", assigneeLabel: l("Staff: CareU Delivery", "স্টাফ: কেয়ারইউ ডেলিভারি"), status: "completed", updatedAt: "2026-11-13T11:00:00Z" },
+  { id: "da-3", shipmentId: "ship-5", assigneeLabel: l("Courier: Rahim", "কুরিয়ার: রহিম"), status: "assigned", scheduledAt: "2026-11-18T08:00:00Z", updatedAt: "2026-11-17T17:00:00Z" },
+  { id: "da-4", shipmentId: "ship-1", assigneeLabel: l("Staff: CareU Delivery", "স্টাফ: কেয়ারইউ ডেলিভারি"), status: "completed", updatedAt: "2026-11-11T15:00:00Z" },
 ];
 
 export const mockNotifications: MockNotification[] = [
@@ -35,6 +37,9 @@ export function getMockModerationItems(options?: ScenarioOptions): ScenarioResul
 }
 export function getMockDeliveryAssignments(options?: ScenarioOptions): ScenarioResult<MockDeliveryAssignment[]> {
   return withScenario(mockDeliveryAssignments, { ...options, emptyData: [] });
+}
+export function getMockDeliveryAssignmentsForShipment(shipmentId: string): MockDeliveryAssignment[] {
+  return mockDeliveryAssignments.filter((assignment) => assignment.shipmentId === shipmentId);
 }
 export function getMockNotifications(options?: ScenarioOptions): ScenarioResult<MockNotification[]> {
   return withScenario(mockNotifications, { ...options, emptyData: [] });
