@@ -29,11 +29,11 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | 10 | Customer checkout and order confirmation journey | Phase 1 · Customer journeys | in-progress |
 | 11 | Customer account, addresses, orders, and tracking journey | Phase 1 · Customer journeys | done |
 | 12 | Customer support and trust pages journey | Phase 1 · Customer journeys | done |
-| 13 | Seller entry, onboarding, and shop setup journey | Phase 2 · Seller journeys | planned |
-| 14 | Seller dashboard and shop management journey | Phase 2 · Seller journeys | planned |
-| 15 | Seller catalog, listings, and inventory journey | Phase 2 · Seller journeys | planned |
-| 16 | Seller orders, fulfillment, and delivery journey | Phase 2 · Seller journeys | planned |
-| 17 | Seller earnings, payouts, and support journey | Phase 2 · Seller journeys | planned |
+| 13 | Seller entry, onboarding, and shop setup journey | Phase 2 · Seller journeys | done |
+| 14 | Seller dashboard and shop management journey | Phase 2 · Seller journeys | in-progress |
+| 15 | Seller catalog, listings, and inventory journey | Phase 2 · Seller journeys | in-progress |
+| 16 | Seller orders, fulfillment, and delivery journey | Phase 2 · Seller journeys | in-progress |
+| 17 | Seller earnings, payouts, and support journey | Phase 2 · Seller journeys | in-progress |
 | 18 | Platform admin shell and overview journey | Phase 3 · Admin journeys | planned |
 | 19 | Platform seller, shop, and listing moderation journey | Phase 3 · Admin journeys | planned |
 | 20 | Platform catalog, pricing, and inventory operations journey | Phase 3 · Admin journeys | planned |
@@ -235,30 +235,56 @@ spec [0012](../specs/0012-customer-support-and-trust-pages-journey/index.md) · 
 
 Build each seller journey as a complete clickable flow on placeholder and mock data, including navigation and empty, loading, error, and success states, before moving to the next journey.
 
-### 13. Seller entry, onboarding, and shop setup journey · needs a decision
+### 13. Seller entry, onboarding, and shop setup journey · done
 Prototype seller application, verification document submission views, approval status screens, and initial shop setup for one shop per account, using mock states and no real review actions.
 **Done when:** a seller can move through apply, pending, approved or rejected, and shop setup screens with clear states and next steps.
-- [ ] Design it (spec): `/architect seller entry, onboarding, and shop setup journey`
+spec [0013](../specs/0013-seller-journeys/index.md)
+- [x] Design it (spec): `/architect seller entry, onboarding, and shop setup journey`
+- [x] Build it: `/develop seller entry, onboarding, and shop setup journey`
+  - [x] Milestone 1: add seller and shop mock extensions, document checklist getters, the onboarding store, and the shared seller entry gate, satisfies **AC-1**, **AC-2**, **AC-4**
+  - [x] Milestone 2: build application forms, validation, status screens, and private document placeholders, satisfies **AC-2**, **AC-3**, **AC-4**
+  - [x] Milestone 3: build shop setup with the one shop per account guard and run the scenario, bilingual, noindex, and switcher shortcut pass, satisfies **AC-5**, **AC-6**
+  - code in `app/[locale]/(storefront)/seller/`, `components/seller/`, `lib/store/seller/`, `lib/mock/seller/`, `lib/seller/seo.ts`
 
-### 14. Seller dashboard and shop management journey · needs a decision
+### 14. Seller dashboard and shop management journey · in-progress
 Prototype the seller home dashboard and shop management: shop profile, staff and role views, shop status controls, and key summary cards, all on mock data and scoped to one shop in the UI.
 **Done when:** a mock seller user can navigate their dashboard and manage shop information and status screens with complete UI states.
-- [ ] Design it (spec): `/architect seller dashboard and shop management journey`
+spec [0013](../specs/0013-seller-journeys/index.md)
+- [x] Design it (spec): `/architect seller dashboard and shop management journey`
+- [ ] Build it: `/develop seller dashboard and shop management journey`
+  - [ ] Milestone 1: add shop summary and staff getters, the shop management store, the seller shell navigation, and the role aware dashboard, satisfies **AC-1**, **AC-2**, **AC-3**
+  - [ ] Milestone 2: build shop profile and staff screens with validation and simulated invite, role, and removal actions, satisfies **AC-2**, **AC-3**, **AC-5**
+  - [ ] Milestone 3: build shop status screens and run the scenario, bilingual, noindex, and switcher shortcut pass, satisfies **AC-4**, **AC-5**, **AC-6**
 
-### 15. Seller catalog, listings, and inventory journey · needs a decision
+### 15. Seller catalog, listings, and inventory journey · in-progress
 Prototype listing and inventory management screens: create and edit products and variants, pricing, media placeholders, stock views, low stock and out of stock states, and moderation status displays on mock data.
 **Done when:** a mock seller or CareU shop user can move through listing and inventory screens with believable data, validation style feedback, and all key states.
-- [ ] Design it (spec): `/architect seller catalog, listings, and inventory journey`
+spec [0013](../specs/0013-seller-journeys/index.md)
+- [x] Design it (spec): `/architect seller catalog, listings, and inventory journey`
+- [ ] Build it: `/develop seller catalog, listings, and inventory journey`
+  - [ ] Milestone 1: add listing, media placeholder, catalog option, and inventory getters plus the versioned listing store, satisfies **AC-1**, **AC-2**, **AC-4**
+  - [ ] Milestone 2: build listing list and detail screens and product and variant editors with validation, integer BDT pricing, media placeholders, and moderation labels, satisfies **AC-1**, **AC-2**, **AC-3**, **AC-5**
+  - [ ] Milestone 3: build inventory views and simulated adjustments, then run the scenario, bilingual, noindex, and switcher shortcut pass, satisfies **AC-4**, **AC-5**, **AC-6**
 
-### 16. Seller orders, fulfillment, and delivery journey · needs a decision
+### 16. Seller orders, fulfillment, and delivery journey · in-progress
 Prototype seller order management: order and shipment lists, detail views, fulfillment status steps, delivery and tracking fields, and proof of delivery capture views as UI only mock flows.
 **Done when:** a mock seller can review orders, progress shipment states, and view delivery details through complete UI flows.
-- [ ] Design it (spec): `/architect seller orders, fulfillment, and delivery journey`
+spec [0013](../specs/0013-seller-journeys/index.md)
+- [x] Design it (spec): `/architect seller orders, fulfillment, and delivery journey`
+- [ ] Build it: `/develop seller orders, fulfillment, and delivery journey`
+  - [ ] Milestone 1: add shipment, order context, delivery assignment, and cash on delivery getters plus the versioned fulfillment store, satisfies **AC-1**, **AC-2**
+  - [ ] Milestone 2: build shipment lists and detail with snapshots, status history, separate payment status, fulfillment steps, and partial action views, satisfies **AC-1**, **AC-2**, **AC-3**
+  - [ ] Milestone 3: build delivery assignment, proof of delivery placeholders, and cash on delivery status views, then run the scenario, bilingual, noindex, and switcher shortcut pass, satisfies **AC-4**, **AC-5**, **AC-6**
 
-### 17. Seller earnings, payouts, and support journey · needs a decision
+### 17. Seller earnings, payouts, and support journey · in-progress
 Prototype seller facing money and help views: commission and balance summaries, payout history, COD related status views, and support or dispute entry points, clearly separated from CareU first party treatment in labels and mock data.
 **Done when:** a mock seller can understand earnings, payout, and support screens with clear states and no real financial processing.
-- [ ] Design it (spec): `/architect seller earnings, payouts, and support journey`
+spec [0013](../specs/0013-seller-journeys/index.md)
+- [x] Design it (spec): `/architect seller earnings, payouts, and support journey`
+- [ ] Build it: `/develop seller earnings, payouts, and support journey`
+  - [ ] Milestone 1: add money, payout, commission, cash on delivery, and seller case getters plus the versioned money and support draft stores, satisfies **AC-1**, **AC-2**, **AC-6**
+  - [ ] Milestone 2: build the money hub, payout history, and cash on delivery status screens with first party separation and unconfirmed policy labels, satisfies **AC-1**, **AC-2**, **AC-3**, **AC-4**, **AC-5**
+  - [ ] Milestone 3: build support and dispute entry screens, then run the scenario, bilingual, noindex, and switcher shortcut pass, satisfies **AC-3**, **AC-6**
 
 ## Phase 3: Platform and admin journeys (UI prototype)
 

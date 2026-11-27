@@ -13,6 +13,7 @@ import { PrototypeSessionProvider } from "@/lib/prototype/session";
 import { SharedPrototypeStoreProvider } from "@/lib/store/shared/provider";
 import { AccountStoreProvider } from "@/lib/store/account/provider";
 import { SupportStoreProvider } from "@/lib/store/support/provider";
+import { SellerOnboardingStoreProvider } from "@/lib/store/seller/provider";
 import { PrototypeChrome } from "@/components/prototype/PrototypeChrome";
 
 const inter = Inter({
@@ -68,6 +69,7 @@ export default async function LocaleLayout({ children }: LocaleLayoutProps) {
     OrderDetail?: AbstractIntlMessages;
     Tracking?: AbstractIntlMessages;
     Support?: AbstractIntlMessages;
+    Seller?: AbstractIntlMessages;
   };
   const clientMessages = {
     PrototypeAccess: messages.PrototypeAccess ?? {},
@@ -81,6 +83,7 @@ export default async function LocaleLayout({ children }: LocaleLayoutProps) {
     OrderDetail: messages.OrderDetail ?? {},
     Tracking: messages.Tracking ?? {},
     Support: messages.Support ?? {},
+    Seller: messages.Seller ?? {},
   };
 
   return (
@@ -92,12 +95,14 @@ export default async function LocaleLayout({ children }: LocaleLayoutProps) {
         <NextIntlClientProvider locale={locale} messages={clientMessages}>
           <PrototypeSessionProvider>
             <SharedPrototypeStoreProvider>
-              <AccountStoreProvider>
-                <SupportStoreProvider>
-                  {children}
-                  <PrototypeChrome />
-                </SupportStoreProvider>
-              </AccountStoreProvider>
+              <SellerOnboardingStoreProvider>
+                <AccountStoreProvider>
+                  <SupportStoreProvider>
+                    {children}
+                    <PrototypeChrome />
+                  </SupportStoreProvider>
+                </AccountStoreProvider>
+              </SellerOnboardingStoreProvider>
             </SharedPrototypeStoreProvider>
           </PrototypeSessionProvider>
         </NextIntlClientProvider>
