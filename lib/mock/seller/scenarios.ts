@@ -1,4 +1,4 @@
-import { DEFAULT_SCENARIO, type MockScenario } from "../types";
+import { DEFAULT_SCENARIO, type MockScenario } from "../types.ts";
 
 export const SELLER_SCENARIOS: readonly MockScenario[] = [
   "default",
@@ -49,6 +49,9 @@ export type SellerApplicationScenario = (typeof SELLER_APPLICATION_SCENARIOS)[nu
 export const SELLER_SETUP_SCENARIOS = [...SELLER_SCENARIOS, "shop_exists"] as const;
 export type SellerSetupScenario = (typeof SELLER_SETUP_SCENARIOS)[number];
 
+export const SELLER_SHOP_STATUSES = ["active", "paused", "suspended"] as const;
+export type SellerShopStatusView = (typeof SELLER_SHOP_STATUSES)[number];
+
 /** Unknown application scenario values fall back to the default view. */
 export function getSellerApplicationScenario(raw?: string | string[] | null): SellerApplicationScenario {
   const value = firstValue(raw);
@@ -63,4 +66,15 @@ export function getSellerSetupScenario(raw?: string | string[] | null): SellerSe
   return SELLER_SETUP_SCENARIOS.includes(value as SellerSetupScenario)
     ? (value as SellerSetupScenario)
     : DEFAULT_SCENARIO;
+}
+
+/** Unknown shop status values fall back to the active view. */
+export function getSellerShopStatus(
+  raw?: string | string[] | null,
+  fallback: SellerShopStatusView = "active",
+): SellerShopStatusView {
+  const value = firstValue(raw);
+  return SELLER_SHOP_STATUSES.includes(value as SellerShopStatusView)
+    ? (value as SellerShopStatusView)
+    : fallback;
 }

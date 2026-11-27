@@ -9,30 +9,45 @@ import { buttonVariants } from "@/components/ui/button";
 import { PageContainer } from "@/components/storefront/primitives";
 import { pickText, withLocale } from "@/components/storefront/home/home-utils";
 import type { Locale } from "@/lib/i18n/routing";
+import { getMockShopById } from "@/lib/mock/shops";
 import { prototypePersonaOptions } from "@/lib/prototype/config";
 import { useSellerPersonaId } from "@/lib/store/seller/hooks";
-
-const CAREU_PERSONA_ID = "persona-careu-shop-staff";
+import { useSellerShopId, useSellerShopStore } from "@/lib/store/seller/shop-hooks";
+import { sellerShopAccessForPersona } from "@/lib/store/seller/shop-types";
 
 export function SellerShell({ locale, children }: { locale: Locale; children: ReactNode }) {
   const t = useTranslations("Seller");
   const tr = (key: string) => t(key as Parameters<typeof t>[0]);
   const pathname = usePathname();
   const personaId = useSellerPersonaId();
-  const isCareU = personaId === CAREU_PERSONA_ID;
+  const shopId = useSellerShopId();
+  const storedStatus = useSellerShopStore((state) => state.status);
+  const access = sellerShopAccessForPersona(personaId);
+  const isOwner = access === "owner";
+  const isCareU = access === "first_party";
   const persona = prototypePersonaOptions.find((option) => option.mockPersonaId === personaId);
   const isDocumentsPath = pathname.includes("/documents");
+  const shopResult = shopId ? getMockShopById(shopId) : null;
+  const shop = shopResult && (shopResult.scenario === "default" || shopResult.scenario === "success")
+    ? shopResult.data
+    : null;
+  const status = storedStatus ?? shop?.status ?? null;
+  const roleLabelKey = isOwner ? "roles.owner" : isCareU ? "roles.firstParty" : "roles.catalogue";
+  const statusLabelKey = status ? `shopStatus.statusLabels.${status}` : null;
 
   const links = [
     { key: "nav.entry", href: "/seller", exact: true },
-    ...(isCareU
-      ? []
-      : [
+    ...(isOwner
+      ? [
           { key: "nav.apply", href: "/seller/apply", exact: false },
           { key: "nav.status", href: "/seller/status", exact: false },
-        ]),
-    { key: "nav.setup", href: "/seller/setup", exact: false },
+          { key: "nav.setup", href: "/seller/setup", exact: false },
+        ]
+      : []),
     { key: "nav.dashboard", href: "/seller/dashboard", exact: false },
+    { key: "nav.profile", href: "/seller/profile", exact: false },
+    { key: "nav.staff", href: "/seller/staff", exact: false },
+    { key: "nav.shopStatus", href: "/seller/shop-status", exact: false },
   ];
 
   return (
@@ -42,6 +57,13 @@ export function SellerShell({ locale, children }: { locale: Locale; children: Re
           <div className="flex flex-wrap items-center gap-2">
             <Badge variant="secondary">{tr("badge")}</Badge>
             {isCareU ? <Badge variant="outline">{tr("firstPartyBadge")}</Badge> : null}
+            {access ? <Badge variant="outline">{tr(roleLabelKey)}</Badge> : null}
+            {shop ? (
+              <Badge variant="outline">
+                {tr("shopScope")}: {pickText(shop.name, locale)}
+              </Badge>
+            ) : null}
+            {statusLabelKey ? <Badge variant="outline">{tr(statusLabelKey)}</Badge> : null}
           </div>
           <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{tr("workspaceTitle")}</h1>
           <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">

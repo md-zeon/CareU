@@ -14,6 +14,7 @@ import type { Locale } from "@/lib/i18n/routing";
 import { getMockSellerApplicationById } from "@/lib/mock/shops";
 import { getSellerScenario, type SellerApplicationScenario } from "@/lib/mock/seller";
 import type { MockSellerApplication } from "@/lib/mock/shops/types";
+import { SELLER_APPLICATION_MESSAGE_KEYS } from "@/lib/store/seller/message-keys";
 import { createSellerApplicationSchema, type SellerApplicationFormOutput, type SellerApplicationFormValues } from "@/lib/store/seller/schemas";
 import { EMPTY_SELLER_APPLICATION, type SellerApplicationDraft } from "@/lib/store/seller/types";
 import { useSellerPersonaId, useSellerStore, useSellerStoreActions, useSellerStoreHydrated } from "@/lib/store/seller/hooks";
@@ -147,7 +148,7 @@ export function SellerApplicationView({
       reset({ ...EMPTY_SELLER_APPLICATION, type: applicantTypeFrom(applicantType) });
       void trigger();
       queueMicrotask(() => {
-        setFailure(tr("invalidFormHint"));
+        setFailure(tr(SELLER_APPLICATION_MESSAGE_KEYS.invalidFormHint));
         setRestoredKey(key);
       });
       return;

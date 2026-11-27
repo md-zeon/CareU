@@ -4,3 +4,7 @@ export { SellerApplicationView } from "./SellerApplicationView";
 export { SellerStatusView } from "./SellerStatusView";
 export { SellerDocumentsView } from "./SellerDocumentsView";
 export { SellerSetupView } from "./SellerSetupView";
+export { SellerDashboardView } from "./SellerDashboardView";
+export { SellerProfileView } from "./SellerProfileView";
+export { SellerStaffView } from "./SellerStaffView";
+export { SellerShopStatusView } from "./SellerShopStatusView";

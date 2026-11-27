@@ -14,6 +14,7 @@ import { SharedPrototypeStoreProvider } from "@/lib/store/shared/provider";
 import { AccountStoreProvider } from "@/lib/store/account/provider";
 import { SupportStoreProvider } from "@/lib/store/support/provider";
 import { SellerOnboardingStoreProvider } from "@/lib/store/seller/provider";
+import { SellerShopStoreProvider } from "@/lib/store/seller/shop-provider";
 import { PrototypeChrome } from "@/components/prototype/PrototypeChrome";
 
 const inter = Inter({
@@ -96,12 +97,14 @@ export default async function LocaleLayout({ children }: LocaleLayoutProps) {
           <PrototypeSessionProvider>
             <SharedPrototypeStoreProvider>
               <SellerOnboardingStoreProvider>
-                <AccountStoreProvider>
-                  <SupportStoreProvider>
-                    {children}
-                    <PrototypeChrome />
-                  </SupportStoreProvider>
-                </AccountStoreProvider>
+                <SellerShopStoreProvider>
+                  <AccountStoreProvider>
+                    <SupportStoreProvider>
+                      {children}
+                      <PrototypeChrome />
+                    </SupportStoreProvider>
+                  </AccountStoreProvider>
+                </SellerShopStoreProvider>
               </SellerOnboardingStoreProvider>
             </SharedPrototypeStoreProvider>
           </PrototypeSessionProvider>

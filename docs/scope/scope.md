@@ -251,10 +251,10 @@ Prototype the seller home dashboard and shop management: shop profile, staff and
 **Done when:** a mock seller user can navigate their dashboard and manage shop information and status screens with complete UI states.
 spec [0013](../specs/0013-seller-journeys/index.md)
 - [x] Design it (spec): `/architect seller dashboard and shop management journey`
-- [ ] Build it: `/develop seller dashboard and shop management journey`
-  - [ ] Milestone 1: add shop summary and staff getters, the shop management store, the seller shell navigation, and the role aware dashboard, satisfies **AC-1**, **AC-2**, **AC-3**
-  - [ ] Milestone 2: build shop profile and staff screens with validation and simulated invite, role, and removal actions, satisfies **AC-2**, **AC-3**, **AC-5**
-  - [ ] Milestone 3: build shop status screens and run the scenario, bilingual, noindex, and switcher shortcut pass, satisfies **AC-4**, **AC-5**, **AC-6**
+- [x] Build it: `/develop seller dashboard and shop management journey`
+  - [x] Milestone 1: add shop summary and staff getters, the shop management store, the seller shell navigation, and the role aware dashboard, satisfies **AC-1**, **AC-2**, **AC-3**
+  - [x] Milestone 2: build shop profile and staff screens with validation and simulated invite, role, and removal actions, satisfies **AC-2**, **AC-3**, **AC-5**
+  - [x] Milestone 3: build shop status screens and run the scenario, bilingual, noindex, and switcher shortcut pass, satisfies **AC-4**, **AC-5**, **AC-6**
 
 ### 15. Seller catalog, listings, and inventory journey · in-progress
 Prototype listing and inventory management screens: create and edit products and variants, pricing, media placeholders, stock views, low stock and out of stock states, and moderation status displays on mock data.

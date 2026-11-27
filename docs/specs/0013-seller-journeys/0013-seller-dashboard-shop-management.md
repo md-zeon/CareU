@@ -97,10 +97,10 @@ None.
 
 Build approach: **Facade**. Lead with the dashboard and navigation, then add shop management screens and the simulated state behavior.
 
-1. Add shop summary, staff getters, and the versioned shop management store with persona reset, satisfies **AC-1**, **AC-2**, **AC-3**.
-2. Build the seller shell navigation and home dashboard with persona aware cards and alerts, satisfies **AC-1**, **AC-5**.
-3. Build shop profile and staff screens with validation and simulated invite, role, and removal actions, satisfies **AC-2**, **AC-3**.
-4. Build shop status screens and run the scenario, bilingual, noindex, and switcher shortcut pass, satisfies **AC-4**, **AC-5**, **AC-6**.
+1. [x] Add shop summary, staff getters, and the versioned shop management store with persona reset, satisfies **AC-1**, **AC-2**, **AC-3**.
+2. [x] Build the seller shell navigation and home dashboard with persona aware cards and alerts, satisfies **AC-1**, **AC-5**.
+3. [x] Build shop profile and staff screens with validation and simulated invite, role, and removal actions, satisfies **AC-2**, **AC-3**.
+4. [x] Build shop status screens and run the scenario, bilingual, noindex, and switcher shortcut pass, satisfies **AC-4**, **AC-5**, **AC-6**.
 
 ## Consequences
 

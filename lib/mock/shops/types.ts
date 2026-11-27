@@ -1,13 +1,39 @@
+import type { ShopRoleKey } from "@/lib/authz/roles";
 import type { LocalizedText } from "../types";
+
+export const SHOP_ROLE_KEYS = ["MANAGER", "CATALOGUE", "FULFILMENT", "SUPPORT"] as const satisfies readonly ShopRoleKey[];
+
+export type MockShopStatus = "active" | "paused" | "suspended" | "pending";
+export type MockShopSummaryCardId = "orders" | "sales" | "fulfilment" | "stock";
+export type MockShopSummaryTrend = "up" | "down" | "neutral";
+export type MockShopSummaryAlertId = "low_stock" | "shop_paused" | "first_party";
+
+export type MockShopSummaryCard = {
+  id: MockShopSummaryCardId;
+  value: string | number;
+  trend: MockShopSummaryTrend;
+  period: "today" | "week";
+};
+
+export type MockShopSummary = {
+  shopId: string;
+  cards: MockShopSummaryCard[];
+  alerts: MockShopSummaryAlertId[];
+};
 
 export type MockShop = {
   id: string;
   slug: string;
   name: LocalizedText;
   type: "careu" | "third_party";
-  status: "active" | "paused" | "suspended" | "pending";
+  status: MockShopStatus;
   logo?: string;
   rating?: number;
+  contactName: string;
+  email: string;
+  phone: string;
+  address: string;
+  summary: MockShopSummary;
 };
 
 export type MockSellerApplicationStatus =
@@ -51,6 +77,8 @@ export type MockSellerStaff = {
   id: string;
   shopId: string;
   personaId: string;
+  displayName: string;
+  roleKey: ShopRoleKey;
   roleLabel: LocalizedText;
   status: "active" | "invited" | "removed";
 };

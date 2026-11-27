@@ -13,6 +13,7 @@ The test suite uses Node 24's built-in test runner with native TypeScript type s
 | `acceptance-gates.test.ts` | T2–T7 — T2 implemented with real tests; T3–T7 declared as skipped stubs until their owning milestones replace them with real tests |
 | `marketplace-domain-model.test.ts` | Schema contract for spec 0001: money storage, snapshots, status separation, scope anchors, idempotency and the migration guards |
 | `authz-catalog.test.ts`, `authz-milestone5.test.ts`, `authz-access-control.test.ts` | Authz behavior, catalog/role bundles, and access control tests for spec 0002 |
+| `seller-prototype.test.ts` | Seller browser store message keys and draft validation regression tests for spec 0013 |
 
 ## Commands
 

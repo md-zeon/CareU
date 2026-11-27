@@ -8,7 +8,8 @@ import type { StoreApi } from "zustand";
 import { persist } from "zustand/middleware";
 import { createStore } from "zustand/vanilla";
 import { z } from "zod";
-import { createSellerApplicationSchema, createShopSetupSchema } from "./schemas";
+import { SELLER_APPLICATION_MESSAGE_KEYS, SELLER_SETUP_MESSAGE_KEYS } from "./message-keys";
+import { createSellerApplicationSchema, createShopSetupSchema, splitApplicationDraft } from "./schemas";
 import {
   SELLER_ONBOARDING_PERSONA_IDS,
   type SellerApplicationDraft,
@@ -60,12 +61,16 @@ function denied<T>(messageKey: string): SellerResult<T> {
   return { ok: false, error };
 }
 
-function forbiddenFor<T>(personaId: string, activePersonaId: string | null): SellerResult<T> | null {
+function forbiddenFor<T>(
+  personaId: string,
+  activePersonaId: string | null,
+  messageKey: string,
+): SellerResult<T> | null {
   if (
     !(SELLER_ONBOARDING_PERSONA_IDS as readonly string[]).includes(personaId) ||
     activePersonaId !== personaId
   ) {
-    return denied<T>("forbiddenMessage");
+    return denied<T>(messageKey);
   }
   return null;
 }
@@ -111,54 +116,75 @@ export function createSellerStore() {
         ...initialSellerState,
 
         saveDraft: (personaId, draft): SellerResult<SellerApplicationDraft> => {
-          const blocked = forbiddenFor<SellerApplicationDraft>(personaId, get().personaId);
+          const blocked = forbiddenFor<SellerApplicationDraft>(
+            personaId,
+            get().personaId,
+            SELLER_APPLICATION_MESSAGE_KEYS.forbiddenMessage,
+          );
           if (blocked) return blocked;
-          const parsed = applicationSchema.safeParse(draft);
+          const { input, updatedAt } = splitApplicationDraft(draft);
+          const parsed = applicationSchema.safeParse(input);
           if (!parsed.success) {
             return {
               ok: false,
               error: {
                 code: "invalid",
-                messageKey: "invalidFormHint",
+                messageKey: SELLER_APPLICATION_MESSAGE_KEYS.invalidFormHint,
                 fieldErrors: z.flattenError(parsed.error).fieldErrors,
               },
             };
           }
-          const normalized: SellerApplicationDraft = { ...parsed.data, updatedAt: new Date().toISOString() };
+          const normalized: SellerApplicationDraft = { ...parsed.data, updatedAt };
           set({ ...get(), personaId, draft: normalized });
           return { ok: true, data: normalized };
         },
 
         submitApplication: (personaId, draft): SellerResult<SellerApplicationDraft> => {
-          const blocked = forbiddenFor<SellerApplicationDraft>(personaId, get().personaId);
+          const blocked = forbiddenFor<SellerApplicationDraft>(
+            personaId,
+            get().personaId,
+            SELLER_APPLICATION_MESSAGE_KEYS.forbiddenMessage,
+          );
           if (blocked) return blocked;
-          const parsed = applicationSchema.safeParse(draft);
+          const { input, updatedAt } = splitApplicationDraft(draft);
+          const parsed = applicationSchema.safeParse(input);
           if (!parsed.success) {
             return {
               ok: false,
               error: {
                 code: "invalid",
-                messageKey: "invalidFormHint",
+                messageKey: SELLER_APPLICATION_MESSAGE_KEYS.invalidFormHint,
                 fieldErrors: z.flattenError(parsed.error).fieldErrors,
               },
             };
           }
-          const normalized: SellerApplicationDraft = { ...parsed.data, updatedAt: new Date().toISOString() };
+          const normalized: SellerApplicationDraft = { ...parsed.data, updatedAt };
           set({ ...get(), personaId, draft: normalized, submitted: true });
           return { ok: true, data: normalized };
         },
 
         clearDraft: (personaId) => {
-          const blocked = forbiddenFor<null>(personaId, get().personaId);
+          const blocked = forbiddenFor<null>(
+            personaId,
+            get().personaId,
+            SELLER_APPLICATION_MESSAGE_KEYS.forbiddenMessage,
+          );
           if (blocked) return;
           set({ ...get(), draft: null, submitted: false });
         },
 
         saveShopSetup: (personaId, setup): SellerResult<SellerShopSetupDraft> => {
-          const blocked = forbiddenFor<SellerShopSetupDraft>(personaId, get().personaId);
+          const blocked = forbiddenFor<SellerShopSetupDraft>(
+            personaId,
+            get().personaId,
+            SELLER_SETUP_MESSAGE_KEYS.forbiddenMessage,
+          );
           if (blocked) return blocked;
           if (get().shopSetup) {
-            return { ok: false, error: { code: "shop_exists", messageKey: "shopExistsMessage" } };
+            return {
+              ok: false,
+              error: { code: "shop_exists", messageKey: SELLER_SETUP_MESSAGE_KEYS.shopExistsMessage },
+            };
           }
           const parsed = shopSetupSchema.safeParse(setup);
           if (!parsed.success) {
@@ -166,14 +192,17 @@ export function createSellerStore() {
               ok: false,
               error: {
                 code: "invalid",
-                messageKey: "invalidFormHint",
+                messageKey: SELLER_SETUP_MESSAGE_KEYS.invalidFormHint,
                 fieldErrors: z.flattenError(parsed.error).fieldErrors,
               },
             };
           }
           const expectedType = personaId === CAREU_PERSONA_ID ? "careu" : "third_party";
           if (parsed.data.type !== expectedType) {
-            return { ok: false, error: { code: "forbidden", messageKey: "shopTypeMismatch" } };
+            return {
+              ok: false,
+              error: { code: "forbidden", messageKey: SELLER_SETUP_MESSAGE_KEYS.shopTypeMismatch },
+            };
           }
           const record: SellerShopSetupDraft = {
             ...parsed.data,

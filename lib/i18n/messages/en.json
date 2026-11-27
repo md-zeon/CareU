@@ -833,7 +833,16 @@
       "apply": "Apply to sell",
       "status": "Application status",
       "setup": "Shop setup",
-      "dashboard": "Dashboard, next journey"
+      "dashboard": "Dashboard",
+      "profile": "Shop profile",
+      "staff": "Shop staff",
+      "shopStatus": "Shop status"
+    },
+    "roles": {
+      "owner": "Shop owner",
+      "staff": "Shop staff",
+      "firstParty": "CareU first party staff",
+      "catalogue": "Shop staff"
     },
     "entry": {
       "eyebrow": "Start selling on CareU",
@@ -930,6 +939,7 @@
       "eyebrow": "One shop per account",
       "title": "Set up your shop",
       "intro": "Choose the public name and URL for your shop. The seller type comes from the active mock persona.",
+      "forbiddenMessage": "This shop setup belongs to another seller view. Switch back to continue.",
       "nameLabel": "Shop name",
       "nameHelp": "This is how buyers will see your shop.",
       "slugLabel": "Shop URL",
@@ -954,6 +964,140 @@
       "goDashboard": "Go to seller dashboard",
       "backToStatus": "Back to application status"
     },
+    "dashboard": {
+      "eyebrow": "Shop operations",
+      "title": "Shop dashboard",
+      "intro": "A role aware overview of this mock shop. Figures are illustrative and stay in this browser.",
+      "summaryTitle": "Today at a glance",
+      "summaryNote": "Illustrative mock figures for this shop. These are not billing figures or policy thresholds.",
+      "cardLabels": {
+        "orders": "Orders",
+        "sales": "Sales",
+        "fulfilment": "To fulfil",
+        "stock": "Stock lines"
+      },
+      "cardHelp": {
+        "orders": "Sample order count",
+        "sales": "Sample BDT value",
+        "fulfilment": "Sample shipments",
+        "stock": "Sample variants"
+      },
+      "periodToday": "Today",
+      "trendLabels": {
+        "up": "Up",
+        "down": "Down",
+        "neutral": "Steady"
+      },
+      "alertTitle": "Things to know",
+      "alerts": {
+        "low_stock": "Some variants are close to their low stock threshold. The threshold itself is not configured in this prototype.",
+        "shop_paused": "New sales are paused. Existing orders, shipments and settlements continue.",
+        "first_party": "This is CareU first party stock. No third party commission, seller balance or payout is shown."
+      },
+      "quickTitle": "Shop actions",
+      "quickProfile": "Open shop profile",
+      "quickStaff": "View shop staff",
+      "quickStatus": "View shop status",
+      "quickProfileNote": "Contact details and public shop information",
+      "quickStaffNote": "Memberships, roles and invitations",
+      "quickStatusNote": "Pause, reactivate, and platform set states",
+      "readOnlyNote": "Your role can view this shop but cannot change its profile, staff, or status.",
+      "firstPartyReadOnlyNote": "CareU first party staff can view operations here. Third party seller payouts are not part of this view."
+    },
+    "profile": {
+      "eyebrow": "Shop settings",
+      "title": "Shop profile",
+      "intro": "Review or edit the mock shop details. Edits stay in browser storage and do not change a real shop record.",
+      "detailsTitle": "Public shop details",
+      "contactTitle": "Contact",
+      "addressTitle": "Address",
+      "nameLabel": "Shop name",
+      "nameHelp": "Shown to buyers on this mock shop.",
+      "slugLabel": "Shop URL",
+      "slugHelp": "Lowercase letters, numbers and hyphens only.",
+      "contactNameLabel": "Contact person",
+      "emailLabel": "Email address",
+      "phoneLabel": "Bangladesh phone number",
+      "addressLabel": "Shop address",
+      "save": "Save profile",
+      "saving": "Saving profile",
+      "savedTitle": "Profile saved",
+      "savedMessage": "The mock profile was saved in this browser only.",
+      "invalidFormHint": "Check the highlighted profile fields before saving.",
+      "forbiddenMessage": "This profile belongs to another shop view. Switch back to continue.",
+      "readOnlyNote": "Your role can view the profile but cannot edit it.",
+      "firstPartyNote": "CareU first party details are managed by platform staff; this view is read only.",
+      "updatedAtLabel": "Saved in browser"
+    },
+    "staff": {
+      "eyebrow": "Shop team",
+      "title": "Shop staff",
+      "intro": "Review mock memberships and simulate invitations or role changes. Nothing here grants real access.",
+      "listTitle": "Current memberships",
+      "roleLabel": "Role",
+      "statusLabel": "Invitation state",
+      "ownerNote": "The shop owner is shown in the workspace header and is not a staff membership row.",
+      "inviteTitle": "Invite a mock staff member",
+      "inviteIntro": "Add a sample membership to this browser only.",
+      "displayNameLabel": "Display name",
+      "roleKeyLabel": "Shop role",
+      "roleLabels": {
+        "MANAGER": "Manager",
+        "CATALOGUE": "Catalogue",
+        "FULFILMENT": "Fulfilment",
+        "SUPPORT": "Customer support"
+      },
+      "statusLabels": {
+        "active": "Active",
+        "invited": "Invited",
+        "removed": "Removed"
+      },
+      "invite": "Send mock invite",
+      "inviting": "Sending invite",
+      "invitedTitle": "Mock invite recorded",
+      "invitedMessage": "The invitation is a browser state only. No email or real permission was sent.",
+      "roleChangedTitle": "Mock role updated",
+      "roleChangedMessage": "The role label changed in this browser. Real permissions are unchanged.",
+      "removedTitle": "Mock membership removed",
+      "removedMessage": "This mock membership is marked removed in this browser.",
+      "changeRoleLabel": "Change role",
+      "removeLabel": "Remove",
+      "readOnlyNote": "Your role can view staff but cannot invite, change roles, or remove members.",
+      "notFoundMessage": "That mock membership is no longer available.",
+      "invalidFormHint": "Check the staff name and role before inviting.",
+      "forbiddenMessage": "This staff list belongs to another shop view. Switch back to continue."
+    },
+    "shopStatus": {
+      "eyebrow": "Shop lifecycle",
+      "title": "Shop status",
+      "intro": "Simulate owner pause and reactivation. Suspended is a platform set state shown as a preview here.",
+      "currentTitle": "Current status",
+      "currentLabel": "Status",
+      "statusLabels": {
+        "active": "Active",
+        "paused": "Paused",
+        "suspended": "Suspended"
+      },
+      "pause": "Pause new sales",
+      "reactivate": "Reactivate shop",
+      "previewSuspended": "Preview suspended state",
+      "clearPreview": "Back to current status",
+      "pauseTitle": "Shop paused in this browser",
+      "pauseMessage": "New sales are stopped. Existing orders, shipments, disputes and settlements continue.",
+      "activeTitle": "Shop active in this browser",
+      "activeMessage": "The mock shop can accept new sales again.",
+      "suspendedTitle": "Suspended by CareU platform staff",
+      "suspendedMessage": "The owner cannot set or clear this state. Existing orders continue while new sales are stopped.",
+      "platformSetNote": "Suspended is set by CareU platform staff. This screen only previews it.",
+      "existingOrdersNote": "Pausing or suspending stops new sales; existing orders, shipments, disputes and settlements continue.",
+      "previewNote": "This is a non persisted scenario preview. The saved shop status is unchanged.",
+      "updatedTitle": "Status updated",
+      "updatedMessage": "The mock status changed in this browser only.",
+      "readOnlyNote": "Your role can view the status but cannot pause or reactivate the shop.",
+      "firstPartyNote": "CareU first party shop status is managed by platform staff; this view is read only.",
+      "forbiddenMessage": "This status belongs to another shop view. Switch back to continue.",
+      "invalidStatus": "Choose a valid shop status."
+    },
     "states": {
       "emptyTitle": "Nothing to show yet",
       "emptyMessage": "This preview has no records for the selected scenario.",
@@ -961,6 +1105,8 @@
       "loadingMessage": "Preparing this screen for the active mock persona.",
       "errorTitle": "Could not load this preview",
       "errorMessage": "The seller preview hit an unexpected state. Try again.",
+      "successTitle": "Representative success state",
+      "successMessage": "This preview shows the completed state for the selected screen.",
       "retry": "Try again",
       "notFoundTitle": "Record not found",
       "notFoundMessage": "This record does not exist for the active seller view."
@@ -979,7 +1125,18 @@
       "shopNameMax": "Keep the shop name under 80 characters.",
       "slugRequired": "Enter a shop URL.",
       "slugPattern": "Use lowercase letters, numbers, and hyphens only.",
-      "shopTypeInvalid": "Choose a valid seller type."
+      "shopTypeInvalid": "Choose a valid seller type.",
+      "contactNameRequired": "Enter a contact person.",
+      "contactNameMax": "Keep the contact name under 120 characters.",
+      "profileEmailRequired": "Enter a contact email address.",
+      "profileEmailPattern": "Enter a valid email address.",
+      "profilePhoneRequired": "Enter a contact phone number.",
+      "profilePhonePattern": "Enter a valid Bangladesh mobile number.",
+      "shopAddressRequired": "Enter a shop address.",
+      "shopAddressMax": "Keep the address under 240 characters.",
+      "staffNameRequired": "Enter a staff display name.",
+      "staffNameMax": "Keep the staff name under 80 characters.",
+      "shopRoleInvalid": "Choose a valid shop role."
     }
   }
 }
