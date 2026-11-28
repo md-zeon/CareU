@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { PrototypeGate } from "@/components/prototype/PrototypeGate";
 import type { Locale } from "@/lib/i18n/routing";
 import { parseAdminScenario } from "@/lib/mock/platform-admin";
+import { ModerationStoreProvider } from "@/lib/store/admin/moderation-provider";
 import { AdminShell } from "./AdminShell";
 
 export function AdminPrototypePage({
@@ -22,12 +23,14 @@ export function AdminPrototypePage({
       allowedScopes={["platform"]}
       suggestedPersonaId="platform-admin"
     >
-      <AdminShell
-        locale={locale}
-        alertScenario={parseAdminScenario(searchParams.get("alerts"))}
-      >
-        {children}
-      </AdminShell>
+      <ModerationStoreProvider>
+        <AdminShell
+          locale={locale}
+          alertScenario={parseAdminScenario(searchParams.get("alerts"))}
+        >
+          {children}
+        </AdminShell>
+      </ModerationStoreProvider>
     </PrototypeGate>
   );
 }

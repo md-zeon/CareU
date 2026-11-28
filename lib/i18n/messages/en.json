@@ -682,7 +682,6 @@
     "footerPrivacy": "Privacy policy",
     "footerTerms": "Terms of use",
     "footerConsent": "Consent",
-
     "seoHubTitle": "Help centre",
     "seoHubDescription": "Browse CareU help articles, delivery guidance, returns information and platform policies in English and Bangla.",
     "seoArticleTitle": "{title} | Help centre",
@@ -690,7 +689,6 @@
     "seoPolicyTitle": "{title} | Policies",
     "seoPolicyDescription": "Read the CareU policy prototype for {title} and see which policy values are still pending confirmation.",
     "organizationDescription": "CareU is a Bangladesh first marketplace with a CareU operated first party store.",
-
     "eyebrow": "Help and support",
     "title": "How can we help?",
     "description": "Find answers, read our policies, or open a support case from your signed in account.",
@@ -732,7 +730,6 @@
     "home": "Home",
     "support": "Help centre",
     "backToSupport": "Back to help centre",
-
     "articleNotFoundTitle": "Article not found",
     "articleNotFoundMessage": "This help link does not match any mock article.",
     "policyNotFoundTitle": "Policy page not found",
@@ -742,7 +739,6 @@
     "errorTitle": "Could not load support content",
     "errorMessage": "This support view hit an unexpected state. Try again.",
     "retry": "Try again",
-
     "contactEyebrow": "Customer support",
     "contactFormTitle": "Open a support case",
     "contactFormDescription": "Tell us what happened. We will attach the order details you came from.",
@@ -785,7 +781,6 @@
     "forbiddenMessage": "This change is not allowed for the active customer.",
     "storageErrorMessage": "The support store could not be read. Try again.",
     "unknownMessage": "Something went wrong. Try again.",
-
     "casesEyebrow": "Your account",
     "casesTitle": "My support cases",
     "casesDescription": "Cases you opened from this browser, newest first.",
@@ -805,7 +800,6 @@
     "casesLoadingMessage": "Preparing your case list for this customer.",
     "casesErrorTitle": "Could not load your cases",
     "casesErrorMessage": "The case list hit an unexpected state. Try again.",
-
     "detailEyebrow": "Case detail",
     "detailTitle": "Support case",
     "summaryTitle": "Your request",
@@ -1824,6 +1818,171 @@
       "valueLabel": "Value",
       "shareLabel": "Share",
       "dataNote": "Mock values for review only."
+    },
+    "moderation": {
+      "hub": {
+        "eyebrow": "Seller governance",
+        "title": "Seller moderation",
+        "intro": "Review applications, shop status, listings and trust actions from one prototype queue set.",
+        "openQueue": "Open queue",
+        "reviewNote": "Decisions here are browser only and do not change seller screens or real records."
+      },
+      "flow": {
+        "applications": {
+          "label": "Seller applications",
+          "description": "Approve, reject or resubmit application reviews."
+        },
+        "shops": {
+          "label": "Shop status",
+          "description": "Pause, suspend or reactivate shops and see listing visibility."
+        },
+        "listings": {
+          "label": "Listing review",
+          "description": "Approve, reject or request changes on catalogue listings."
+        },
+        "trust": {
+          "label": "Trust actions",
+          "description": "Grant or revoke trust, and flag or remove listings with a reason."
+        }
+      },
+      "queue": {
+        "eyebrow": "Moderation queue",
+        "subject": "Subject",
+        "type": "Type",
+        "status": "Status",
+        "submitted": "Submitted",
+        "flags": "Flags",
+        "all": "All",
+        "filterLabel": "Filter",
+        "filterAll": "All filters",
+        "loadingTitle": "Loading moderation queue",
+        "emptyTitle": "No matching records",
+        "emptyMessage": "Try another status tab or filter.",
+        "errorTitle": "Queue unavailable",
+        "retry": "Try again",
+        "successTitle": "Queue ready",
+        "successMessage": "The mock records are loaded for this persona.",
+        "previous": "Previous page",
+        "next": "Next page",
+        "pageLabel": "Page",
+        "open": "Open detail",
+        "readOnly": "Read only"
+      },
+      "status": {
+        "pending": "Pending",
+        "approved": "Approved",
+        "rejected": "Rejected",
+        "changes_requested": "Changes requested",
+        "active": "Active",
+        "paused": "Paused",
+        "suspended": "Suspended",
+        "not_trusted": "Not trusted",
+        "trusted": "Trusted",
+        "flagged": "Flagged",
+        "removed": "Removed"
+      },
+      "reason": {
+        "incomplete_documents": "Incomplete documents",
+        "identity_mismatch": "Identity mismatch",
+        "policy_risk": "Policy risk",
+        "quality_issue": "Quality issue",
+        "restricted_category": "Restricted category",
+        "customer_report": "Customer report",
+        "duplicate_listing": "Duplicate listing",
+        "shop_review": "Shop review",
+        "seller_request": "Seller request",
+        "other": "Other"
+      },
+      "decision": {
+        "approve": "Approve",
+        "reject": "Reject",
+        "pause": "Pause",
+        "suspend": "Suspend",
+        "reactivate": "Reactivate",
+        "request_changes": "Request changes",
+        "grant_trust": "Grant trust",
+        "revoke_trust": "Revoke trust",
+        "flag": "Flag listing",
+        "remove": "Remove listing",
+        "resubmit": "Resubmit"
+      },
+      "event": {
+        "created": "Record created",
+        "decision": "Decision recorded",
+        "resubmission": "Resubmitted",
+        "trust_action": "Trust action recorded"
+      },
+      "subject": {
+        "application": "Application",
+        "shop": "Shop",
+        "listing": "Listing",
+        "seller": "Seller"
+      },
+      "detail": {
+        "eyebrow": "Moderation detail",
+        "summaryTitle": "Subject summary",
+        "risk": "Review risk",
+        "riskHigh": "High",
+        "riskStandard": "Standard",
+        "submitted": "Submitted",
+        "documentsTitle": "Verification documents",
+        "mediaTitle": "Listing media",
+        "controlledAccess": "Placeholder label only. In the real system this record is private and access controlled.",
+        "noDocuments": "No verification documents on this record.",
+        "noMedia": "No media placeholders on this record.",
+        "historyTitle": "Decision history",
+        "backToQueue": "Back to queue",
+        "trustActionsTitle": "Trust action records",
+        "noTrustActions": "No trust actions recorded for this subject.",
+        "flags": "Flags",
+        "resubmissions": "Resubmissions",
+        "visibility": "Listing visibility",
+        "reviewer": "Reviewed by",
+        "actor": "Actor",
+        "decision": "Decision",
+        "reason": "Reason",
+        "note": "Note",
+        "at": "Recorded",
+        "readOnlyNote": "This persona can read reports and history but cannot record a decision.",
+        "terminalTitle": "Decision complete",
+        "terminalMessage": "This record is terminal in the prototype and cannot take another decision.",
+        "resubmit": "Resubmit application",
+        "resubmitSuccess": "The application is back in the pending queue with earlier history kept.",
+        "notFoundTitle": "Record not found",
+        "notFoundMessage": "This moderation id does not match a fixture in the prototype."
+      },
+      "form": {
+        "title": "Record a decision",
+        "decisionLabel": "Decision",
+        "decisionPlaceholder": "Choose a decision",
+        "reasonLabel": "Reason code",
+        "reasonPlaceholder": "Choose a reason",
+        "noteLabel": "Optional note",
+        "notePlaceholder": "Add context for the history record",
+        "submit": "Save decision",
+        "successTitle": "Decision saved",
+        "successMessage": "The status and history were updated in this browser only.",
+        "readOnlyNote": "Your persona has read only access to this flow."
+      },
+      "errors": {
+        "forbidden": "This persona cannot perform that action.",
+        "invalid": "Check the highlighted fields.",
+        "invalidDecision": "Choose a valid decision.",
+        "invalidReason": "A reason code is required for this decision.",
+        "reasonNotAllowed": "This decision does not take a reason code.",
+        "noteTooLong": "Keep the note under 280 characters.",
+        "notFound": "This moderation record was not found.",
+        "conflict": "This record is terminal and cannot take another decision.",
+        "resubmitConflict": "This record is not available for resubmission.",
+        "invalidLocale": "The active locale is not supported."
+      },
+      "filter": {
+        "documents": "Documents",
+        "identity": "Identity",
+        "quality": "Quality",
+        "report": "Reports",
+        "routine": "Routine"
+      }
     }
   }
 }

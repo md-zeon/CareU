@@ -35,7 +35,7 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | 16 | Seller orders, fulfillment, and delivery journey | Phase 2 · Seller journeys | in-progress |
 | 17 | Seller earnings, payouts, and support journey | Phase 2 · Seller journeys | in-progress |
 | 18 | Platform admin shell and overview journey | Phase 3 · Admin journeys | done |
-| 19 | Platform seller, shop, and listing moderation journey | Phase 3 · Admin journeys | planned |
+| 19 | Platform seller, shop, and listing moderation journey | Phase 3 · Admin journeys | done |
 | 20 | Platform catalog, pricing, and inventory operations journey | Phase 3 · Admin journeys | planned |
 | 21 | Platform orders, payments, COD, and delivery operations journey | Phase 3 · Admin journeys | planned |
 | 22 | Platform returns, refunds, disputes, support, and settlements journey | Phase 3 · Admin journeys | planned |
@@ -301,10 +301,17 @@ spec [0014](../specs/0014-platform-admin-shell-overview/index.md)
   - [x] Milestone 3: build tailored landings for the five Phase 3 areas with role aware visibility and no access states for restricted direct visits, satisfies **AC-2**, **AC-3**, **AC-5**, **AC-6**
   - [x] Milestone 4: complete default, loading, empty, error, inline, and gate states, then register shortcuts/scenarios, add `en`/`bn` strings, apply `noindex`, and run the prototype boundary pass, satisfies **AC-1**, **AC-2**, **AC-5**, **AC-6**, **AC-7**
 
-### 19. Platform seller, shop, and listing moderation journey · needs a decision
+### 19. Platform seller, shop, and listing moderation journey
 Prototype admin screens for seller applications, shop approvals and status, listing review and moderation, and trust actions using mock records and review states.
 **Done when:** a mock admin can review sellers, shops, and listings through complete approval, rejection, and moderation UI flows.
-- [ ] Design it (spec): `/architect platform seller, shop, and listing moderation journey`
+spec [0015](../specs/0015-platform-seller-shop-listing-moderation/index.md)
+- [x] Design it (spec): `/architect platform seller, shop, and listing moderation journey`
+- [x] Build it: `/develop platform seller, shop, and listing moderation journey`
+  - [x] Milestone 1: add moderation mock contracts, fixtures, getters, persona scope, and the versioned browser store with zod decision schemas and persona reset, satisfies **AC-1**, **AC-2**, **AC-3**, **AC-4**, **AC-11**, **AC-12**
+  - [x] Milestone 2: build the moderation hub, seller application queue, and application detail with evidence, history, decision, and resubmission, satisfies **AC-1**, **AC-5**, **AC-6**, **AC-14**
+  - [x] Milestone 3: build shop status and listing review queues and details with visibility labels and review decisions, satisfies **AC-7**, **AC-8**, **AC-14**
+  - [x] Milestone 4: build the trust actions flow and apply persona visibility and gates, satisfies **AC-9**, **AC-10**
+  - [x] Milestone 5: complete scenario states, bilingual strings, pagination, noindex metadata, sitemap exclusion, and the boundary pass, satisfies **AC-2**, **AC-12**, **AC-13**
 
 ### 20. Platform catalog, pricing, and inventory operations journey · needs a decision
 Prototype CareU and platform catalog operations: categories and attributes, CareU first party products and pricing views, procurement and stock operation screens, and low stock states on mock data.

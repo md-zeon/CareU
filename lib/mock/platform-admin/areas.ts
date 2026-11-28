@@ -46,8 +46,8 @@ export const adminAreas: AdminArea[] = [
     href: "/admin/sellers",
     group: "operations",
     sortOrder: 1,
-    status: "placeholder",
-    allowedPersonaRoles: adminOnly,
+    status: "available",
+    allowedPersonaRoles: ["platform_admin", "catalogue_pricing", "customer_support"],
   },
   {
     id: "area-catalog",
@@ -110,8 +110,8 @@ export const adminPersonaScopes: AdminPersonaScope[] = [
   {
     roleKey: "catalogue_pricing",
     label: l("Catalogue and pricing", "ক্যাটালগ ও মূল্য"),
-    visibleAreaIds: ["area-overview", "area-catalog"],
-    restrictedAreaIds: ["area-sellers", "area-orders", "area-returns-support", "area-content"],
+    visibleAreaIds: ["area-overview", "area-sellers", "area-catalog"],
+    restrictedAreaIds: ["area-orders", "area-returns-support", "area-content"],
     overviewNote: l("Catalogue and pricing entry points are emphasised. Other areas are restricted in this view.", "ক্যাটালগ ও মূল্যের প্রবেশ পথ জোর দেওয়া হয়েছে। অন্যান্য এলাকা এই ভিউতে সীমাবদ্ধ।"),
   },
   {
@@ -131,9 +131,9 @@ export const adminPersonaScopes: AdminPersonaScope[] = [
   {
     roleKey: "customer_support",
     label: l("Customer support", "কাস্টমার সাপোর্ট"),
-    visibleAreaIds: ["area-overview", "area-returns-support"],
-    restrictedAreaIds: ["area-sellers", "area-catalog", "area-orders", "area-content"],
-    overviewNote: l("Support views are emphasised. Finance views are not part of this role.", "সাপোর্ট দৃশ্য জোর দেওয়া হয়েছে। ফাইন্যান্স দৃশ্য এই ভূমিকার অংশ নয়।"),
+    visibleAreaIds: ["area-overview", "area-sellers", "area-returns-support"],
+    restrictedAreaIds: ["area-catalog", "area-orders", "area-content"],
+    overviewNote: l("Support views and read only seller reports are emphasised. Finance views are not part of this role.", "সাপোর্ট দৃশ্য এবং শুধু পড়ার বিক্রেতা রিপোর্ট জোর দেওয়া হয়েছে। ফাইন্যান্স দৃশ্য এই ভূমিকার অংশ নয়।"),
   },
   {
     roleKey: "finance_settlements",
