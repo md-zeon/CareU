@@ -36,7 +36,7 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | 17 | Seller earnings, payouts, and support journey | Phase 2 · Seller journeys | in-progress |
 | 18 | Platform admin shell and overview journey | Phase 3 · Admin journeys | done |
 | 19 | Platform seller, shop, and listing moderation journey | Phase 3 · Admin journeys | done |
-| 20 | Platform catalog, pricing, and inventory operations journey | Phase 3 · Admin journeys | planned |
+| 20 | Platform catalog, pricing, and inventory operations journey | Phase 3 · Admin journeys | done |
 | 21 | Platform orders, payments, COD, and delivery operations journey | Phase 3 · Admin journeys | planned |
 | 22 | Platform returns, refunds, disputes, support, and settlements journey | Phase 3 · Admin journeys | planned |
 | 23 | Platform content, theme, notifications, and analytics journey | Phase 3 · Admin journeys | planned |
@@ -313,10 +313,16 @@ spec [0015](../specs/0015-platform-seller-shop-listing-moderation/index.md)
   - [x] Milestone 4: build the trust actions flow and apply persona visibility and gates, satisfies **AC-9**, **AC-10**
   - [x] Milestone 5: complete scenario states, bilingual strings, pagination, noindex metadata, sitemap exclusion, and the boundary pass, satisfies **AC-2**, **AC-12**, **AC-13**
 
-### 20. Platform catalog, pricing, and inventory operations journey · needs a decision
+### 20. Platform catalog, pricing, and inventory operations journey · done
 Prototype CareU and platform catalog operations: categories and attributes, CareU first party products and pricing views, procurement and stock operation screens, and low stock states on mock data.
 **Done when:** a mock platform operator can navigate catalog, pricing, and inventory screens and see clear operational states without real writes.
-- [ ] Design it (spec): `/architect platform catalog, pricing, and inventory operations journey`
+spec [0016](../specs/0016-platform-catalog-pricing-inventory-operations/index.md)
+- [x] Design it (spec): `/architect platform catalog, pricing, and inventory operations journey`
+- [x] Build it: `/develop platform catalog, pricing, and inventory operations journey`
+  - [x] Milestone 1: add catalog mock contracts, seeded fixtures, localized text, getters, scope map, scenario helpers, zod schemas, and the versioned store with persona reset, satisfies **AC-2**, **AC-3**, **AC-5**, **AC-6**, **AC-11**, **AC-13**
+  - [x] Milestone 2: build the operations hub, category tree, and product pricing screens with category create and price set actions, satisfies **AC-1**, **AC-2**, **AC-3**, **AC-4**
+  - [x] Milestone 3: build procurement and inventory screens with receipts, stock ledger, adjustments, and low stock alerts, satisfies **AC-5**, **AC-6**, **AC-7**, **AC-8**
+  - [x] Milestone 4: wire role gates, activity history, validation and recovery, scenarios, messages, noindex metadata, and the boundary pass, satisfies **AC-9**, **AC-10**, **AC-11**, **AC-12**, **AC-14**
 
 ### 21. Platform orders, payments, COD, and delivery operations journey · needs a decision
 Prototype operations screens for orders, shipments, payment states, cash on delivery tracking, delivery assignment, and tracking oversight, reflecting CareU ownership of COD workflows in labels and states.
