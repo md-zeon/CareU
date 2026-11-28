@@ -17,6 +17,8 @@ import { SellerOnboardingStoreProvider } from "@/lib/store/seller/provider";
 import { SellerShopStoreProvider } from "@/lib/store/seller/shop-provider";
 import { SellerCatalogStoreProvider } from "@/lib/store/seller/catalog-provider";
 import { SellerFulfillmentStoreProvider } from "@/lib/store/seller/fulfillment-provider";
+import { SellerMoneyStoreProvider } from "@/lib/store/seller/money-provider";
+import { SellerSupportDraftStoreProvider } from "@/lib/store/seller/support-draft-provider";
 import { PrototypeChrome } from "@/components/prototype/PrototypeChrome";
 
 const inter = Inter({
@@ -102,12 +104,16 @@ export default async function LocaleLayout({ children }: LocaleLayoutProps) {
                 <SellerShopStoreProvider>
                   <SellerCatalogStoreProvider>
                     <SellerFulfillmentStoreProvider>
-                      <AccountStoreProvider>
-                        <SupportStoreProvider>
-                          {children}
-                          <PrototypeChrome />
-                        </SupportStoreProvider>
-                      </AccountStoreProvider>
+                      <SellerMoneyStoreProvider>
+                        <SellerSupportDraftStoreProvider>
+                          <AccountStoreProvider>
+                            <SupportStoreProvider>
+                              {children}
+                              <PrototypeChrome />
+                            </SupportStoreProvider>
+                          </AccountStoreProvider>
+                        </SellerSupportDraftStoreProvider>
+                      </SellerMoneyStoreProvider>
                     </SellerFulfillmentStoreProvider>
                   </SellerCatalogStoreProvider>
                 </SellerShopStoreProvider>

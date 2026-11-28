@@ -2,6 +2,7 @@
 
 import type { ShopRoleKey } from "../../authz/roles";
 import type { MockShopStatus } from "../../mock/shops/types";
+import { SELLER_FIRST_PARTY_SHOP_ID } from "../../mock/seller/types.ts";
 import { SELLER_ONBOARDING_PERSONA_IDS } from "./types.ts";
 
 export type SellerShopStatus = Extract<MockShopStatus, "active" | "paused" | "suspended">;
@@ -100,6 +101,11 @@ export function sellerShopAccessForPersona(personaId: string | null): SellerShop
   if (personaId === "persona-seller-staff") return "staff";
   if (personaId === "persona-careu-shop-staff") return "first_party";
   return null;
+}
+
+/** First party shop staff never receive seller money drafts. */
+export function isFirstPartySellerShop(shopId: string | null): boolean {
+  return shopId === SELLER_FIRST_PARTY_SHOP_ID;
 }
 
 export function canEditShopProfile(access: SellerShopAccess | null): boolean {

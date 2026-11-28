@@ -13,7 +13,7 @@ This umbrella covers the five seller prototype journeys recorded as scope featur
 2. [0013-seller-dashboard-shop-management.md](0013-seller-dashboard-shop-management.md): seller home, shop profile, staff views, and shop status screens for scope feature 14.
 3. [0013-seller-catalog-listings-inventory.md](0013-seller-catalog-listings-inventory.md): listings, variants, pricing, media placeholders, and stock screens for scope feature 15.
 4. [0013-seller-orders-fulfillment-delivery.md](0013-seller-orders-fulfillment-delivery.md): order lists, shipment detail, fulfillment steps, delivery, and proof of delivery views for scope feature 16.
-5. [0013-seller-earnings-payouts-support.md](0013-seller-earnings-payouts-support.md): commission summaries, balances, payout history, cash on delivery status views, and support entry for scope feature 17.
+5. [0013-seller-earnings-payouts-support/index.md](0013-seller-earnings-payouts-support/index.md): commission summaries, balances, payout history, cash on delivery status views, and support entry for scope feature 17.
 
 ## Cross child contract
 

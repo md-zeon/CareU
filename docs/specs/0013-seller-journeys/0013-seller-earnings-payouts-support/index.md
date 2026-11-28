@@ -120,6 +120,4 @@ Build approach: **Facade**. Lead with the money hub, then add payout, cash on de
 ## Follow-up
 
 1. [ ] Confirm commission rates, payout cadence, payout threshold, refund limits, and return window before backend wiring.
-2. [ ] Register every earnings, payout, cash on delivery, and support scenario in `prototypeJourneyShortcuts`.
-
-Inline rationale: this journey reuses the accepted money and support mock records so the prototype can show the boundary between seller earnings and CareU first party treatment without inventing policy values.
+2. [x] Register every earnings, payout, cash on delivery, and support scenario in `prototypeJourneyShortcuts`.

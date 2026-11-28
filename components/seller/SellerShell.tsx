@@ -47,6 +47,14 @@ export function SellerShell({ locale, children }: { locale: Locale; children: Re
     { key: "nav.dashboard", href: "/seller/dashboard", exact: false },
     { key: "nav.listings", href: "/seller/listings", exact: false },
     { key: "nav.orders", href: "/seller/orders", exact: false },
+    ...(isCareU
+      ? []
+      : [
+          { key: "nav.earnings", href: "/seller/earnings", exact: false },
+          { key: "nav.payouts", href: "/seller/payouts", exact: false },
+        ]),
+    { key: "nav.cod", href: "/seller/cod", exact: false },
+    { key: "nav.supportCases", href: "/seller/support/cases", exact: false },
     { key: "nav.inventory", href: "/seller/inventory", exact: false },
     { key: "nav.profile", href: "/seller/profile", exact: false },
     { key: "nav.staff", href: "/seller/staff", exact: false },

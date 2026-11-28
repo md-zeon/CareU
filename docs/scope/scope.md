@@ -279,12 +279,12 @@ spec [0013](../specs/0013-seller-journeys/index.md)
 ### 17. Seller earnings, payouts, and support journey · in-progress
 Prototype seller facing money and help views: commission and balance summaries, payout history, COD related status views, and support or dispute entry points, clearly separated from CareU first party treatment in labels and mock data.
 **Done when:** a mock seller can understand earnings, payout, and support screens with clear states and no real financial processing.
-spec [0013](../specs/0013-seller-journeys/index.md)
+spec [0013](../specs/0013-seller-journeys/index.md) · code in `lib/mock/seller/`, `lib/store/seller/`, `components/seller/money/`, `components/seller/support/`, `app/[locale]/(storefront)/seller/`, `lib/prototype/config.ts`, `lib/i18n/messages/en.json`, `lib/i18n/messages/bn.json`
 - [x] Design it (spec): `/architect seller earnings, payouts, and support journey`
-- [ ] Build it: `/develop seller earnings, payouts, and support journey`
-  - [ ] Milestone 1: add money, payout, commission, cash on delivery, and seller case getters plus the versioned money and support draft stores, satisfies **AC-1**, **AC-2**, **AC-6**
-  - [ ] Milestone 2: build the money hub, payout history, and cash on delivery status screens with first party separation and unconfirmed policy labels, satisfies **AC-1**, **AC-2**, **AC-3**, **AC-4**, **AC-5**
-  - [ ] Milestone 3: build support and dispute entry screens, then run the scenario, bilingual, noindex, and switcher shortcut pass, satisfies **AC-3**, **AC-6**
+- [x] Build it: `/develop seller earnings, payouts, and support journey`
+  - [x] Milestone 1: add money, payout, commission, cash on delivery, and seller case getters plus the versioned money and support draft stores, satisfies **AC-1**, **AC-2**, **AC-6**
+  - [x] Milestone 2: build the money hub, payout history, and cash on delivery status screens with first party separation and unconfirmed policy labels, satisfies **AC-1**, **AC-2**, **AC-3**, **AC-4**, **AC-5**
+  - [x] Milestone 3: build support and dispute entry screens, then run the scenario, bilingual, noindex, and switcher shortcut pass, satisfies **AC-3**, **AC-6**
 
 ## Phase 3: Platform and admin journeys (UI prototype)
 
