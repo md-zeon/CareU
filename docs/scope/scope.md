@@ -34,7 +34,7 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | 15 | Seller catalog, listings, and inventory journey | Phase 2 · Seller journeys | in-progress |
 | 16 | Seller orders, fulfillment, and delivery journey | Phase 2 · Seller journeys | in-progress |
 | 17 | Seller earnings, payouts, and support journey | Phase 2 · Seller journeys | in-progress |
-| 18 | Platform admin shell and overview journey | Phase 3 · Admin journeys | planned |
+| 18 | Platform admin shell and overview journey | Phase 3 · Admin journeys | done |
 | 19 | Platform seller, shop, and listing moderation journey | Phase 3 · Admin journeys | planned |
 | 20 | Platform catalog, pricing, and inventory operations journey | Phase 3 · Admin journeys | planned |
 | 21 | Platform orders, payments, COD, and delivery operations journey | Phase 3 · Admin journeys | planned |
@@ -290,10 +290,16 @@ spec [0013](../specs/0013-seller-journeys/index.md) · code in `lib/mock/seller/
 
 Build each platform and admin journey as a complete clickable flow on placeholder and mock data, including navigation and empty, loading, error, and success states, before moving to the next journey.
 
-### 18. Platform admin shell and overview journey · needs a decision
+### 18. Platform admin shell and overview journey · done
 Prototype the platform admin shell: navigation, overview dashboard, key metrics cards, alerts, and role aware entry points inspired by the reference admin demo but adapted to CareU operations.
 **Done when:** a mock platform user can move through the admin home and reach each admin area with consistent layout and states.
-- [ ] Design it (spec): `/architect platform admin shell and overview journey`
+spec [0014](../specs/0014-platform-admin-shell-overview/index.md)
+- [x] Design it (spec): `/architect platform admin shell and overview journey`
+- [x] Build it: `/develop platform admin shell and overview journey`
+  - [x] Milestone 1: add typed platform admin mock contracts, fixtures, scenario helpers, persona scope mapping, and route/area config, satisfies **AC-2**, **AC-4**, **AC-5**
+  - [x] Milestone 2: build the admin shell layout and rich overview dashboard with metric cards, Recharts charts, breakdowns, recent activity tables, and alerts, satisfies **AC-1**, **AC-2**, **AC-4**, **AC-5**, **AC-6**
+  - [x] Milestone 3: build tailored landings for the five Phase 3 areas with role aware visibility and no access states for restricted direct visits, satisfies **AC-2**, **AC-3**, **AC-5**, **AC-6**
+  - [x] Milestone 4: complete default, loading, empty, error, inline, and gate states, then register shortcuts/scenarios, add `en`/`bn` strings, apply `noindex`, and run the prototype boundary pass, satisfies **AC-1**, **AC-2**, **AC-5**, **AC-6**, **AC-7**
 
 ### 19. Platform seller, shop, and listing moderation journey · needs a decision
 Prototype admin screens for seller applications, shop approvals and status, listing review and moderation, and trust actions using mock records and review states.

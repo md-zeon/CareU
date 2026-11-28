@@ -75,6 +75,7 @@ export default async function LocaleLayout({ children }: LocaleLayoutProps) {
     Tracking?: AbstractIntlMessages;
     Support?: AbstractIntlMessages;
     Seller?: AbstractIntlMessages;
+    Admin?: AbstractIntlMessages;
   };
   const clientMessages = {
     PrototypeAccess: messages.PrototypeAccess ?? {},
@@ -89,6 +90,7 @@ export default async function LocaleLayout({ children }: LocaleLayoutProps) {
     Tracking: messages.Tracking ?? {},
     Support: messages.Support ?? {},
     Seller: messages.Seller ?? {},
+    Admin: messages.Admin ?? {},
   };
 
   return (

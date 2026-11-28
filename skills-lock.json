@@ -134,6 +134,13 @@
       "skillPath": "prisma-upgrade-v7/SKILL.md",
       "computedHash": "f6e8519788f89e6ee404091eba28236af67551e450f100c9595b208d840770d9"
     },
+    "recharts": {
+      "source": "andy-spike/skills",
+      "commit": "2737eadc3b88390775e71b4e0e4c5e1571607409",
+      "sourceType": "github",
+      "skillPath": "skills/recharts/SKILL.md",
+      "computedHash": "a2c9d5fd941c2fb7596dd1b2ad1e9eb000b2a2efdc57539990ad56ba580550a6"
+    },
     "scope": {
       "source": "jsmastery-pro/skills",
       "sourceType": "github",

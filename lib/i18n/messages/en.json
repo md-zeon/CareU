@@ -1713,5 +1713,117 @@
       "fulfillmentRecipientRequired": "Enter the recipient name, 2 to 80 characters.",
       "fulfillmentConfirmationRequired": "Confirm delivery before saving."
     }
+  },
+  "Admin": {
+    "prototypeBadge": "Prototype only",
+    "prototypeNote": "Admin prototype. Roles, metrics, and alerts are mock display state, not real access control or live data.",
+    "workspaceTitle": "CareU admin",
+    "workspaceIntro": "A clickable review surface for the platform areas planned for Phase 3.",
+    "viewingAs": "Viewing as",
+    "roleLabel": "Role",
+    "shell": {
+      "sidebarLabel": "Admin navigation",
+      "collapseSidebar": "Collapse sidebar",
+      "expandSidebar": "Expand sidebar",
+      "globalSearchLabel": "Global search",
+      "globalSearchPlaceholder": "Search orders, sellers, listings",
+      "searchNotice": "Global search is a prototype control. No results are loaded.",
+      "notificationsLabel": "Notifications and alerts",
+      "alertsBadge": "{count} alerts",
+      "notificationsPanelTitle": "Recent alerts",
+      "notificationsPanelEmpty": "No alerts in this view.",
+      "markAllSeen": "Mark all as seen",
+      "markedSeen": "Marked as seen in this browser only.",
+      "openAlert": "Open related area",
+      "helpLabel": "Help",
+      "helpTitle": "About this prototype",
+      "helpMessage": "Every value here is mock data. Role visibility is display only and is replaced by server checks in later wiring.",
+      "languageLabel": "Language",
+      "personaLabel": "Mock persona",
+      "closePanel": "Close panel"
+    },
+    "nav": {
+      "overviewGroup": "Overview",
+      "operationsGroup": "Operations",
+      "governanceGroup": "Governance"
+    },
+    "overview": {
+      "eyebrow": "Platform overview",
+      "title": "Admin overview",
+      "intro": "Operations, sales, and risk signals across CareU and marketplace sellers.",
+      "roleNote": "This view is tailored to the active mock persona.",
+      "groupOperations": "Operations",
+      "groupSales": "Sales",
+      "groupRisk": "Risk and queues",
+      "trendUp": "Up",
+      "trendDown": "Down",
+      "trendNeutral": "Steady",
+      "chartsSection": "Trends",
+      "breakdownsSection": "Breakdowns",
+      "activitySection": "Recent activity",
+      "alertsSection": "Recent alerts",
+      "openArea": "Open area",
+      "viewAllAlerts": "View alerts",
+      "tableColumns": {
+        "item": "Reference",
+        "details": "Details",
+        "status": "Status",
+        "amount": "Amount",
+        "date": "When"
+      },
+      "noAlertsTitle": "No alerts",
+      "noAlertsMessage": "Nothing needs review in this view right now.",
+      "successTitle": "Overview ready",
+      "successMessage": "Mock overview data loaded for review."
+    },
+    "alerts": {
+      "info": "Info",
+      "warning": "Warning",
+      "critical": "Critical"
+    },
+    "area": {
+      "eyebrow": "Platform area",
+      "atAGlance": "At a glance",
+      "plannedActions": "Planned actions",
+      "plannedNote": "These actions are placeholders for a later journey. Nothing here writes to a backend.",
+      "supportEmphasis": "Support view",
+      "financeEmphasis": "Finance view",
+      "separationNote": "Support and finance work are shown separately for role clarity.",
+      "loadingTitle": "Loading area content",
+      "loadingMessage": "Preparing this admin area for review.",
+      "emptyTitle": "Nothing to show yet",
+      "emptyMessage": "This area has no mock summary cards in the selected state.",
+      "errorTitle": "Could not load this area",
+      "errorMessage": "This admin area hit an unexpected prototype state.",
+      "retry": "Try again",
+      "successTitle": "Area ready",
+      "successMessage": "Mock area content loaded for review."
+    },
+    "state": {
+      "chartLoading": "Charts are loading",
+      "chartEmpty": "No chart data in this state",
+      "chartError": "Charts could not be loaded",
+      "tableLoading": "Table is loading",
+      "tableEmpty": "No rows in this state",
+      "tableError": "Table could not be loaded",
+      "alertsLoading": "Alerts are loading",
+      "alertsEmpty": "No alerts in this state",
+      "alertsError": "Alerts could not be loaded",
+      "retry": "Try again"
+    },
+    "access": {
+      "noAccessTitle": "Not available for this role",
+      "noAccessMessage": "This mock persona cannot see this area. Role visibility here is prototype display state, not real authorization.",
+      "restrictedArea": "Restricted area",
+      "backToOverview": "Back to overview",
+      "switchPersona": "Switch mock persona",
+      "notFoundTitle": "Area not found",
+      "notFoundMessage": "This admin link does not match a prototype area."
+    },
+    "chart": {
+      "valueLabel": "Value",
+      "shareLabel": "Share",
+      "dataNote": "Mock values for review only."
+    }
   }
 }
