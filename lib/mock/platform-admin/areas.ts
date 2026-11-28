@@ -21,7 +21,12 @@ const allRoles: AdminPlatformRole[] = [
 
 const adminOnly: AdminPlatformRole[] = ["platform_admin"];
 const catalogRoles: AdminPlatformRole[] = ["platform_admin", "catalogue_pricing", "inventory_procurement"];
-const orderRoles: AdminPlatformRole[] = ["platform_admin", "inventory_procurement", "delivery_operations"];
+const operationsRoles: AdminPlatformRole[] = [
+  "platform_admin",
+  "delivery_operations",
+  "finance_settlements",
+  "customer_support",
+];
 const supportRoles: AdminPlatformRole[] = ["platform_admin", "customer_support", "finance_settlements"];
 
 export const adminAreas: AdminArea[] = [
@@ -70,8 +75,8 @@ export const adminAreas: AdminArea[] = [
     href: "/admin/orders",
     group: "operations",
     sortOrder: 3,
-    status: "placeholder",
-    allowedPersonaRoles: orderRoles,
+    status: "available",
+    allowedPersonaRoles: operationsRoles,
   },
   {
     id: "area-returns-support",
@@ -117,9 +122,9 @@ export const adminPersonaScopes: AdminPersonaScope[] = [
   {
     roleKey: "inventory_procurement",
     label: l("Inventory and procurement", "ইনভেন্টরি ও ক্রয়"),
-    visibleAreaIds: ["area-overview", "area-catalog", "area-orders"],
-    restrictedAreaIds: ["area-sellers", "area-returns-support", "area-content"],
-    overviewNote: l("Inventory and delivery entry points are emphasised. Finance actions stay out of this view.", "ইনভেন্টরি ও ডেলিভারির প্রবেশ পথ জোর দেওয়া হয়েছে। ফাইন্যান্স কাজ এই ভিউতে নেই।"),
+    visibleAreaIds: ["area-overview", "area-catalog"],
+    restrictedAreaIds: ["area-sellers", "area-orders", "area-returns-support", "area-content"],
+    overviewNote: l("Inventory entry points are emphasised. Delivery and finance actions stay out of this view.", "ইনভেন্টরির প্রবেশ পথ জোর দেওয়া হয়েছে। ডেলিভারি ও ফাইন্যান্স কাজ এই ভিউতে নেই।"),
   },
   {
     roleKey: "delivery_operations",
@@ -131,15 +136,15 @@ export const adminPersonaScopes: AdminPersonaScope[] = [
   {
     roleKey: "customer_support",
     label: l("Customer support", "কাস্টমার সাপোর্ট"),
-    visibleAreaIds: ["area-overview", "area-sellers", "area-returns-support"],
-    restrictedAreaIds: ["area-catalog", "area-orders", "area-content"],
-    overviewNote: l("Support views and read only seller reports are emphasised. Finance views are not part of this role.", "সাপোর্ট দৃশ্য এবং শুধু পড়ার বিক্রেতা রিপোর্ট জোর দেওয়া হয়েছে। ফাইন্যান্স দৃশ্য এই ভূমিকার অংশ নয়।"),
+    visibleAreaIds: ["area-overview", "area-sellers", "area-orders", "area-returns-support"],
+    restrictedAreaIds: ["area-catalog", "area-content"],
+    overviewNote: l("Support views and read only order reports are emphasised. Finance views are not part of this role.", "সাপোর্ট দৃশ্য এবং শুধু পড়ার অর্ডার রিপোর্ট জোর দেওয়া হয়েছে। ফাইন্যান্স দৃশ্য এই ভূমিকার অংশ নয়।"),
   },
   {
     roleKey: "finance_settlements",
     label: l("Finance and settlements", "ফাইন্যান্স ও সেটেলমেন্ট"),
-    visibleAreaIds: ["area-overview", "area-returns-support"],
-    restrictedAreaIds: ["area-sellers", "area-catalog", "area-orders", "area-content"],
-    overviewNote: l("Settlement views are emphasised. Support actions are not part of this role.", "সেটেলমেন্ট দৃশ্য জোর দেওয়া হয়েছে। সাপোর্ট কাজ এই ভূমিকার অংশ নয়।"),
+    visibleAreaIds: ["area-overview", "area-orders", "area-returns-support"],
+    restrictedAreaIds: ["area-sellers", "area-catalog", "area-content"],
+    overviewNote: l("Payment and cash collection views are emphasised. Delivery actions are not part of this role.", "পেমেন্ট ও কেওডি সংগ্রহের দৃশ্য জোর দেওয়া হয়েছে। ডেলিভারি কাজ এই ভূমিকার অংশ নয়।"),
   },
 ];

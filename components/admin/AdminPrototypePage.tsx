@@ -7,6 +7,7 @@ import type { Locale } from "@/lib/i18n/routing";
 import { parseAdminScenario } from "@/lib/mock/platform-admin";
 import { CatalogStoreProvider } from "@/lib/store/admin/catalog-provider";
 import { ModerationStoreProvider } from "@/lib/store/admin/moderation-provider";
+import { OperationsStoreProvider } from "@/lib/store/admin/operations-provider";
 import { AdminShell } from "./AdminShell";
 
 export function AdminPrototypePage({
@@ -26,12 +27,14 @@ export function AdminPrototypePage({
     >
       <ModerationStoreProvider>
         <CatalogStoreProvider>
-          <AdminShell
-            locale={locale}
-            alertScenario={parseAdminScenario(searchParams.get("alerts"))}
-          >
-            {children}
-          </AdminShell>
+          <OperationsStoreProvider>
+            <AdminShell
+              locale={locale}
+              alertScenario={parseAdminScenario(searchParams.get("alerts"))}
+            >
+              {children}
+            </AdminShell>
+          </OperationsStoreProvider>
         </CatalogStoreProvider>
       </ModerationStoreProvider>
     </PrototypeGate>

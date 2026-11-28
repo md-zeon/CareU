@@ -37,7 +37,7 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | 18 | Platform admin shell and overview journey | Phase 3 · Admin journeys | done |
 | 19 | Platform seller, shop, and listing moderation journey | Phase 3 · Admin journeys | done |
 | 20 | Platform catalog, pricing, and inventory operations journey | Phase 3 · Admin journeys | done |
-| 21 | Platform orders, payments, COD, and delivery operations journey | Phase 3 · Admin journeys | planned |
+| 21 | Platform orders, payments, COD, and delivery operations journey | Phase 3 · Admin journeys | in-progress |
 | 22 | Platform returns, refunds, disputes, support, and settlements journey | Phase 3 · Admin journeys | planned |
 | 23 | Platform content, theme, notifications, and analytics journey | Phase 3 · Admin journeys | planned |
 | 24 | UI approval checkpoint and backend wiring plan | After UI approval | planned |
@@ -324,10 +324,16 @@ spec [0016](../specs/0016-platform-catalog-pricing-inventory-operations/index.md
   - [x] Milestone 3: build procurement and inventory screens with receipts, stock ledger, adjustments, and low stock alerts, satisfies **AC-5**, **AC-6**, **AC-7**, **AC-8**
   - [x] Milestone 4: wire role gates, activity history, validation and recovery, scenarios, messages, noindex metadata, and the boundary pass, satisfies **AC-9**, **AC-10**, **AC-11**, **AC-12**, **AC-14**
 
-### 21. Platform orders, payments, COD, and delivery operations journey · needs a decision
+### 21. Platform orders, payments, COD, and delivery operations journey · in-progress
 Prototype operations screens for orders, shipments, payment states, cash on delivery tracking, delivery assignment, and tracking oversight, reflecting CareU ownership of COD workflows in labels and states.
 **Done when:** a mock operations user can inspect and progress order, payment, COD, and delivery UI flows with complete states on mock data.
-- [ ] Design it (spec): `/architect platform orders, payments, cod, and delivery operations journey`
+spec [0017](../specs/0017-platform-orders-payments-cod-delivery-operations/index.md)
+- [x] Design it (spec): `/architect platform orders, payments, cod, and delivery operations journey`
+- [x] Build it: `/develop platform orders, payments, cod, and delivery operations journey`
+  - [x] Milestone 1: add operations mock contracts, seeded fixtures, getters, scenario helpers, persona scope, zod schemas, and the versioned store with persona reset, satisfies **AC-12**, **AC-13**, **AC-14**, **AC-15**
+  - [x] Milestone 2: build the operations hub and the orders queue and detail thread with snapshots, shipment history, and simulated steps, satisfies **AC-1**, **AC-2**, **AC-3**, **AC-16**
+  - [x] Milestone 3: build payments and cash on delivery work areas with reasoned reconciliation, lifecycle records, discrepancy resolution, and activity events, satisfies **AC-4**, **AC-5**, **AC-6**, **AC-7**, **AC-11**
+  - [x] Milestone 4: build delivery assignment and proof views, then apply role gates, scenario states, bilingual strings, noindex metadata, switcher shortcuts, and the boundary pass, satisfies **AC-8**, **AC-9**, **AC-10**, **AC-11**, **AC-14**, **AC-15**, **AC-16**
 
 ### 22. Platform returns, refunds, disputes, support, and settlements journey · needs a decision
 Prototype admin and finance adjacent screens for returns, refunds, disputes, support cases, seller balances, and payout batches, keeping support and financial views clearly separated in the UI.
