@@ -39,7 +39,7 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | 20 | Platform catalog, pricing, and inventory operations journey | Phase 3 · Admin journeys | done |
 | 21 | Platform orders, payments, COD, and delivery operations journey | Phase 3 · Admin journeys | done |
 | 22 | Platform returns, refunds, disputes, support, and settlements journey | Phase 3 · Admin journeys | done |
-| 23 | Platform content, theme, notifications, and analytics journey | Phase 3 · Admin journeys | planned |
+| 23 | Platform content, theme, notifications, and analytics journey | Phase 3 · Admin journeys | in-progress |
 | 24 | UI approval checkpoint and backend wiring plan | After UI approval | planned |
 | 25 | Wire foundations, auth, roles, and media to the UI | Later · Backend wiring | planned |
 | 26 | Wire customer commerce and fulfillment flows | Later · Backend wiring | planned |
@@ -347,10 +347,17 @@ spec [0018](../specs/0018-platform-returns-refunds-disputes-support-settlements/
   - [x] Milestone 4: build disputes and support workspaces with both explanations, evidence, history, internal notes, and separated decisions, satisfies **AC-7**, **AC-8**, **AC-14**
   - [x] Milestone 5: build balances and payouts with derived eligibility, first party exclusion, batch approval, item outcomes, partial display, then finish the end to end thread, scenarios, bilingual boundary pass, and prototype tests, satisfies **AC-9**, **AC-10**, **AC-11**, **AC-12**, **AC-13**, **AC-16**, **AC-17**, **AC-18**
 
-### 23. Platform content, theme, notifications, and analytics journey · needs a decision
+### 23. Platform content, theme, notifications, and analytics journey
 Prototype content and governance screens: homepage and page content editing, theme settings, notification templates and history views, and seller versus CareU analytics views, all on mock data.
 **Done when:** a mock authorized user can move through content, theme, notification, and reporting screens with clear scope separation and complete UI states.
-- [ ] Design it (spec): `/architect platform content, theme, notifications, and analytics journey`
+spec [0019](../specs/0019-platform-content-theme-notifications-analytics/index.md)
+- [x] Design it (spec): `/architect platform content, theme, notifications, and analytics journey`
+- [x] Build it: `/develop platform content, theme, notifications, and analytics journey`
+  - [x] Milestone 1: add the typed content, theme, notification, and analytics contracts, fixtures, getters, scenario helpers, persona scope map, stable ids, and pending markers, then the versioned store with zod schemas, typed envelopes, activity events, corrupted state fallback, persona reset, sanitizing helpers, and focused Node tests, satisfies **AC-2**, **AC-3**, **AC-4**, **AC-5**, **AC-6**, **AC-10**, **AC-12**, **AC-13**, **AC-14**, **AC-15**, **AC-16**, **AC-20**
+  - [x] Milestone 2: replace the placeholder with the hub, navigation, role scoped landings, routes, noindex metadata, mirrored bilingual messages, and switcher shortcuts, satisfies **AC-1**, **AC-2**, **AC-12**, **AC-15**, **AC-18**
+  - [x] Milestone 3: build the site content editor with locale tabs, ordered home blocks, support sections, lazy Tiptap rich text, sanitized preview, and publish overlay onto storefront fixtures, satisfies **AC-3**, **AC-4**, **AC-13**, **AC-15**
+  - [x] Milestone 4: build the theme workspace with presets, token fields, raw CSS panel, scoped preview, history, and restore, then the notification workspace with templates, versions, send rehearsal, delivery history, failure, and retry, satisfies **AC-5**, **AC-6**, **AC-7**, **AC-8**, **AC-9**, **AC-12**, **AC-13**, **AC-16**
+  - [x] Milestone 5: build the seller and CareU analytics views with fixed periods, lazy charts, pending markers, and field separation, then finish the end to end thread, scenario states, local placeholder images, bilingual and integer BDT boundary pass, and lint, typecheck, test, and build, satisfies **AC-10**, **AC-11**, **AC-15**, **AC-17**, **AC-18**, **AC-19**, **AC-20**
 
 ## After UI approval
 
@@ -411,6 +418,7 @@ Out of scope for the current roadmap pass, kept so the plan stays honest.
 - **Courier API integrations**: automated courier booking and live courier status updates · needs a decision
 - **Guest checkout**: buying without a customer account · needs a decision (confirmed not in launch policy; UI prototype follows sign in required checkout)
 - **Confirmed commerce policy values**: replace mock delivery charges and align payout and return rules once those policies are approved · from spec 0010
+- **Confirmed governance and reporting policy values**: confirm the pending commission, return, refund, delivery pricing, payout, and retention values before any analytics figure is treated as approved · from spec 0019
 - **Backorders and preorders**: selling items before stock is available · needs a decision
 
 ## Legend

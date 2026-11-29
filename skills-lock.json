@@ -159,6 +159,21 @@
       "skillPath": "skills/test/SKILL.md",
       "computedHash": "45c9c47797331cac473fc8d03ad4d1098ddba1f00fb81c43af9379378b2c75c1"
     },
+    "tiptap": {
+      "source": "ueberdosis/tiptap",
+      "commit": "018ab5478ccc7f3120486d0f94f3268732f5311b",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/tiptap/SKILL.md",
+      "computedHash": "75e80435dd1ff884dc0c7d20f06d593da95b10f836638631e7dc77b926905da3"
+    },
+    "tiptap-react": {
+      "source": "oakoss/agent-skills",
+      "commit": "85e3a3919d9e0ec7f7302a5143ec4b3e66f5f6ad",
+      "sourceType": "github",
+      "skillPath": "skills/tiptap/SKILL.md",
+      "computedHash": "6f7d1c39305979ffb14485b13eedcc33d0584d3502a919e458822fd86eba03cf",
+      "skillName": "tiptap"
+    },
     "two-factor-authentication-best-practices": {
       "source": "better-auth/skills",
       "sourceType": "github",

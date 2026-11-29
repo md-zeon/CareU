@@ -99,7 +99,7 @@ export const adminAreas: AdminArea[] = [
     href: "/admin/content",
     group: "governance",
     sortOrder: 5,
-    status: "placeholder",
+    status: "available",
     allowedPersonaRoles: adminOnly,
   },
 ];

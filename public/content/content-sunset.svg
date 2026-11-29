@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 200" role="img" aria-label="Sunset theme placeholder">
+  <rect width="480" height="200" rx="16" fill="#ffedd5"/>
+  <circle cx="96" cy="100" r="42" fill="#c2410c" opacity="0.18"/>
+  <rect x="164" y="48" width="222" height="14" rx="7" fill="#c2410c" opacity="0.7"/>
+  <rect x="164" y="78" width="180" height="10" rx="5" fill="#241b14" opacity="0.2"/>
+  <rect x="164" y="100" width="208" height="10" rx="5" fill="#241b14" opacity="0.14"/>
+  <rect x="164" y="132" width="80" height="24" rx="12" fill="#c2410c"/>
+</svg>
