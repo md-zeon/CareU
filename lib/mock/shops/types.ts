@@ -1,5 +1,5 @@
 import type { ShopRoleKey } from "@/lib/authz/roles";
-import type { LocalizedText } from "../types";
+import type { LocalizedText } from "../types.ts";
 
 export const SHOP_ROLE_KEYS = ["MANAGER", "CATALOGUE", "FULFILMENT", "SUPPORT"] as const satisfies readonly ShopRoleKey[];
 

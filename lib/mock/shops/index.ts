@@ -1,6 +1,6 @@
-import type { ScenarioOptions, ScenarioResult } from "../types";
+import type { ScenarioOptions, ScenarioResult } from "../types.ts";
 import { findById, l, withScenario } from "../types.ts";
-import type { MockSellerApplication, MockSellerStaff, MockShop, MockShopSummary } from "./types";
+import type { MockSellerApplication, MockSellerStaff, MockShop, MockShopSummary } from "./types.ts";
 
 export * from "./types.ts";
 

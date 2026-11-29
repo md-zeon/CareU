@@ -1,5 +1,5 @@
-import { l, type ScenarioOptions, type ScenarioResult, withScenario } from "../types";
-import type { MockMediaPlaceholder } from "./types";
+import { l, type ScenarioOptions, type ScenarioResult, withScenario } from "../types.ts";
+import type { MockMediaPlaceholder } from "./types.ts";
 
 /**
  * PLACEHOLDER: media tiles for the seller catalogue prototype only.

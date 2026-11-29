@@ -1,7 +1,7 @@
-import { mockBrands, mockCategories, mockListings, mockProducts, mockVariants } from "../catalog";
-import { mockShops } from "../shops";
-import type { LocalizedText, ScenarioOptions, ScenarioResult } from "../types";
-import { l, resolveScenario, scenarioError, withScenario } from "../types";
+import { mockBrands, mockCategories, mockListings, mockProducts, mockVariants } from "../catalog/index.ts";
+import { mockShops } from "../shops/index.ts";
+import type { LocalizedText, ScenarioOptions, ScenarioResult } from "../types.ts";
+import { l, resolveScenario, scenarioError, withScenario } from "../types.ts";
 import type {
   BreadcrumbItem,
   BrowsePageResult,
@@ -15,9 +15,9 @@ import type {
   ResolvedProductCard,
   SearchSuggestion,
   SortOption,
-} from "./types";
+} from "./types.ts";
 
-export * from "./types";
+export * from "./types.ts";
 
 export const BROWSE_PAGE_SIZE = 12;
 
@@ -435,7 +435,7 @@ function buildFacets(
 
   const facets: FacetDefinition[] = [];
 
-  if (surface === "search" || surface === "brand") {
+  if (surface === "search" || surface === "brand" || surface === "shop") {
     const catOptions: FacetOption[] = Array.from(categoryCounts.entries())
       .map(([id, count]) => {
         const cat = getCategoryById(id);
@@ -675,6 +675,24 @@ export function getSearchBrowseResult(
     breadcrumbs: [homeCrumb(), { label: l(`Search results for "${q}"`, `"${q}" এর সার্চ ফলাফল`) }],
     title: l(`Search results for "${q}"`, `"${q}" এর সার্চ ফলাফল`),
     description: l("Results from mock catalog and listings.", "মক ক্যাটালগ ও লিস্টিং থেকে ফলাফল।"),
+  });
+  if (scenario === "empty") return { scenario, data: { ...result, items: [], totalCount: 0, page: 1, pageCount: 1 } };
+  return { scenario, data: result };
+}
+
+export function getShopBrowseResult(
+  searchParams: { [key: string]: string | string[] | undefined } | URLSearchParams,
+  options?: ScenarioOptions,
+): ScenarioResult<BrowsePageResult | null> {
+  const scenario = resolveScenario(options);
+  if (scenario === "loading") return { scenario, data: null };
+  if (scenario === "error") return { scenario, data: null, message: scenarioError(l("Could not load shop.", "দোকান লোড করা যায়নি।").en, l("Could not load shop.", "দোকান লোড করা যায়নি।").bn) };
+  const state = parseBrowseQueryState(searchParams, "shop");
+  const base = resolveAllProductCards();
+  const result = composeResult("shop", base, state, {
+    breadcrumbs: [homeCrumb(), { label: l("Shop", "দোকান"), href: "/shop" }],
+    title: l("Shop", "দোকান"),
+    description: l("Browse all products available in the CareU prototype marketplace.", "কেয়ারইউ প্রোটোটাইপ মার্কেটপ্লেসের সব পণ্য ব্রাউজ করুন।"),
   });
   if (scenario === "empty") return { scenario, data: { ...result, items: [], totalCount: 0, page: 1, pageCount: 1 } };
   return { scenario, data: result };

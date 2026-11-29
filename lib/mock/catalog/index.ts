@@ -1,6 +1,6 @@
-import type { ScenarioOptions, ScenarioResult } from "../types";
-import { l, scenarioError, withScenario } from "../types";
-import { listingMatchesStatus, type SellerListingOptions } from "../seller/scenarios";
+import type { ScenarioOptions, ScenarioResult } from "../types.ts";
+import { l, scenarioError, withScenario } from "../types.ts";
+import { listingMatchesStatus, type SellerListingOptions } from "../seller/scenarios.ts";
 import type {
   MockBrand,
   MockCatalogOptions,
@@ -9,10 +9,10 @@ import type {
   MockMenuCategory,
   MockProduct,
   MockProductVariant,
-} from "./types";
+} from "./types.ts";
 
-export * from "./types";
-export * from "./media";
+export * from "./types.ts";
+export * from "./media.ts";
 
 export const mockCategories: MockCategory[] = [
   { id: "cat-mobile", slug: "mobile-phones-accessories", name: l("Mobile & Accessories", "মোবাইল ও আনুষাঙ্গিক"), parentId: null, image: "/products/product-1.svg", sortOrder: 1, description: l("Phones, chargers, and everyday accessories.", "ফোন, চার্জার এবং দৈনন্দিন আনুষাঙ্গিক।") },

@@ -1,5 +1,5 @@
-import type { LocalizedText } from "../types";
-import type { MockShop } from "../shops/types";
+import type { LocalizedText } from "../types.ts";
+import type { MockShop } from "../shops/types.ts";
 
 export type MockCollection = {
   id: string;
@@ -68,7 +68,7 @@ export type BrowseSortKey =
   | "rating"
   | "best-selling";
 
-export type BrowseSurface = "category" | "collection" | "brand" | "search";
+export type BrowseSurface = "category" | "collection" | "brand" | "search" | "shop";
 
 export type BrowseQueryState = {
   q?: string;
@@ -135,7 +135,7 @@ export type BrowsePageResult = {
   surface: BrowseSurface;
 };
 
-export type BrowseContextKind = "category" | "collection" | "brand" | "search";
+export type BrowseContextKind = "category" | "collection" | "brand" | "search" | "shop";
 
 export type BrowseResolution =
   | { status: "ok"; result: BrowsePageResult }
