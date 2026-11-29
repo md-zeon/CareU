@@ -1,5 +1,7 @@
 import { Suspense } from "react";
+import Link from "next/link";
 import { getTranslations } from "next-intl/server";
+import { StoreIcon } from "lucide-react";
 import AccountArea, { AccountAreaSkeleton } from "./AccountArea";
 import CartButton from "./CartButton";
 import HeaderLogo from "./HeaderLogo";
@@ -56,6 +58,25 @@ export default async function HeaderBar({
             labels={{ en: t("localeEn"), bn: t("localeBn") }}
             className="hidden lg:flex"
           />
+          <Link
+            href={`/${locale}/shop`}
+            className="hidden lg:inline-flex items-center gap-1.5 rounded-md px-2.5 py-2 text-sm font-medium transition-colors outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
+          >
+            <StoreIcon aria-hidden="true" className="size-4" />
+            <span>{t("shop")}</span>
+          </Link>
+          <Link
+            href={`/${locale}/support`}
+            className="hidden xl:inline-flex items-center gap-1.5 rounded-md px-2.5 py-2 text-sm font-medium transition-colors outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
+          >
+            {t("help")}
+          </Link>
+          <Link
+            href={`/${locale}/seller`}
+            className="hidden xl:inline-flex items-center gap-1.5 rounded-md px-2.5 py-2 text-sm font-medium transition-colors outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
+          >
+            <span>{t("sellOnCareu")}</span>
+          </Link>
           <TrackOrderLink locale={locale} className="hidden md:inline-flex" />
           <div className="hidden sm:block">
             <Suspense fallback={<AccountAreaSkeleton />}>

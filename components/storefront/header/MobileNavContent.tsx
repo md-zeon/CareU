@@ -2,9 +2,12 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import {
+  Briefcase,
   HeartIcon,
+  HelpCircleIcon,
   PackageSearchIcon,
   ShoppingBagIcon,
+  StoreIcon,
   type LucideIcon,
 } from "lucide-react";
 import {
@@ -62,7 +65,12 @@ export default async function MobileNavContent({
         />
       </section>
 
-      <section aria-label={t("account")} className="flex flex-col gap-0.5">
+      <section aria-label={t("browse")} className="flex flex-col gap-0.5">
+        <DrawerLink
+          href={`/${locale}/shop`}
+          label={t("shop")}
+          icon={StoreIcon}
+        />
         <DrawerLink
           href={`/${locale}/order/track`}
           label={t("trackOrder")}
@@ -78,6 +86,22 @@ export default async function MobileNavContent({
           label={t("cart")}
           icon={ShoppingBagIcon}
         />
+      </section>
+
+      <section aria-label={t("help")} className="flex flex-col gap-0.5">
+        <DrawerLink
+          href={`/${locale}/support`}
+          label={t("help")}
+          icon={HelpCircleIcon}
+        />
+        <DrawerLink
+          href={`/${locale}/seller`}
+          label={t("sellOnCareu")}
+          icon={Briefcase}
+        />
+      </section>
+
+      <section aria-label={t("account")} className="flex flex-col gap-0.5">
         <Suspense fallback={<AccountAreaSkeleton />}>
           <AccountArea locale={locale} />
         </Suspense>
