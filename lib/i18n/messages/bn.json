@@ -94,6 +94,7 @@
     "login": "সাইন ইন",
     "register": "অ্যাকাউন্ট তৈরি করুন",
     "forbidden": "অ্যাক্সেস নেই",
+    "shop": "দোকান",
     "collection": "কালেকশন",
     "brand": "ব্র্যান্ড",
     "category": "ক্যাটাগরি"
@@ -229,7 +230,10 @@
     "prototypeNote": "শুধু প্রোটোটাইপ: মক ডাটা, কোনো প্রকৃত ক্যাটালগ, কার্ট, উইশলিস্ট, অথ বা পেমেন্ট নেই।",
     "noMatchesTitle": "এই ফিল্টারে কোনো পণ্য নেই",
     "noMatchesMessage": "ফিল্টার সরান বা আরও পণ্য দেখতে ফিরে যান।",
-    "searchResultsFor": "\"{query}\" এর সার্চ ফলাফল"
+    "searchResultsFor": "\"{query}\" এর সার্চ ফলাফল",
+    "shopTitle": "দোকান",
+    "shopDescription": "এই প্রোটোটাইপ মার্কেটপ্লেসের সব পণ্য ব্রাউজ করুন।",
+    "shopBreadcrumb": "দোকান"
   },
   "Product": {
     "breadcrumbs": "ব্রেডক্রাম্ব",

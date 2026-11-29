@@ -28,7 +28,7 @@ export async function BrowseView({
     | { kind: "empty_query" }
     | { kind: "no_results"; data: BrowsePageResult }
     | { kind: "error" };
-  mode: "category" | "collection" | "brand" | "search";
+  mode: "category" | "collection" | "brand" | "search" | "shop";
 }) {
   const t = await getTranslations("Browse");
   const th = await getTranslations("Home");

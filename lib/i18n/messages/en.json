@@ -94,6 +94,7 @@
     "login": "Sign in",
     "register": "Create account",
     "forbidden": "Access denied",
+    "shop": "Shop",
     "collection": "Collection",
     "brand": "Brand",
     "category": "Category"
@@ -229,7 +230,10 @@
     "prototypeNote": "Prototype only: mock data, no real catalog, cart, wishlist, auth, or payment.",
     "noMatchesTitle": "No products match these filters",
     "noMatchesMessage": "Remove filters or go back to see more products.",
-    "searchResultsFor": "Search results for \"{query}\""
+    "searchResultsFor": "Search results for \"{query}\"",
+    "shopTitle": "Shop",
+    "shopDescription": "Browse all products available in this prototype marketplace.",
+    "shopBreadcrumb": "Shop"
   },
   "Product": {
     "breadcrumbs": "Breadcrumb",
