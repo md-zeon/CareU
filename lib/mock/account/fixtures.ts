@@ -1,9 +1,9 @@
 /** Representative fixtures for the customer account prototype. No backend writes. */
 
-import { bdtToPoisha } from "@/lib/money";
-import { l, type LocalizedText } from "../types";
-import { mockOrders, mockOrderItems, mockPayments, mockShipments, type MockOrder } from "../orders";
-import { mockShops } from "../shops";
+import { bdtToPoisha } from "../../money/index.ts";
+import { l, type LocalizedText } from "../types.ts";
+import { mockOrders, mockOrderItems, mockPayments, mockShipments, type MockOrder, type MockOrderItem } from "../orders/index.ts";
+import { mockShops } from "../shops/index.ts";
 import {
   ACCOUNT_CUSTOMER_ID,
   ORDER_STATUS_GROUPS,
@@ -15,7 +15,7 @@ import {
   type ShipmentStatusEvent,
   type ShipmentView,
   type ShopType,
-} from "./types";
+} from "./types.ts";
 
 export const accountCustomerIds: string[] = [ACCOUNT_CUSTOMER_ID, OTHER_CUSTOMER_ID];
 
@@ -98,7 +98,21 @@ const otherCustomerOrder: MockOrder = {
 };
 
 export const mockAccountOrders: MockOrder[] = [...mockOrders, otherCustomerOrder];
-export const accountOrderItems = mockOrderItems;
+
+/** One owned item for the other customer proves ownership filtering in return requests. */
+const otherCustomerItem: MockOrderItem = {
+  id: "oi-7",
+  orderId: "order-2000",
+  shipmentId: "ship-other",
+  listingId: "list-shirt-urban",
+  variantId: "var-shirt-m",
+  titleSnapshot: l("Cotton Shirt, size M", "সুতির শার্ট, সাইজ এম"),
+  quantity: 1,
+  unitPriceBdt: 12500,
+  lineTotalBdt: 12500,
+};
+
+export const accountOrderItems: MockOrderItem[] = [...mockOrderItems, otherCustomerItem];
 export const accountPayments = mockPayments;
 
 export function shopView(shopId: string): { name: LocalizedText; type: ShopType } {

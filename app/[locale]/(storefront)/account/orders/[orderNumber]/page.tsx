@@ -4,6 +4,7 @@ import { getLocale } from "next-intl/server";
 import { LoaderCircleIcon } from "lucide-react";
 import type { Locale } from "@/lib/i18n/routing";
 import { getAccountScenario } from "@/lib/mock/account";
+import { parseReturnsSupportScenario } from "@/lib/mock/platform-admin/returns-support";
 import { OrderDetailView } from "@/components/storefront/account/OrderDetailView";
 
 export const metadata: Metadata = {
@@ -14,7 +15,10 @@ export const metadata: Metadata = {
 export const instant = false;
 
 type OrderDetailParams = Promise<{ orderNumber: string }>;
-type OrderDetailSearchParams = Promise<{ scenario?: string | string[] | undefined }>;
+type OrderDetailSearchParams = Promise<{
+  scenario?: string | string[] | undefined;
+  returnItem?: string | string[] | undefined;
+}>;
 
 export default function OrderDetailPage({
   params,
@@ -45,6 +49,16 @@ async function OrderDetailContent({
 }) {
   const locale = (await getLocale()) as Locale;
   const { orderNumber } = await params;
-  const scenario = getAccountScenario((await searchParams).scenario);
-  return <OrderDetailView locale={locale} orderNumber={orderNumber} scenario={scenario} />;
+  const query = await searchParams;
+  const scenario = getAccountScenario(query.scenario);
+  const returnItem = Array.isArray(query.returnItem) ? query.returnItem[0] : query.returnItem;
+  return (
+    <OrderDetailView
+      locale={locale}
+      orderNumber={orderNumber}
+      scenario={scenario}
+      returnItem={returnItem}
+      returnScenario={parseReturnsSupportScenario(query.scenario)}
+    />
+  );
 }

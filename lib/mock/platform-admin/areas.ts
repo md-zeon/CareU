@@ -87,7 +87,7 @@ export const adminAreas: AdminArea[] = [
     href: "/admin/returns-support",
     group: "governance",
     sortOrder: 4,
-    status: "placeholder",
+    status: "available",
     allowedPersonaRoles: supportRoles,
   },
   {

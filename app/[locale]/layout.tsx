@@ -12,6 +12,7 @@ import { routing } from "@/lib/i18n/routing";
 import { PrototypeSessionProvider } from "@/lib/prototype/session";
 import { SharedPrototypeStoreProvider } from "@/lib/store/shared/provider";
 import { AccountStoreProvider } from "@/lib/store/account/provider";
+import { CustomerReturnStoreProvider } from "@/lib/store/account/return-requests-provider";
 import { SupportStoreProvider } from "@/lib/store/support/provider";
 import { SellerOnboardingStoreProvider } from "@/lib/store/seller/provider";
 import { SellerShopStoreProvider } from "@/lib/store/seller/shop-provider";
@@ -109,10 +110,12 @@ export default async function LocaleLayout({ children }: LocaleLayoutProps) {
                       <SellerMoneyStoreProvider>
                         <SellerSupportDraftStoreProvider>
                           <AccountStoreProvider>
-                            <SupportStoreProvider>
-                              {children}
-                              <PrototypeChrome />
-                            </SupportStoreProvider>
+                            <CustomerReturnStoreProvider>
+                              <SupportStoreProvider>
+                                {children}
+                                <PrototypeChrome />
+                              </SupportStoreProvider>
+                            </CustomerReturnStoreProvider>
                           </AccountStoreProvider>
                         </SellerSupportDraftStoreProvider>
                       </SellerMoneyStoreProvider>

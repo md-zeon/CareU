@@ -38,7 +38,7 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | 19 | Platform seller, shop, and listing moderation journey | Phase 3 · Admin journeys | done |
 | 20 | Platform catalog, pricing, and inventory operations journey | Phase 3 · Admin journeys | done |
 | 21 | Platform orders, payments, COD, and delivery operations journey | Phase 3 · Admin journeys | done |
-| 22 | Platform returns, refunds, disputes, support, and settlements journey | Phase 3 · Admin journeys | planned |
+| 22 | Platform returns, refunds, disputes, support, and settlements journey | Phase 3 · Admin journeys | done |
 | 23 | Platform content, theme, notifications, and analytics journey | Phase 3 · Admin journeys | planned |
 | 24 | UI approval checkpoint and backend wiring plan | After UI approval | planned |
 | 25 | Wire foundations, auth, roles, and media to the UI | Later · Backend wiring | planned |
@@ -335,10 +335,17 @@ spec [0017](../specs/0017-platform-orders-payments-cod-delivery-operations/index
   - [x] Milestone 3: build payments and cash on delivery work areas with reasoned reconciliation, lifecycle records, discrepancy resolution, and activity events, satisfies **AC-4**, **AC-5**, **AC-6**, **AC-7**, **AC-11**
   - [x] Milestone 4: build delivery assignment and proof views, then apply role gates, scenario states, bilingual strings, noindex metadata, switcher shortcuts, and the boundary pass, satisfies **AC-8**, **AC-9**, **AC-10**, **AC-11**, **AC-14**, **AC-15**, **AC-16**
 
-### 22. Platform returns, refunds, disputes, support, and settlements journey · needs a decision
+### 22. Platform returns, refunds, disputes, support, and settlements journey · done
 Prototype admin and finance adjacent screens for returns, refunds, disputes, support cases, seller balances, and payout batches, keeping support and financial views clearly separated in the UI.
 **Done when:** a mock authorized user can follow review and resolution style flows and see recorded outcomes and money impact states in UI only.
-- [ ] Design it (spec): `/architect platform returns, refunds, disputes, support, and settlements journey`
+spec [0018](../specs/0018-platform-returns-refunds-disputes-support-settlements/index.md) · code in `lib/mock/platform-admin/returns-support/`, `lib/store/admin/returns-support-*`, `lib/store/account/return-requests.ts`, `components/admin/returns-support/`, `components/storefront/account/ReturnRequestPanel.tsx`, `app/[locale]/(admin)/admin/returns-support/`, `tests/returns-support-prototype.test.ts`
+- [x] Design it (spec): `/architect platform returns, refunds, disputes, support, and settlements journey`
+- [x] Build it: `/develop platform returns, refunds, disputes, support, and settlements journey`
+  - [x] Milestone 1: add the typed returns support contract, fixtures, shared return, getters, scenario helpers, persona scope, and the two versioned stores with zod validation, envelopes, activity events, fallback, and persona reset, satisfies **AC-2**, **AC-4**, **AC-5**, **AC-6**, **AC-7**, **AC-8**, **AC-10**, **AC-11**, **AC-12**, **AC-13**, **AC-15**, **AC-16**
+  - [x] Milestone 2: wire the admin area hub, nav, role scoped landings, routes, noindex metadata, mirrored messages, and switcher shortcuts, satisfies **AC-1**, **AC-14**, **AC-17**
+  - [x] Milestone 3: build returns and refunds queues and details, then add the customer return panel and both directions of the stable id cross link, satisfies **AC-2**, **AC-3**, **AC-4**, **AC-5**, **AC-6**, **AC-16**
+  - [x] Milestone 4: build disputes and support workspaces with both explanations, evidence, history, internal notes, and separated decisions, satisfies **AC-7**, **AC-8**, **AC-14**
+  - [x] Milestone 5: build balances and payouts with derived eligibility, first party exclusion, batch approval, item outcomes, partial display, then finish the end to end thread, scenarios, bilingual boundary pass, and prototype tests, satisfies **AC-9**, **AC-10**, **AC-11**, **AC-12**, **AC-13**, **AC-16**, **AC-17**, **AC-18**
 
 ### 23. Platform content, theme, notifications, and analytics journey · needs a decision
 Prototype content and governance screens: homepage and page content editing, theme settings, notification templates and history views, and seller versus CareU analytics views, all on mock data.

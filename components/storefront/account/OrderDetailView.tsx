@@ -13,6 +13,7 @@ import {
   type AccountScenario,
   type ShipmentSummaryView,
 } from "@/lib/mock/account";
+import { getCustomerOwnedItems, type ReturnsSupportScenario } from "@/lib/mock/platform-admin/returns-support";
 import { useAccountCustomerId } from "@/lib/store/account/hooks";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
@@ -20,6 +21,7 @@ import { CardContent, CardHeader, CardShell, DetailShell } from "@/components/st
 import { EmptyState, ErrorState, LoadingState } from "@/components/storefront/states";
 import { pickText, withLocale } from "@/components/storefront/home/home-utils";
 import { useLastConfirmation } from "./useLastConfirmation";
+import { ReturnRequestPanel } from "./ReturnRequestPanel";
 
 function ShipmentCard({
   shipment,
@@ -72,13 +74,18 @@ export function OrderDetailView({
   locale,
   orderNumber,
   scenario,
+  returnItem,
+  returnScenario,
 }: {
   locale: Locale;
   orderNumber: string;
   scenario: AccountScenario;
+  returnItem?: string;
+  returnScenario: ReturnsSupportScenario;
 }) {
   const t = useTranslations("OrderDetail");
   const account = useTranslations("Account");
+  const returnRequests = useTranslations("Account.returnRequests");
   const customerId = useAccountCustomerId();
   const confirmation = useLastConfirmation();
   const variant = variantOf(scenario, "order");
@@ -115,6 +122,9 @@ export function OrderDetailView({
   }
 
   const detail = result.data;
+  const returnableItemIds = new Set(
+    getCustomerOwnedItems(customerId, orderNumber).map((item) => item.itemId),
+  );
 
   return (
     <div className="space-y-4">
@@ -175,6 +185,17 @@ export function OrderDetailView({
                             {item.variantTitle ? `${pickText(item.variantTitle, locale)} · ` : ""}
                             {t("quantityLabel")}: {item.quantity}
                           </p>
+                          {returnableItemIds.has(item.key) ? (
+                            <Link
+                              href={withLocale(
+                                locale,
+                                `/account/orders/${encodeURIComponent(orderNumber)}?returnItem=${encodeURIComponent(item.key)}`,
+                              )}
+                              className="mt-2 inline-flex text-xs font-medium text-primary underline-offset-4 hover:underline"
+                            >
+                              {returnRequests("orderLink")}
+                            </Link>
+                          ) : null}
                         </div>
                         <p className="text-sm font-semibold">{formatPrice(item.lineTotalPoisha, locale)}</p>
                       </li>
@@ -249,6 +270,13 @@ export function OrderDetailView({
           </CardShell>
         </div>
       </DetailShell>
+      <ReturnRequestPanel
+        key={`${orderNumber}-${returnItem ?? "all"}-${returnScenario}`}
+        locale={locale}
+        orderNumber={orderNumber}
+        itemId={returnItem}
+        scenario={returnScenario}
+      />
       <p className="text-xs leading-5 text-muted-foreground">{t("prototypeNote")}</p>
     </div>
   );

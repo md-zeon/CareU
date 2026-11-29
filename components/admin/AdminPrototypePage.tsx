@@ -8,6 +8,7 @@ import { parseAdminScenario } from "@/lib/mock/platform-admin";
 import { CatalogStoreProvider } from "@/lib/store/admin/catalog-provider";
 import { ModerationStoreProvider } from "@/lib/store/admin/moderation-provider";
 import { OperationsStoreProvider } from "@/lib/store/admin/operations-provider";
+import { ReturnsSupportStoreProvider } from "@/lib/store/admin/returns-support-provider";
 import { AdminShell } from "./AdminShell";
 
 export function AdminPrototypePage({
@@ -28,12 +29,14 @@ export function AdminPrototypePage({
       <ModerationStoreProvider>
         <CatalogStoreProvider>
           <OperationsStoreProvider>
-            <AdminShell
-              locale={locale}
-              alertScenario={parseAdminScenario(searchParams.get("alerts"))}
-            >
-              {children}
-            </AdminShell>
+            <ReturnsSupportStoreProvider>
+              <AdminShell
+                locale={locale}
+                alertScenario={parseAdminScenario(searchParams.get("alerts"))}
+              >
+                {children}
+              </AdminShell>
+            </ReturnsSupportStoreProvider>
           </OperationsStoreProvider>
         </CatalogStoreProvider>
       </ModerationStoreProvider>
