@@ -13,6 +13,7 @@ import {
 } from "@/lib/mock/platform-admin/operations";
 import { useOpsActions, useOpsData, useOpsPersonaId } from "@/lib/store/admin/operations-hooks";
 import type { OpsError } from "@/lib/store/admin/operations-types";
+import { opsSelectValue } from "./ops-form";
 import {
   OpsActionForm,
   OpsActivityList,
@@ -112,6 +113,7 @@ function OperationsPaymentDetailContent({
   const terminal =
     payment.status === "failed" || payment.status === "settled" || payment.status === "reconciled";
   const targetOptions = payment.status === "pending" ? (["settled"] as const) : (["reconciled"] as const);
+  const targetStatus = opsSelectValue(form.targetStatus, targetOptions);
   const order = getOrder(data, payment.orderId);
 
   function submit() {
@@ -122,7 +124,7 @@ function OperationsPaymentDetailContent({
         stale: scenario === "stale",
         paymentId: activePayment.id,
         verificationReference: form.verificationReference,
-        targetStatus: form.targetStatus as "settled" | "reconciled",
+        targetStatus: targetStatus as "settled" | "reconciled",
         reasonCode: form.reasonCode as OpsReasonCode,
         reason: form.reason,
       },
@@ -238,7 +240,7 @@ function OperationsPaymentDetailContent({
               />
               <OpsSelect
                 labelKey="operations.fields.targetStatus"
-                value={form.targetStatus}
+                value={targetStatus}
                 options={targetOptions}
                 onChange={(value) => setForm((current) => ({ ...current, targetStatus: value }))}
               />

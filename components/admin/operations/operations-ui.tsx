@@ -32,8 +32,9 @@ import {
 import { useOpsActionAllowed, useOpsAreaScope } from "@/lib/store/admin/operations-hooks";
 import type { OpsError } from "@/lib/store/admin/operations-types";
 import { AdminAccessState, AdminInlineState } from "../AdminStates";
+import { type OpsTranslate } from "./ops-i18n";
 
-type Translated = (key: string) => string;
+type Translated = OpsTranslate;
 
 export type OpsQuery = {
   scenario?: OpsScenario;
@@ -69,7 +70,7 @@ const KNOWN_STATUSES = new Set<string>([
 
 export function useOpsT(): Translated {
   const t = useTranslations("Admin");
-  return (key) => t(key as Parameters<typeof t>[0]);
+  return (key, values) => t(key as Parameters<typeof t>[0], values as never);
 }
 
 export function opsText(value: { en: string; bn: string }, locale: Locale): string {

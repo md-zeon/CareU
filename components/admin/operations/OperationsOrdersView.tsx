@@ -31,6 +31,7 @@ import {
   opsText,
   useOpsT,
 } from "./operations-ui";
+import { opsCountLabel } from "./ops-i18n";
 
 type Query = {
   scenario: OpsScenario;
@@ -104,7 +105,7 @@ function OperationsOrdersContent({
             filters={OPS_FILTERS.filter((item) => item === "online" || item === "cod")}
           />
           <p className="text-xs text-muted-foreground">
-            {tr("operations.list.countLabel").replace("{count}", String(listData.totalRows))}
+            {opsCountLabel(tr, listData.totalRows)}
           </p>
           <CardShell className="overflow-hidden">
             <div className="overflow-x-auto">

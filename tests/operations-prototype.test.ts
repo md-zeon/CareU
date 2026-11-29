@@ -5,7 +5,13 @@
  */
 import { describe, test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
+import { createTranslator } from "use-intl";
+import { opsSelectValue } from "../components/admin/operations/ops-form.ts";
+import {
+  opsCountLabel,
+  type OpsTranslate,
+} from "../components/admin/operations/ops-i18n.ts";
 import {
   buildCodRows,
   buildDeliveryRows,
@@ -86,7 +92,48 @@ describe("Operations messages", () => {
         assert.equal(typeof resolveMessage(catalog, `Admin.${key}`), "string", `Missing Admin.${key}`);
       }
     });
+
+    test(`${locale} catalog labels every hub attention subject`, () => {
+      const catalog = readCatalog(locale);
+      const kinds = getOpsAttentionItems(fixtureOpsState()).map((item) => item.kind);
+      assert.deepEqual([...new Set(kinds)].sort(), ["cod", "delivery", "payment"]);
+      for (const kind of kinds) {
+        assert.equal(
+          typeof resolveMessage(catalog, `Admin.operations.subject.${kind}`),
+          "string",
+          `Missing Admin.operations.subject.${kind}`,
+        );
+      }
+    });
   }
+
+  test("operations component keys resolve in English and Bangla", () => {
+    const componentDir = new URL("../components/admin/operations/", import.meta.url);
+    const sources = readdirSync(componentDir).filter(
+      (file) => file.endsWith(".tsx") || file.endsWith(".ts"),
+    );
+    const used = new Set<string>();
+    for (const file of sources) {
+      const source = readFileSync(new URL(file, componentDir), "utf8");
+      for (const match of source.matchAll(/\btr\("(operations\.[^"]+)"\)/g)) {
+        used.add(match[1]);
+      }
+      for (const match of source.matchAll(/labelKey="(operations\.[^"]+)"/g)) {
+        used.add(match[1]);
+      }
+    }
+    assert.ok(used.size > 100, "expected the operations views to use many catalog keys");
+    for (const locale of ["en", "bn"]) {
+      const catalog = readCatalog(locale);
+      for (const key of [...used].sort()) {
+        assert.equal(
+          typeof resolveMessage(catalog, `Admin.${key}`),
+          "string",
+          `Missing Admin.${key} in ${locale}`,
+        );
+      }
+    }
+  });
 
   test("English and Bangla operations catalogs have the same keys", () => {
     function keysUnder(value: unknown, prefix: string): string[] {
@@ -101,6 +148,32 @@ describe("Operations messages", () => {
     const bn = keysUnder(readCatalog("bn").Admin, "operations.").filter((key) => key.startsWith("operations."));
     assert.deepEqual([...en].sort(), [...bn].sort());
     assert.ok(en.length > 200);
+  });
+
+  for (const locale of ["en", "bn"]) {
+    test(`${locale} formats the ICU count in the operations row label`, () => {
+      const t = createTranslator({ locale, messages: readCatalog(locale) });
+      const tr: OpsTranslate = (key, values) => {
+        assert.deepEqual(values, { count: 7 }, "ICU count must reach the translator");
+        return t(`Admin.${key}` as never, values as never);
+      };
+      assert.equal(
+        opsCountLabel(tr, 7),
+        locale === "en" ? "7 rows" : "7 সারি",
+      );
+    });
+  }
+});
+
+describe("Operations form defaults", () => {
+  test("an empty select value resolves to the only offered option", () => {
+    assert.equal(opsSelectValue("", ["shipped"]), "shipped");
+    assert.equal(opsSelectValue("", ["settled"]), "settled");
+  });
+
+  test("an explicit select value is preserved and an empty option list stays empty", () => {
+    assert.equal(opsSelectValue("delivered", ["packed", "delivered"]), "delivered");
+    assert.equal(opsSelectValue("", []), "");
   });
 });
 
@@ -249,6 +322,24 @@ describe("Operations fixtures and getters", () => {
     assert.ok(attention.some((item) => item.id === "disc-1007"));
     assert.ok(attention.some((item) => item.id === "shp-1001-a"));
     assert.equal(getRecentOpsActivity(state.activity)[0]?.id, "oevt-6");
+  });
+
+  test("recent activity shows the latest browser action before seeded events", () => {
+    const appended = {
+      id: "oevt-mx1byx07-2",
+      subjectKind: "delivery_assignment" as const,
+      subjectId: "asn-1007-a",
+      action: "reassign_delivery" as const,
+      actorPersonaId: ADMIN,
+      reasonCode: "delivery_reassignment" as const,
+      reason: "Assigned in the main flow review",
+      createdAtLabel: { en: "Nov 29, 10:19 AM", bn: "২৯ নভে, ১০:১৯ AM" },
+    };
+    // The generated suffix is lower than every seeded suffix, so sorting by
+    // trailing digits would hide the action. Append order is the real timeline.
+    const recent = getRecentOpsActivity([...state.activity, appended]);
+    assert.equal(recent[0]?.id, appended.id);
+    assert.equal(recent[1]?.id, "oevt-6");
   });
 
   test("corrupt stored state is rejected before it can replace fixtures", () => {

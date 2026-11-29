@@ -30,6 +30,7 @@ import {
   opsText,
   useOpsT,
 } from "./operations-ui";
+import { opsCountLabel } from "./ops-i18n";
 
 type Query = {
   scenario: OpsScenario;
@@ -103,7 +104,7 @@ function OperationsDeliveryContent({
           <OpsStatusTabs locale={locale} path={PATH} query={query} tabs={tabs} />
           <OpsFilterSortBar locale={locale} path={PATH} query={query} filters={DELIVERY_FILTERS} />
           <p className="text-xs text-muted-foreground">
-            {tr("operations.list.countLabel").replace("{count}", String(listData.totalRows))}
+            {opsCountLabel(tr, listData.totalRows)}
           </p>
           <CardShell className="overflow-hidden">
             <div className="overflow-x-auto">

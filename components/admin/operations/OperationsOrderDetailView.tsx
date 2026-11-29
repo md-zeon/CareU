@@ -18,6 +18,7 @@ import {
 } from "@/lib/mock/platform-admin/operations";
 import { useOpsActions, useOpsData, useOpsPersonaId } from "@/lib/store/admin/operations-hooks";
 import type { OpsError } from "@/lib/store/admin/operations-types";
+import { opsSelectValue } from "./ops-form";
 import {
   OpsActionForm,
   OpsActivityList,
@@ -135,12 +136,13 @@ function OperationsOrderDetailContent({
   function submitStep(shipment: MockAdminShipmentView) {
     if (!personaId) return;
     const form = forms[shipment.id] ?? emptyForm();
+    const nextStatus = opsSelectValue(form.nextStatus, nextStatusMap[shipment.status]);
     const result = actions.advanceShipment(
       {
         locale,
         stale: scenario === "stale",
         shipmentId: shipment.id,
-        nextStatus: form.nextStatus as OpsShipmentStatus,
+        nextStatus: nextStatus as OpsShipmentStatus,
         reasonCode: form.reasonCode as OpsReasonCode,
         reason: form.reason,
       },
@@ -219,6 +221,7 @@ function OperationsOrderDetailContent({
                 {shipments.map((shipment) => {
                   const form = forms[shipment.id] ?? emptyForm();
                   const nextStatuses = nextStatusMap[shipment.status];
+                  const nextStatus = opsSelectValue(form.nextStatus, nextStatuses);
                   const sellerManaged = shipment.method === "seller_managed";
                   const disabledReasonKey = sellerManaged
                     ? "operations.detail.sellerManagedNotice"
@@ -312,7 +315,7 @@ function OperationsOrderDetailContent({
                         >
                           <OpsSelect
                             labelKey="operations.fields.targetStatus"
-                            value={form.nextStatus}
+                            value={nextStatus}
                             options={OPS_SHIPMENT_STATUSES.filter((value) => nextStatuses.includes(value))}
                             onChange={(value) => updateForm(shipment.id, { nextStatus: value })}
                           />

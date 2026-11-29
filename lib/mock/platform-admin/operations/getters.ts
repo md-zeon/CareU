@@ -360,7 +360,10 @@ export function getRecentOpsActivity(
   activity: readonly MockOpsActivityEvent[],
   limit = 6,
 ): MockOpsActivityEvent[] {
-  return [...activity].sort((a, b) => sequenceFromId(b.id) - sequenceFromId(a.id)).slice(0, limit);
+  // Activity is appended oldest first. Generated ids end in a fresh counter that
+  // collides with the fixture suffixes, so sorting by trailing digits would bury
+  // actions taken in this browser behind the seeded events.
+  return [...activity].reverse().slice(0, limit);
 }
 
 export function getOpsAttentionItems(state: OpsDataState): OpsAttentionItem[] {
