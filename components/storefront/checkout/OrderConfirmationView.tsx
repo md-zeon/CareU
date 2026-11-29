@@ -11,7 +11,7 @@ import { formatPrice } from "@/lib/catalog/price";
 import type { Locale } from "@/lib/i18n/routing";
 import { LAST_CONFIRMATION_KEY, parseLastConfirmationValue, type OrderConfirmation } from "@/lib/mock/checkout";
 import { CardContent, CardHeader, CardShell, DetailShell, PageContainer, PageHeader } from "@/components/storefront/primitives";
-import { EmptyState, LoadingState, SuccessState } from "@/components/storefront/states";
+import { EmptyState, LoadingState, SuccessState } from "@/components/storefront/primitives";
 import { pickText, withLocale } from "@/components/storefront/home/home-utils";
 
 function addressLines(confirmation: OrderConfirmation): string[] {

@@ -1,6 +1,5 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import { PageContainer, PageHeader, Section } from "@/components/storefront/primitives";
-import { EmptyState } from "@/components/storefront/states";
+import { EmptyState, PageContainer, PageHeader, Section } from "@/components/storefront/primitives";
 import { l } from "@/lib/mock/types";
 import type { Locale } from "@/lib/i18n/routing";
 

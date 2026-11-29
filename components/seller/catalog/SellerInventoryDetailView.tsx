@@ -8,7 +8,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { pickText, withLocale } from "@/components/storefront/home/home-utils";
 import { CardContent, CardHeader, CardShell, DetailShell, Stack } from "@/components/storefront/primitives";
-import { FormField, InlineHint, SuccessState } from "@/components/storefront/states";
+import { FormField, InlineHint, SuccessState } from "@/components/storefront/primitives";
 import type { Locale } from "@/lib/i18n/routing";
 import { mockListings, mockProducts, mockVariants } from "@/lib/mock/catalog";
 import { findById } from "@/lib/mock/types";

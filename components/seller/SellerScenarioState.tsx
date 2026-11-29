@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
-import { EmptyState, ErrorState, LoadingState } from "@/components/storefront/states";
+import { EmptyState, ErrorState, LoadingState } from "@/components/storefront/primitives";
 import type { MockScenario } from "@/lib/mock/types";
 
 export function SellerScenarioState({

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { PageContainer, Section } from "@/components/storefront/primitives";
-import { EmptyState } from "@/components/storefront/states";
+import { EmptyState } from "@/components/storefront/primitives";
 import { cn } from "@/lib/utils";
 import type { Locale } from "@/lib/i18n/routing";
 import type { HomeCampaign } from "@/lib/mock/home";
@@ -11,8 +11,8 @@ import { pickText, withLocale } from "./home-utils";
 
 const toneClass: Record<NonNullable<HomeCampaign["tone"]>, string> = {
   neutral: "bg-card",
-  warm: "bg-amber-500/5 dark:bg-amber-400/10",
-  cool: "bg-sky-500/5 dark:bg-sky-400/10",
+  warm: "bg-warning-surface",
+  cool: "bg-info-surface",
   accent: "bg-primary/5",
 };
 

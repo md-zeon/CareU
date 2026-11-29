@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { pickText } from "@/components/storefront/home/home-utils";
 import { CardContent, CardHeader, CardShell } from "@/components/storefront/primitives";
-import { InlineHint, SuccessState } from "@/components/storefront/states";
+import { InlineHint, SuccessState } from "@/components/storefront/primitives";
 import type { Locale } from "@/lib/i18n/routing";
 import { formatAccountDate } from "@/lib/mock/account";
 import type { MockSellerShipmentDetail } from "@/lib/mock/orders";

@@ -16,7 +16,7 @@ import {
   Stack,
   ResponsiveGrid,
 } from "@/components/storefront/primitives";
-import { LoadingState, EmptyState, SuccessState, FormField } from "@/components/storefront/states";
+import { LoadingState, EmptyState, SuccessState, FormField } from "@/components/storefront/primitives";
 import { RetryDemo } from "@/components/prototype/RetryDemo";
 import { HomeDiscoveryContent, type HomeMessages } from "@/components/storefront/home/HomeDiscoveryContent";
 import { HomeDiscoveryRetryPreview } from "@/components/prototype/HomeDiscoveryRetryPreview";

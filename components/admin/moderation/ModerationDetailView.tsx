@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { CardShell, CardContent, DetailShell, Stack } from "@/components/storefront/primitives";
-import { EmptyState, ErrorState, LoadingState, SuccessState } from "@/components/storefront/states/StateBlocks";
+import { EmptyState, ErrorState, LoadingState, SuccessState } from "@/components/storefront/primitives";
 import { pickText } from "@/components/storefront/home/home-utils";
 import type { Locale } from "@/lib/i18n/routing";
 import {

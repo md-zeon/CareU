@@ -1,5 +1,5 @@
 import { PageContainer } from "@/components/storefront/primitives";
-import { EmptyState, ErrorState, LoadingState } from "@/components/storefront/states";
+import { EmptyState, ErrorState, LoadingState } from "@/components/storefront/primitives";
 import type { Locale } from "@/lib/i18n/routing";
 import type { HomeDiscoveryPayload } from "@/lib/mock/home";
 import type { ScenarioResult } from "@/lib/mock/types";

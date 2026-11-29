@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRightIcon } from "lucide-react";
 import { PageContainer, Section } from "@/components/storefront/primitives";
-import { EmptyState } from "@/components/storefront/states";
+import { EmptyState } from "@/components/storefront/primitives";
 import type { Locale } from "@/lib/i18n/routing";
 import type { HomeFeaturedCategory } from "@/lib/mock/home";
 import { pickText, withLocale } from "./home-utils";

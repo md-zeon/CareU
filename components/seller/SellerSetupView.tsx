@@ -9,7 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { CardContent, CardHeader, CardShell, DetailShell, Stack } from "@/components/storefront/primitives";
-import { FormField, InlineHint } from "@/components/storefront/states";
+import { FormField, InlineHint } from "@/components/storefront/primitives";
 import { withLocale } from "@/components/storefront/home/home-utils";
 import type { Locale } from "@/lib/i18n/routing";
 import type { SellerSetupScenario } from "@/lib/mock/seller";

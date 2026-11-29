@@ -18,7 +18,7 @@ import type { MockScenario } from "@/lib/mock/types";
 import type { Locale } from "@/lib/i18n/routing";
 import { useModerationFlowRecords, useModerationReady, useModerationRoleKey } from "@/lib/store/admin/moderation-hooks";
 import { CardShell, CardContent, Stack } from "@/components/storefront/primitives";
-import { SuccessState } from "@/components/storefront/states/StateBlocks";
+import { SuccessState } from "@/components/storefront/primitives";
 import { AdminInlineState } from "../AdminStates";
 import { cn } from "@/lib/utils";
 import {

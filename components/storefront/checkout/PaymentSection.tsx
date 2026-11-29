@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import { CreditCardIcon, ShieldCheckIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { ErrorState } from "@/components/storefront/states";
+import { ErrorState } from "@/components/storefront/primitives";
 import { CardContent, CardHeader, CardShell } from "@/components/storefront/primitives";
 import { pickText } from "@/components/storefront/home/home-utils";
 import type { Locale } from "@/lib/i18n/routing";

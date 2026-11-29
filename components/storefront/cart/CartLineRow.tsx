@@ -88,7 +88,7 @@ export function CartLineRow({
             <Link href={withLocale(locale, line.shopHref)} className="hover:underline">
               {pickText(line.shopName, locale)}
             </Link>{" "}
-            <span className="text-[11px]">({shopTypeLabel})</span>
+            <span className="text-micro">({shopTypeLabel})</span>
           </p>
         </div>
 
@@ -108,7 +108,7 @@ export function CartLineRow({
             increaseLabel={labels.increase}
             onChange={onQuantity}
           />
-          <span className="text-[11px] text-muted-foreground">
+          <span className="text-micro text-muted-foreground">
             {labels.maxQuantity.replace("{count}", String(line.maxQuantity))}
           </span>
         </div>
@@ -131,7 +131,7 @@ export function CartLineRow({
       <div className="shrink-0 text-right">
         <p className="text-sm font-semibold sm:text-base">{formatPrice(BigInt(line.lineTotalBdt), locale)}</p>
         {line.quantity > 1 ? (
-          <p className="mt-1 text-[11px] text-muted-foreground">
+          <p className="mt-1 text-micro text-muted-foreground">
             {formatPrice(BigInt(line.unitPriceBdt), locale)} × {line.quantity}
           </p>
         ) : null}

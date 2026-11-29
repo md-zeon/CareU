@@ -17,7 +17,7 @@ export function ProductCrossSellCard({
 }) {
   const hasCompare = typeof item.compareAtPriceBdt === "number" && item.compareAtPriceBdt > item.priceBdt;
   return (
-    <li className="min-w-[220px] max-w-[260px] snap-start">
+    <li className="min-w-55 max-w-65 snap-start">
       <Link
         href={withLocale(locale, item.href)}
         className="flex h-full flex-col overflow-hidden rounded-2xl border bg-card shadow-sm transition hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"

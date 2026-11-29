@@ -20,7 +20,7 @@ export function HomeHero({ hero, locale }: { hero: HomeHeroData; locale: Locale 
             <div className="space-y-3">
               {hero.badge ? <Badge variant="secondary">{pickText(hero.badge, locale)}</Badge> : null}
               {hero.eyebrow ? (
-                <p className="text-xs font-semibold tracking-[0.18em] text-muted-foreground uppercase">
+                <p className="text-xs font-semibold tracking-display text-muted-foreground uppercase">
                   {pickText(hero.eyebrow, locale)}
                 </p>
               ) : null}

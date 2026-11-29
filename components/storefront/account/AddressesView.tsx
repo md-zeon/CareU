@@ -22,7 +22,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { CardContent, CardHeader, CardShell, ListShell } from "@/components/storefront/primitives";
-import { EmptyState, ErrorState, FormField, InlineHint, LoadingState, SuccessState } from "@/components/storefront/states";
+import { EmptyState, ErrorState, FormField, InlineHint, LoadingState, SuccessState } from "@/components/storefront/primitives";
 
 const EMPTY_DRAFT: AddressDraft = {
   label: "",

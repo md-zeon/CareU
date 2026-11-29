@@ -25,7 +25,7 @@ import {
   PageContainer,
   PageHeader,
 } from "@/components/storefront/primitives";
-import { EmptyState, ErrorState, LoadingState } from "@/components/storefront/states";
+import { EmptyState, ErrorState, LoadingState } from "@/components/storefront/primitives";
 import { withLocale } from "@/components/storefront/home/home-utils";
 
 export function CasesView({ locale, scenario }: { locale: Locale; scenario: SupportScenario }) {

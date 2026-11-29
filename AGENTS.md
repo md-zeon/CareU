@@ -565,7 +565,7 @@ measurement scope and baseline are defined (see Performance).
 ## Brand
 
 - Font: Hind Siliguri (Bangla + Latin).
-- Style: Base UI + Vega preset. Colors: placeholder (neutral) — TBD.
+- Style: Base UI + Vega preset. Colors: calm teal primary (`--primary` teal, neutral surfaces) as the default token palette; super admin can change via theme customization. See spec 0020 / `app/globals.css`.
 
 ## Reference sites (inspiration)
 

@@ -61,6 +61,7 @@ import {
   validateThemeInput,
 } from "../lib/store/admin/content-sanitize.ts";
 import { prototypeJourneyShortcuts, prototypePersonaOptions } from "../lib/prototype/config.ts";
+import { THEME_TOKEN_NAMES } from "../lib/mock/platform-admin/content/types.ts";
 
 const SUPER = "persona-platform-super-admin";
 const ADMIN = "persona-platform-admin";
@@ -373,6 +374,30 @@ describe("Content sanitizing and theme guards", () => {
     assert.equal(style["--evil"], undefined);
     assert.equal(isPersonalDataLike("customer@example.com"), true);
     assert.equal(isPersonalDataLike("CU-1001"), false);
+  });
+
+  test("the eight theme names stay declared in both token themes", () => {
+    assert.equal(THEME_TOKEN_NAMES.length, 8);
+    const css = readFileSync(new URL("../app/globals.css", import.meta.url), "utf8");
+    const root = css.match(/:root\s*\{([\s\S]*?)\n\}/)?.[1] ?? "";
+    const dark = css.match(/\.dark\s*\{([\s\S]*?)\n\}/)?.[1] ?? "";
+    assert.ok(root.length > 0);
+    assert.ok(dark.length > 0);
+    for (const token of THEME_TOKEN_NAMES) {
+      assert.match(root, new RegExp(`${token}\\s*:`), `missing ${token} in :root`);
+      assert.match(dark, new RegExp(`${token}\\s*:`), `missing ${token} in .dark`);
+    }
+  });
+
+  test("theme preview declarations stay inside the scoped preview wrapper", () => {
+    const source = readFileSync(
+      new URL("../components/admin/content/ContentThemeView.tsx", import.meta.url),
+      "utf8",
+    );
+    assert.match(source, /const style = themePreviewStyle\(overrides\)/);
+    assert.match(source, /<div\s+style=\{style\}/);
+    assert.equal(source.includes("document.documentElement.style"), false);
+    assert.equal(source.includes("dangerouslySetInnerHTML"), false);
   });
 });
 

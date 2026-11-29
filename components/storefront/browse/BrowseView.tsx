@@ -4,7 +4,7 @@ import type { BrowsePageResult } from "@/lib/mock/browse";
 import { getSortOptions } from "@/lib/mock/browse";
 import { getTranslations } from "next-intl/server";
 import { PageContainer, PageHeader } from "@/components/storefront/primitives";
-import { EmptyState, ErrorState } from "@/components/storefront/states";
+import { EmptyState, ErrorState } from "@/components/storefront/primitives";
 import { pickText, withLocale } from "@/components/storefront/home/home-utils";
 import { BrowseBreadcrumbs } from "./BrowseBreadcrumbs";
 import { BrowseControls } from "./BrowseControls";

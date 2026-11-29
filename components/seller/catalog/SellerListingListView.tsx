@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { withLocale } from "@/components/storefront/home/home-utils";
 import { CardContent, CardHeader, CardShell, ListShell, ListItem } from "@/components/storefront/primitives";
-import { SuccessState } from "@/components/storefront/states";
+import { SuccessState } from "@/components/storefront/primitives";
 import type { Locale } from "@/lib/i18n/routing";
 import {
   getMockSellerListings,

@@ -36,7 +36,7 @@ import {
   PageContainer,
   PageHeader,
 } from "@/components/storefront/primitives";
-import { EmptyState, ErrorState, FormField, LoadingState, SuccessState } from "@/components/storefront/states";
+import { EmptyState, ErrorState, FormField, LoadingState, SuccessState } from "@/components/storefront/primitives";
 import { pickText, withLocale } from "@/components/storefront/home/home-utils";
 import { SupportStatePage } from "./SupportStatePage";
 

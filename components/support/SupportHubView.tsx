@@ -20,7 +20,7 @@ import {
   ResponsiveGrid,
   Section,
 } from "@/components/storefront/primitives";
-import { EmptyState } from "@/components/storefront/states";
+import { EmptyState } from "@/components/storefront/primitives";
 import { pickText, withLocale } from "@/components/storefront/home/home-utils";
 import { organizationJsonLd } from "@/lib/support/seo";
 import { StructuredData } from "./StructuredData";

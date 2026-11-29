@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowLeft, ImageIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { CardShell, CardContent, DetailShell, Stack } from "@/components/storefront/primitives";
-import { EmptyState, ErrorState, LoadingState } from "@/components/storefront/states/StateBlocks";
+import { EmptyState, ErrorState, LoadingState } from "@/components/storefront/primitives";
 import type { Locale } from "@/lib/i18n/routing";
 import {
   getActivePrice,

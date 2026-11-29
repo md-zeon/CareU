@@ -3,7 +3,7 @@
 CareU.bd is a Bangladesh first multi vendor marketplace where third party sellers and CareU's own shop sell through one shared buying experience. Over time it will also support multiple branch locations for stock and fulfillment and broader company operations.
 
 **Build approach:** Facade (make the whole product look and feel real first on placeholder and mock data, then wire the real system behind it after you approve the UI). This is prototype grade on purpose: Phase 1 is a clickable, believable UI, not production complete.
-**Workflow:** Prototype (after /develop: nothing extra required; rely on develop's own build time self check). The project default level of rigor while we prove the experience first. `/architect` is still the recommended first stop for a feature with a real decision, but skippable when you already know the build. Any feature can carry its own tag (e.g. `· Alpha`) to do more.
+**Workflow:** Alpha (after /develop: /check verify on the real app). The project default level of rigor for this phase, changed from Prototype by your choice during the UI/UX refinement planning pass. `/architect` is still the recommended first stop for a feature with a real decision, but skippable when you already know the build. Any feature can carry its own tag (e.g. `· Beta`) to do more or less.
 
 _These are recommendations to keep your build orderly, not requirements. Skip anything that does not fit: if you already know how to build a feature, use `/develop` and skip `/architect`. You decide when a feature is `done`._
 
@@ -17,6 +17,7 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | B | Authentication basics | Already in place | in-progress |
 | C | Money primitives and test baseline | Already in place | existing |
 | D | Catalog menu facade (placeholder) | Already in place | existing |
+| E | Shop browse page (drift enrolled) | Already in place | existing |
 | 1 | Marketplace domain model | Existing foundations (backend later) | done |
 | 2 | Roles, permissions, and access control | Existing foundations (backend later) | done |
 | 3 | Media storage and secure file handling | Existing foundations (backend later) | in-progress |
@@ -49,11 +50,37 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | 30 | Branch and company operations management | Future | planned |
 | 31 | Employee affiliate marketing | Future | planned |
 | 32 | Virtual tryout room with a dummy mannequin | Future | planned |
+| 33 | Shared design system and tokens refinement | Refinement foundation | in-progress |
+| 34 | Global navigation and shell refinement | Refinement foundation | planned |
+| 35 | Shared states and interaction feedback refinement | Refinement foundation | planned |
+| 36 | Customer home and discovery refinement | Phase 4 · Customer experience | planned |
+| 37 | Customer browse, search, and collection refinement | Phase 4 · Customer experience | planned |
+| 38 | Customer product detail and review refinement | Phase 4 · Customer experience | planned |
+| 39 | Customer cart and wishlist refinement | Phase 4 · Customer experience | planned |
+| 40 | Customer checkout and confirmation refinement | Phase 4 · Customer experience | planned |
+| 41 | Customer account, orders, and tracking refinement | Phase 4 · Customer experience | planned |
+| 42 | Customer support, trust, and policy refinement | Phase 4 · Customer experience | planned |
+| 43 | Seller entry and onboarding refinement | Phase 4 · Seller workspace | planned |
+| 44 | Seller dashboard and shop management refinement | Phase 4 · Seller workspace | planned |
+| 45 | Seller listings, catalog, and inventory refinement | Phase 4 · Seller workspace | planned |
+| 46 | Seller orders, fulfillment, and delivery refinement | Phase 4 · Seller workspace | planned |
+| 47 | Seller earnings, payouts, and support refinement | Phase 4 · Seller workspace | planned |
+| 48 | Platform admin shell and overview refinement | Phase 4 · Admin workspace | planned |
+| 49 | Platform moderation refinement | Phase 4 · Admin workspace | planned |
+| 50 | Platform catalog and inventory operations refinement | Phase 4 · Admin workspace | planned |
+| 51 | Platform orders, payments, COD, and delivery refinement | Phase 4 · Admin workspace | planned |
+| 52 | Platform returns, disputes, support, and settlements refinement | Phase 4 · Admin workspace | planned |
+| 53 | Platform content, theme, notifications, and analytics refinement | Phase 4 · Admin workspace | planned |
+| 54 | Responsive behavior pass across all surfaces | Phase 4 · Cross cutting quality | planned |
+| 55 | Accessibility conformance pass · Beta | Phase 4 · Cross cutting quality | planned |
+| 56 | Bilingual parity and Bangla typography pass | Phase 4 · Cross cutting quality | planned |
+| 57 | Public page SEO metadata refinement | Phase 4 · Cross cutting quality | planned |
+| 58 | Performance measurement and tuning for public pages | Phase 4 · Cross cutting quality | planned |
 
 ## Already in place (brownfield)
 
 ### A. Storefront shell, i18n, and theme · existing
-Next.js app shell with locale routing for English and Bangla, shared layout, fonts, theme, header, footer, and placeholder storefront routes. code in `app/[locale]/`, `components/storefront/`, `lib/i18n/`
+Next.js app shell with locale routing for English and Bangla, shared layout, fonts, theme, the refreshed header and footer, and the storefront routes. code in `app/[locale]/`, `components/storefront/header/`, `components/storefront/footer/`, `lib/i18n/`
 
 ### B. Authentication basics · in-progress
 Better Auth with phone and email one time codes, session helpers, and the base auth database models. Role and permission enforcement for the full marketplace is still to come. Real auth enforcement is deferred during the UI prototype phase and will be wired later. code in `lib/auth.ts`, `lib/session.ts`, `lib/auth-client.ts`, `prisma/schema/auth.prisma`, `app/api/auth/`
@@ -63,6 +90,9 @@ Integer poisha helpers, rounding, allocation, and discount pipeline with T1 mone
 
 ### D. Catalog menu facade (placeholder) · existing
 Static seeded category and menu data served behind a cache facade for the storefront header. code in `lib/catalog/menu.ts`, `lib/catalog/menu.types.ts`
+
+### E. Shop browse page · existing
+Drift enrolled during this pass. A built shop browse surface using the shared browse view with mock support and tests, with no earlier scope row. code in `app/[locale]/(storefront)/shop/page.tsx`, `components/storefront/browse/`, `lib/mock/browse/`
 
 ## Existing foundations (kept, backend wiring deferred until after UI approval)
 
@@ -412,6 +442,183 @@ Offer a virtual tryout experience with a dummy mannequin so customers can previe
 **Done when:** customers can use a tryout view on supported products and the experience fits into the normal product browsing flow.
 - [ ] Design it (spec): `/architect virtual tryout room with a dummy mannequin`
 
+## Initiative: Prototype UI/UX Refinement
+
+This initiative is a UI and UX refinement pass over the existing clickable prototype. It keeps the current stack, mock data, persona switcher, and every route navigable. It does not add backend behavior, database changes, real auth, payments, APIs, or business rules. Nothing here is production ready; the result is a more coherent, usable, and polished prototype for you to approve before backend wiring resumes in features 25 to 28. (basis: your request and the existing Facade approach)
+
+Objectives: make the experience feel like one product across customer, seller, and admin surfaces; remove friction in the paths people actually use; make responsive behavior, states, and accessibility dependable; and turn online research and usability principles into recorded decisions instead of arbitrary styling. (basis: your stated goal)
+
+Boundaries: frontend changes only. Do not change `prisma/`, `lib/auth.ts`, `lib/authz/`, payments, IPN, stock reservation, or any real write path. Keep `components/ui/` as generated code unless a spec says otherwise. Keep all user facing text in next-intl with both locales in parity. Keep integer BDT and the existing mock or Zustand stores. Keep the prototype badge and the sign in gates where CareU policy requires them. (basis: your constraints and root AGENTS.md)
+
+Research phase: before any screen changes, `/architect` records a decision spec whose rationale covers the current design system and shared components, the four reference products already named in this scope, Bangladesh first marketplace patterns such as Daraz Bangladesh, established usability heuristics and ecommerce research, WCAG 2.2 AA requirements, and the eight audit areas below. The research outputs are decisions and evidence in the spec, not a new document in `docs/scope/`. (basis: your research requirement and verified links below)
+
+Audit areas: (1) design system and shared UI components; (2) customer storefront and shopping experience; (3) search, browse, category, collection, product detail, cart, checkout, and account; (4) seller onboarding, dashboard, shop, listings, inventory, orders, and earnings; (5) admin dashboard, catalogue, operations, moderation, finance, support, and content; (6) mobile, tablet, and desktop behavior; (7) accessibility, usability, interaction feedback, and empty, loading, error, and success states; (8) visual consistency, typography, spacing, hierarchy, navigation, and overall design quality. (basis: your eight listed areas)
+
+Improvement categories: tokens and typography, layout and spacing, navigation and wayfinding, component and state consistency, interaction feedback, responsive adaptation, accessibility, bilingual parity, public page metadata, and perceived performance.
+
+Priorities and execution strategy: first prove the approach on the shared UI base and one complete customer path from home to confirmation. Then apply the settled patterns across the remaining customer screens, the seller workspace, and the admin workspace. Finish with whole product passes for responsive behavior, WCAG 2.2 AA, bilingual parity, SEO metadata, and performance. Every feature runs `/architect` first so research and design decisions are recorded before a UI edit. `/develop` then changes only UI on mock data. Because the project default is now Alpha, each built feature closes with `/check verify` on the real app. (basis: your choice of first slice, comprehensive phased initiative, and Alpha workflow)
+
+Acceptance criteria for the initiative as a whole: every listed surface renders and navigates on mock data; no real backend or business logic is introduced; both locales stay complete with Hind Siliguri rendering correctly; key tasks can be completed in a task based walkthrough; keyboard and assistive technology behavior meets WCAG 2.2 AA; responsive layouts hold at small, medium, and large widths; public pages keep accurate metadata; and a repeatable performance check is recorded. Detailed criteria for each screen live in its spec. (basis: your success signals and chosen accessibility target)
+
+### Refinement foundation
+
+### 33. Shared design system and tokens refinement
+Audit and refine the token layer in `app/globals.css`, typography, spacing, radius, shadow, dark mode, and the shared primitives in `components/storefront/primitives/` and `components/ui/`. This feature carries the research phase, with decisions and evidence recorded in the spec rationale.
+**Done when:** one token source drives color, type, spacing, and states; light and dark themes hold; shared primitives cover grouping, lists, forms, and feedback; research decisions are recorded; no feature file adds a raw value.
+spec [0020](../specs/0020-shared-design-system-tokens/index.md) · code in `app/globals.css`, `components/storefront/primitives/`, `components/storefront/states/`, `eslint/no-raw-design-values.mjs`, `eslint.config.mjs`, `tests/no-raw-design-values.test.ts`, `tests/platform-admin-content-prototype.test.ts`, `docs/specs/0020-shared-design-system-tokens/token-audit.md`, `design.md`
+- [x] Design it (spec): `/architect shared design system and tokens refinement`
+- [x] Build it: `/develop shared design system and tokens refinement`
+  - [x] Milestone 1: make `app/globals.css` the single token source with light and dark declarations, safe fallbacks, semantic feedback tokens and the eight spec 0019 theme aliases, satisfies **AC-1**, **AC-2**, **AC-3**
+  - [x] Milestone 2: move form and feedback implementations into the shared primitives barrel and keep `components/ui/` generated, satisfies **AC-4**, **AC-7**
+  - [x] Milestone 3: add the `no-raw-design-values` rule with structural exceptions and a frozen baseline, and prove hints, baseline behavior and theme preview fallback through the ESLint fixture test, satisfies **AC-5**
+  - [x] Milestone 4: migrate the shared base and the customer home to order confirmation path, leaving baseline entries only for account, seller and admin surfaces, satisfies **AC-10**
+  - [x] Milestone 5: record the token audit, update `design.md`, and test theme declarations and the scoped preview boundary, satisfies **AC-6**, **AC-8**, **AC-9**
+- [x] Verify it: `/check verify shared design system and tokens refinement`
+- [x] Test it: `/test shared design system and tokens refinement`
+- [x] Review it (fresh model): `/check review shared design system and tokens refinement`
+- [ ] Document it: `/document shared design system and tokens refinement`
+
+### 34. Global navigation and shell refinement · needs a decision
+Refine the announcement bar, header, mega menu, search entry, mobile drawer, footer, breadcrumbs, and the shells used by customer, seller, and admin areas, while preserving the persona switcher and its gates.
+**Done when:** navigation is consistent and keyboard reachable at all breakpoints, active items are marked, the switcher stays visible and honest, and the three areas share one visual language.
+- [ ] Design it (spec): `/architect global navigation and shell refinement`
+
+### 35. Shared states and interaction feedback refinement · needs a decision
+Standardize loading, empty, error, success, validation, and retry presentations, plus announcements and focus behavior, across all three areas.
+**Done when:** every flow uses the same state patterns, feedback is announced to assistive technology, retry and recovery actions are always available, and no screen invents a one off state.
+- [ ] Design it (spec): `/architect shared states and interaction feedback refinement`
+
+## Phase 4: Customer experience refinement
+
+Apply the settled foundation to the customer journey first, from discovery through confirmation and self service, and treat this phase as the proof that the refinement approach works. (basis: your choice of one polished customer path)
+
+### 36. Customer home and discovery refinement · needs a decision
+Refine the hero, merchandising sections, category and brand entries, promotions, editorial blocks, and the handoff into browse using the research findings.
+**Done when:** home reads as one coherent story at every breakpoint, above the fold content is clear, entry points lead to working browse routes, and all key states render.
+- [ ] Design it (spec): `/architect customer home and discovery refinement`
+
+### 37. Customer browse, search, and collection refinement · needs a decision
+Refine filters, facets, sorting, pagination, breadcrumbs, search suggestions, product cards, and no result states across category, collection, brand, and search pages.
+**Done when:** a visitor can refine and understand results across all browse surfaces, filter state is visible in the URL, and empty and error states are clear.
+- [ ] Design it (spec): `/architect customer browse, search, and collection refinement`
+
+### 38. Customer product detail and review refinement · needs a decision
+Refine galleries, variant selection, price and availability display, shop context, specifications, reviews, and related items.
+**Done when:** a customer can understand the product, choose a variant, read reviews, and continue to cart or wishlist without confusion on mobile and desktop.
+- [ ] Design it (spec): `/architect customer product detail and review refinement`
+
+### 39. Customer cart and wishlist refinement · needs a decision
+Refine shop grouping, item rows, quantity and selection controls, summary, saved for later moves, and empty states.
+**Done when:** a signed in mock customer can review, change, and remove items and move to checkout or browsing with clear feedback.
+- [ ] Design it (spec): `/architect customer cart and wishlist refinement`
+
+### 40. Customer checkout and confirmation refinement · needs a decision
+Refine address selection, delivery and payment choice screens, per shop summary, confirmation, and failure states, keeping the sign in requirement and the labeled mock gateway.
+**Done when:** a mock customer can complete or fail a checkout UI flow, see an accurate confirmation, and never sees real payment or stock behavior.
+- [ ] Design it (spec): `/architect customer checkout and confirmation refinement`
+
+### 41. Customer account, orders, and tracking refinement · needs a decision
+Refine profile and address management, order history and detail, shipment status, tracking timeline, and exception states.
+**Done when:** a mock customer can manage addresses, review orders, and follow a shipment with clear status and support handoffs.
+- [ ] Design it (spec): `/architect customer account, orders, and tracking refinement`
+
+### 42. Customer support, trust, and policy refinement · needs a decision
+Refine the support hub, articles, contact intake, case list and detail, and the privacy, terms, and policy pages.
+**Done when:** help is easy to find, order linked intake is clear, and policy pages stay readable and consistent in both locales.
+- [ ] Design it (spec): `/architect customer support, trust, and policy refinement`
+
+## Phase 4: Seller workspace refinement
+
+Carry the settled patterns into the seller workspace, keeping the shop shell, role aware labels, and first party separation intact.
+
+### 43. Seller entry and onboarding refinement · needs a decision
+Refine application forms, document placeholders, status screens, and shop setup, while keeping private document framing and one shop per account.
+**Done when:** a seller can move through apply, pending, approved or rejected, and setup screens with clear next steps and no real submissions.
+- [ ] Design it (spec): `/architect seller entry and onboarding refinement`
+
+### 44. Seller dashboard and shop management refinement · needs a decision
+Refine the seller overview, shop profile, staff and role views, and shop status screens inside the existing seller shell.
+**Done when:** a mock seller can scan key numbers, manage shop views, and understand roles and status at every breakpoint.
+- [ ] Design it (spec): `/architect seller dashboard and shop management refinement`
+
+### 45. Seller listings, catalog, and inventory refinement · needs a decision
+Refine listing tables and editors, variant and price forms, media placeholders, moderation labels, and stock views and adjustments.
+**Done when:** listing and inventory screens are consistent, validation is clear, and low stock and out of stock states are obvious.
+- [ ] Design it (spec): `/architect seller listings, catalog, and inventory refinement`
+
+### 46. Seller orders, fulfillment, and delivery refinement · needs a decision
+Refine order and shipment lists, detail views, fulfillment steps, delivery assignment, proof placeholders, and cash on delivery status views.
+**Done when:** a mock seller can follow an order to delivery and understand payment and fulfillment status as separate things.
+- [ ] Design it (spec): `/architect seller orders, fulfillment, and delivery refinement`
+
+### 47. Seller earnings, payouts, and support refinement · needs a decision
+Refine commission and balance summaries, payout history, cash on delivery views, and support or dispute entry points, keeping CareU first party separation explicit.
+**Done when:** money views are legible, unconfirmed policies remain labeled as pending, and no real financial effect occurs.
+- [ ] Design it (spec): `/architect seller earnings, payouts, and support refinement`
+
+## Phase 4: Admin workspace refinement
+
+Apply the same language to platform operations, keeping support and finance views separate and all pending policy markers honest.
+
+### 48. Platform admin shell and overview refinement · needs a decision
+Refine admin navigation, overview dashboard, metric cards, charts, activity, and alerts with role aware entry points.
+**Done when:** a mock platform user can scan the overview and reach each area with consistent layout and readable data.
+- [ ] Design it (spec): `/architect platform admin shell and overview refinement`
+
+### 49. Platform moderation refinement · needs a decision
+Refine application queues, detail evidence views, decision controls, shop status, listing review, and trust actions.
+**Done when:** a mock admin can review and decide with clear reasons and history, and no real moderation is performed.
+- [ ] Design it (spec): `/architect platform moderation refinement`
+
+### 50. Platform catalog and inventory operations refinement · needs a decision
+Refine the category tree, pricing screens, procurement receipts, stock ledger, adjustments, and low stock alerts.
+**Done when:** operations screens share consistent tables and forms, and first party treatment stays separate from seller data.
+- [ ] Design it (spec): `/architect platform catalog and inventory operations refinement`
+
+### 51. Platform orders, payments, COD, and delivery refinement · needs a decision
+Refine the orders queue and detail, payment states, cash on delivery reconciliation views, delivery assignment, and proof views.
+**Done when:** a mock operator can inspect and progress UI states with CareU ownership of cash on delivery kept clear.
+- [ ] Design it (spec): `/architect platform orders, payments, cod, and delivery refinement`
+
+### 52. Platform returns, disputes, support, and settlements refinement · needs a decision
+Refine returns and refunds queues, dispute and support workspaces, balances, and payout batches with support and finance kept separate.
+**Done when:** review flows are readable, decisions and money impact are clear, and first party exclusions remain visible.
+- [ ] Design it (spec): `/architect platform returns, disputes, support, and settlements refinement`
+
+### 53. Platform content, theme, notifications, and analytics refinement · needs a decision
+Refine the content editor, theme workspace, notification templates and history, and seller versus CareU analytics views.
+**Done when:** governance screens are usable and consistent, pending policy markers remain, and charts stay readable and honest.
+- [ ] Design it (spec): `/architect platform content, theme, notifications, and analytics refinement`
+
+## Phase 4: Cross cutting quality
+
+These passes close the initiative. They verify and tune work already done in the earlier phases, so they come last but are not optional. (basis: foundations before features and your comprehensive phased choice)
+
+### 54. Responsive behavior pass across all surfaces · needs a decision
+Verify and refine layouts at phone, tablet, and desktop widths across customer, seller, and admin screens, including tables that become cards and touch target sizing.
+**Done when:** no horizontal overflow or clipped controls at tested widths, tables collapse sensibly, and touch targets and tap spacing are comfortable.
+- [ ] Design it (spec): `/architect responsive behavior pass across all surfaces`
+
+### 55. Accessibility conformance pass · needs a decision · Beta
+Test and refine keyboard order, focus visibility, labels, contrast, headings, announcements, and screen reader paths against WCAG 2.2 AA across representative flows.
+**Done when:** a recorded conformance check covers key customer, seller, and admin tasks, failures are fixed or explicitly listed with a reason, and keyboard only navigation works end to end.
+- [ ] Design it (spec): `/architect accessibility conformance pass`
+
+### 56. Bilingual parity and Bangla typography pass · needs a decision
+Review both locales for complete strings, text expansion, Hind Siliguri rendering, dates, numbers, and integer BDT display at all breakpoints.
+**Done when:** en and bn surfaces carry the same information with no overflow or broken type, and no user facing string is hardcoded.
+- [ ] Design it (spec): `/architect bilingual parity and bangla typography pass`
+
+### 57. Public page SEO metadata refinement · needs a decision
+Review titles, descriptions, canonical and language alternates, structured data, sitemap, and robots for public pages after the visual changes.
+**Done when:** each public page has unique accurate metadata and canonical URLs, private surfaces remain noindex, and the sitemap matches canonical URLs.
+- [ ] Design it (spec): `/architect public page seo metadata refinement`
+
+### 58. Performance measurement and tuning for public pages · needs a decision
+Establish a repeatable Lighthouse and Core Web Vitals check for public pages, then refine images, fonts, and client work where the prototype allows.
+**Done when:** a baseline and a recorded result exist for the chosen routes, above the fold images use next/image with sizes and priority, and the provisional bundle budget is either recorded with its scope or left explicitly unmeasured.
+- [ ] Design it (spec): `/architect performance measurement and tuning for public pages`
+
 ## Deferred
 Out of scope for the current roadmap pass, kept so the plan stays honest.
 - **Advanced procurement and supplier workflows**: deeper purchasing, supplier management, and receiving flows beyond basic receipts · needs a decision
@@ -420,6 +627,34 @@ Out of scope for the current roadmap pass, kept so the plan stays honest.
 - **Confirmed commerce policy values**: replace mock delivery charges and align payout and return rules once those policies are approved · from spec 0010
 - **Confirmed governance and reporting policy values**: confirm the pending commission, return, refund, delivery pricing, payout, and retention values before any analytics figure is treated as approved · from spec 0019
 - **Backorders and preorders**: selling items before stock is available · needs a decision
+
+## References
+
+**Project sources**
+- Your request for this initiative and its eight audit areas.
+- Root `AGENTS.md` for SEO, accessibility, money, caching, and prototype constraints.
+- This scope for the existing Facade approach, build order, and reference products.
+- `design.md` and `app/globals.css` for the current design direction and token source of truth.
+- Specs 0004, 0005, and 0006 to 0019 for the screens and mock areas being refined.
+- `package.json` for the installed stack.
+
+**Practices and standards**
+- Facade prototype sequencing, interface first on mock data.
+- Foundations before features.
+- Ten usability heuristics for task based review.
+- WCAG 2.2 AA for accessibility conformance.
+- Core Web Vitals for public page performance.
+
+**Links** (verified)
+- W3C WCAG 2.2 | https://www.w3.org/TR/WCAG22/
+- web.dev Core Web Vitals | https://web.dev/articles/vitals
+- Nielsen Norman Group ten usability heuristics | https://www.nngroup.com/articles/ten-usability-heuristics/
+- Baymard Institute ecommerce UX research | https://baymard.com/
+- Aniq UI fashion storefront demo | https://ecommerce-clothes-1.aniq-ui.com/en/
+- Aniq UI ecommerce admin dashboard demo | https://ecommerce-clothes-1-admin.aniq-ui.com/en/dashboard
+- Flannels | https://www.flannels.com/
+- Masari Shop | https://www.masarishop.com/
+- Daraz Bangladesh | https://www.daraz.com.bd/
 
 ## Legend
 

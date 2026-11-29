@@ -17,7 +17,7 @@ import { useAccountCustomerId, useAccountStore, useAccountStoreActions, useAccou
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { CardContent, CardHeader, CardShell } from "@/components/storefront/primitives";
-import { EmptyState, ErrorState, FormField, InlineHint, LoadingState, SuccessState } from "@/components/storefront/states";
+import { EmptyState, ErrorState, FormField, InlineHint, LoadingState, SuccessState } from "@/components/storefront/primitives";
 
 export function ProfileView({ locale, scenario }: { locale: Locale; scenario: AccountScenario }) {
   const t = useTranslations("Account");

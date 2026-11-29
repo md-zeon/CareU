@@ -13,7 +13,7 @@ import {
   useAccountStoreHydrated,
 } from "@/lib/store/account/hooks";
 import { CardContent, CardHeader, CardShell, PageContainer, PageHeader } from "@/components/storefront/primitives";
-import { LoadingState } from "@/components/storefront/states";
+import { LoadingState } from "@/components/storefront/primitives";
 import { withLocale } from "@/components/storefront/home/home-utils";
 import { cn } from "@/lib/utils";
 

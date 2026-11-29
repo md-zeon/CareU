@@ -28,7 +28,7 @@ import {
   PageContainer,
   PageHeader,
 } from "@/components/storefront/primitives";
-import { ErrorState, LoadingState } from "@/components/storefront/states";
+import { ErrorState, LoadingState } from "@/components/storefront/primitives";
 import { pickText, withLocale } from "@/components/storefront/home/home-utils";
 import { SupportStatePage } from "./SupportStatePage";
 

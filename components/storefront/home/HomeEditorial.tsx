@@ -14,7 +14,7 @@ export function HomeEditorial({ editorial, locale }: { editorial: HomeEditorialD
           <div className="flex flex-col justify-center gap-5 p-6 sm:p-8 lg:p-10">
             <div className="space-y-3">
               {editorial.eyebrow ? (
-                <p className="text-xs font-semibold tracking-[0.18em] text-muted-foreground uppercase">
+                <p className="text-xs font-semibold tracking-display text-muted-foreground uppercase">
                   {pickText(editorial.eyebrow, locale)}
                 </p>
               ) : null}

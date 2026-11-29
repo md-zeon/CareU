@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
 import { pickText } from "@/components/storefront/home/home-utils";
 import { CardContent, CardHeader, CardShell } from "@/components/storefront/primitives";
-import { InlineHint, SuccessState } from "@/components/storefront/states";
+import { InlineHint, SuccessState } from "@/components/storefront/primitives";
 import type { Locale } from "@/lib/i18n/routing";
 import { mockOrders } from "@/lib/mock/orders";
 import { getMockCodViewsForShop, getSellerScenario } from "@/lib/mock/seller";

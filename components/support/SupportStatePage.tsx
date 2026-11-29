@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
 import { PageContainer, PageHeader } from "@/components/storefront/primitives";
-import { EmptyState, ErrorState, LoadingState } from "@/components/storefront/states";
+import { EmptyState, ErrorState, LoadingState } from "@/components/storefront/primitives";
 
 export function SupportStatePage({
   kind,

@@ -7,7 +7,7 @@ import { ArrowLeft } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { CardShell, CardContent, ResponsiveGrid, Stack } from "@/components/storefront/primitives";
-import { EmptyState, ErrorState, LoadingState, SuccessState } from "@/components/storefront/states/StateBlocks";
+import { EmptyState, ErrorState, LoadingState, SuccessState } from "@/components/storefront/primitives";
 import { pickText, withLocale } from "@/components/storefront/home/home-utils";
 import type { Locale } from "@/lib/i18n/routing";
 import {

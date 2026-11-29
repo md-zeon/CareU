@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ErrorState, SuccessState } from "@/components/storefront/states";
+import { ErrorState, SuccessState } from "@/components/storefront/primitives";
 
 export function RetryDemo({
   errorTitle,

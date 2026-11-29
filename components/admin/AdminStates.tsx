@@ -6,7 +6,7 @@ import { LockKeyhole, SearchX } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { CardShell, CardContent, CardHeader } from "@/components/storefront/primitives";
-import { EmptyState, ErrorState, LoadingState } from "@/components/storefront/states/StateBlocks";
+import { EmptyState, ErrorState, LoadingState } from "@/components/storefront/primitives";
 import { withLocale } from "@/components/storefront/home/home-utils";
 import type { Locale } from "@/lib/i18n/routing";
 import type { LocalizedText } from "@/lib/mock/types";

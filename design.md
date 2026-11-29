@@ -11,10 +11,11 @@ clear borders, compact cards, restrained motion, and text that gets out of the
 way. Inter and Hind Siliguri carry Latin and Bangla with equal care. Dark mode
 is a first class state, not an afterthought.
 
-The palette is neutral and token driven. Accent colour is deliberately quiet in
-this phase, and pending business policies are called out in words rather than
-shown as approved numbers. A visible prototype badge keeps review screens honest
-about being UI only.
+The palette is token driven: neutral surfaces keep content and product imagery
+clear, while a calm teal primary carries brand/CTA emphasis. The default can be
+changed later by super admin through theme customization. Pending business
+policies are called out in words rather than shown as approved numbers. A
+visible prototype badge keeps review screens honest about being UI only.
 
 ## Build mandate
 
@@ -51,8 +52,10 @@ padding. Inputs and buttons inherit the light and dark theme tokens.
 
 ## Token source of truth
 
-All colour, radius, shadow, typography, and spacing values come from
-`app/globals.css` and the generated Base UI Vega components in
-`components/ui/`. `design.md` holds direction only. When a value is missing,
-derive it from the nearest token in `app/globals.css`; do not add a raw colour
-or size literal to a feature file.
+All colour, radius, shadow, typography, and spacing values are declared once in
+`app/globals.css`; generated Base UI Vega components in `components/ui/` consume
+that base and stay generated. `design.md` holds direction only. When a value is
+missing, derive it from the nearest token in `app/globals.css` and consult
+[spec 0020](docs/specs/0020-shared-design-system-tokens/index.md) and its
+[token audit](docs/specs/0020-shared-design-system-tokens/token-audit.md). Do not
+add a raw colour or size literal to a feature file.

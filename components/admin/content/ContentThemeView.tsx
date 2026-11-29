@@ -440,12 +440,12 @@ function ContentThemeViewBody({ locale, scenario }: ContentThemeViewProps) {
                         <div className="space-y-2 p-3">
                           <div className="flex flex-wrap gap-1">
                             {selected ? (
-                              <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[11px] font-medium text-primary">
+                              <span className="rounded-full bg-primary/10 px-2 py-0.5 text-micro font-medium text-primary">
                                 {tr("content.theme.selectedPreset")}
                               </span>
                             ) : null}
                             {current ? (
-                              <span className="rounded-full bg-muted px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
+                              <span className="rounded-full bg-muted px-2 py-0.5 text-micro font-medium text-muted-foreground">
                                 {tr("content.theme.currentPreset")}
                               </span>
                             ) : null}

@@ -7,7 +7,7 @@ import { useTranslations } from "next-intl";
 import { AlertTriangle } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { CardShell, CardContent, ResponsiveGrid, Stack } from "@/components/storefront/primitives";
-import { SuccessState } from "@/components/storefront/states/StateBlocks";
+import { SuccessState } from "@/components/storefront/primitives";
 import { withLocale } from "@/components/storefront/home/home-utils";
 import { formatPrice } from "@/lib/catalog/price";
 import type { Locale } from "@/lib/i18n/routing";

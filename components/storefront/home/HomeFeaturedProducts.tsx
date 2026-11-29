@@ -3,7 +3,7 @@ import Link from "next/link";
 import { StarIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { PageContainer, Section } from "@/components/storefront/primitives";
-import { EmptyState } from "@/components/storefront/states";
+import { EmptyState } from "@/components/storefront/primitives";
 import { formatPrice } from "@/lib/catalog/price";
 import type { Locale } from "@/lib/i18n/routing";
 import type { HomeFeaturedProduct } from "@/lib/mock/home";

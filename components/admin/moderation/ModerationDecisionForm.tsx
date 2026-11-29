@@ -5,7 +5,7 @@ import { z } from "zod";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { CardShell, CardContent } from "@/components/storefront/primitives";
-import { SuccessState } from "@/components/storefront/states/StateBlocks";
+import { SuccessState } from "@/components/storefront/primitives";
 import { pickText } from "@/components/storefront/home/home-utils";
 import {
   getAvailableDecisions,

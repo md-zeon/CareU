@@ -9,7 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { CardContent, CardHeader, CardShell } from "@/components/storefront/primitives";
-import { FormField } from "@/components/storefront/states";
+import { FormField } from "@/components/storefront/primitives";
 import { createInlineAddressSchema, type InlineAddressDraft } from "@/lib/mock/checkout";
 import type { CheckoutAddressSelection, CheckoutAddressView } from "@/lib/mock/checkout";
 import { cn } from "@/lib/utils";

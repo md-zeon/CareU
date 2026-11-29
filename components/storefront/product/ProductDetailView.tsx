@@ -56,7 +56,7 @@ export async function ProductDetailView({
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted-foreground">
               {ratingText ? (
                 <span className="inline-flex items-center gap-1.5 text-foreground">
-                  <StarIcon className="size-4 fill-amber-500 text-amber-500" aria-hidden="true" />
+                  <StarIcon className="size-4 fill-warning text-warning" aria-hidden="true" />
                   <span className="font-medium">{ratingText}</span>
                   {typeof product.reviewCount === "number" ? (
                     <span className="text-muted-foreground">

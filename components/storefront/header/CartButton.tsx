@@ -21,7 +21,7 @@ export default function CartButton({ href, label }: CartButtonProps) {
     >
       <ShoppingBagIcon aria-hidden="true" className="size-5" />
       {count > 0 && (
-        <span className="absolute right-1 top-1 flex min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] leading-4 font-semibold text-primary-foreground">
+        <span className="absolute right-1 top-1 flex min-w-4 items-center justify-center rounded-full bg-primary px-1 text-nano leading-4 font-semibold text-primary-foreground">
           {count}
         </span>
       )}

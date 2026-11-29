@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { CardContent, CardHeader, CardShell, DetailShell, ListShell, ListItem, Stack } from "@/components/storefront/primitives";
-import { InlineHint, SuccessState } from "@/components/storefront/states";
+import { InlineHint, SuccessState } from "@/components/storefront/primitives";
 import type { Locale } from "@/lib/i18n/routing";
 import { getSellerScenario, getSellerShopStatus, type SellerShopStatusView } from "@/lib/mock/seller";
 import { useSellerPersonaId } from "@/lib/store/seller/hooks";

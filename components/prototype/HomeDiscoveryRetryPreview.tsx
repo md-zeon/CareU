@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { PageContainer } from "@/components/storefront/primitives";
-import { ErrorState } from "@/components/storefront/states";
+import { ErrorState } from "@/components/storefront/primitives";
 import { HomeDiscoveryContent, type HomeMessages } from "@/components/storefront/home/HomeDiscoveryContent";
 import { getHomeDiscovery } from "@/lib/mock/home";
 import type { Locale } from "@/lib/i18n/routing";

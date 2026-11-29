@@ -18,7 +18,7 @@ import { useAccountCustomerId } from "@/lib/store/account/hooks";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { CardContent, CardHeader, CardShell, DetailShell } from "@/components/storefront/primitives";
-import { EmptyState, ErrorState, LoadingState } from "@/components/storefront/states";
+import { EmptyState, ErrorState, LoadingState } from "@/components/storefront/primitives";
 import { pickText, withLocale } from "@/components/storefront/home/home-utils";
 import { useLastConfirmation } from "./useLastConfirmation";
 import { ReturnRequestPanel } from "./ReturnRequestPanel";

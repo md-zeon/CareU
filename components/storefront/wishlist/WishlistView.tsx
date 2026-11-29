@@ -13,7 +13,7 @@ import { useWishlistActionGate } from "@/lib/prototype/useWishlistActionGate";
 import { resolveLines } from "@/lib/store/shared/resolve";
 import { useSharedStore, useSharedStoreActions, useSharedStoreHydrated } from "@/lib/store/shared/hooks";
 import { CardContent, CardHeader, CardShell, PageHeader } from "@/components/storefront/primitives";
-import { EmptyState, ErrorState, LoadingState } from "@/components/storefront/states";
+import { EmptyState, ErrorState, LoadingState } from "@/components/storefront/primitives";
 import { pickText, withLocale } from "@/components/storefront/home/home-utils";
 import { PrototypeStateSwitcher, type PrototypePreviewState } from "@/components/storefront/shared/PrototypeStateSwitcher";
 

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { ArrowRight, Boxes, PackageCheck, ReceiptText, Tags } from "lucide-react";
 import { CardShell, CardContent, ResponsiveGrid } from "@/components/storefront/primitives";
-import { EmptyState } from "@/components/storefront/states/StateBlocks";
+import { EmptyState } from "@/components/storefront/primitives";
 import type { Locale } from "@/lib/i18n/routing";
 import {
   buildCatalogHubSummary,

@@ -28,7 +28,7 @@ import {
 import { resolveLine, resolveLines } from "@/lib/store/shared/resolve";
 import { useSharedStoreContext, useSharedStoreHydrated } from "@/lib/store/shared/provider";
 import { DetailShell, PageContainer, PageHeader } from "@/components/storefront/primitives";
-import { EmptyState, LoadingState } from "@/components/storefront/states";
+import { EmptyState, LoadingState } from "@/components/storefront/primitives";
 import { withLocale } from "@/components/storefront/home/home-utils";
 import { AddressSection } from "./AddressSection";
 import { DeliverySection } from "./DeliverySection";

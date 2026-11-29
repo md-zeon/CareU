@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { pickText } from "@/components/storefront/home/home-utils";
 import { CardContent, CardHeader, CardShell } from "@/components/storefront/primitives";
-import { FormField, InlineHint, SuccessState } from "@/components/storefront/states";
+import { FormField, InlineHint, SuccessState } from "@/components/storefront/primitives";
 import type { Locale } from "@/lib/i18n/routing";
 import {
   getMockCommissionSummaries,

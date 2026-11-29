@@ -4,7 +4,7 @@ import type { Locale } from "@/lib/i18n/routing";
 import type { MockMediaPlaceholder } from "@/lib/mock/catalog";
 import { pickText } from "@/components/storefront/home/home-utils";
 import { CardContent, CardHeader, CardShell, ResponsiveGrid } from "@/components/storefront/primitives";
-import { FormField, InlineHint } from "@/components/storefront/states";
+import { FormField, InlineHint } from "@/components/storefront/primitives";
 import type { CatalogTranslator } from "./catalog-helpers";
 
 export function MediaPlaceholderGrid({

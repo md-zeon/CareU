@@ -8,7 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { CardContent, CardHeader, CardShell, DetailShell, ListShell, ListItem, Stack } from "@/components/storefront/primitives";
-import { FormField, InlineHint, SuccessState } from "@/components/storefront/states";
+import { FormField, InlineHint, SuccessState } from "@/components/storefront/primitives";
 import type { Locale } from "@/lib/i18n/routing";
 import type { ShopRoleKey } from "@/lib/authz/roles";
 import { getSellerScenario } from "@/lib/mock/seller";

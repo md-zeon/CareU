@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { withLocale } from "@/components/storefront/home/home-utils";
 import { CardContent, CardHeader, CardShell, Stack } from "@/components/storefront/primitives";
-import { InlineHint, SuccessState } from "@/components/storefront/states";
+import { InlineHint, SuccessState } from "@/components/storefront/primitives";
 import type { Locale } from "@/lib/i18n/routing";
 import {
   getMockMediaPlaceholders,

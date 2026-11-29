@@ -32,7 +32,7 @@ import type {
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { CardContent, CardHeader, CardShell } from "@/components/storefront/primitives";
-import { EmptyState, ErrorState, LoadingState, SuccessState } from "@/components/storefront/states";
+import { EmptyState, ErrorState, LoadingState, SuccessState } from "@/components/storefront/primitives";
 import { pickText, withLocale } from "@/components/storefront/home/home-utils";
 
 function snapshotMoney(value: string, locale: Locale): string {

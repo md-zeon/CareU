@@ -4,7 +4,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { getProductDetailPageResult, mockProducts } from "@/lib/mock";
 import type { Locale } from "@/lib/i18n/routing";
 import { PageContainer, PageHeader } from "@/components/storefront/primitives";
-import { EmptyState, ErrorState, LoadingState } from "@/components/storefront/states";
+import { EmptyState, ErrorState, LoadingState } from "@/components/storefront/primitives";
 import { buttonVariants } from "@/components/ui/button";
 import { withLocale } from "@/components/storefront/home/home-utils";
 import { ProductDetailView } from "@/components/storefront/product/ProductDetailView";

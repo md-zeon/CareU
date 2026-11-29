@@ -5,7 +5,7 @@ import Link from "next/link";
 import { StarIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { EmptyState } from "@/components/storefront/states";
+import { EmptyState } from "@/components/storefront/primitives";
 import { CardContent, CardHeader, CardShell, Section } from "@/components/storefront/primitives";
 import type { Locale } from "@/lib/i18n/routing";
 import type { ResolvedReview, ReviewSummary } from "@/lib/mock/pdp";
@@ -19,7 +19,7 @@ function Stars({ value, label }: { value: number; label: string }) {
       {Array.from({ length: 5 }).map((_, i) => (
         <StarIcon
           key={i}
-          className={cn("size-4", i < rounded ? "fill-current text-amber-500" : "text-muted-foreground/40")}
+          className={cn("size-4", i < rounded ? "fill-current text-warning" : "text-muted-foreground/40")}
           aria-hidden="true"
         />
       ))}
@@ -104,7 +104,7 @@ export function ProductReviewsSection({
                 <div key={star} className="grid grid-cols-[3.5rem_minmax(0,1fr)_2.5rem] items-center gap-3 text-sm">
                   <span className="text-muted-foreground">{labels.stars.replace("{count}", star.toLocaleString(locale === "bn" ? "bn-BD" : "en-US"))}</span>
                   <div className="h-2 overflow-hidden rounded-full bg-muted" aria-hidden="true">
-                    <div className="h-full rounded-full bg-amber-500" style={{ width: `${pct}%` }} />
+                    <div className="h-full rounded-full bg-warning" style={{ width: `${pct}%` }} />
                   </div>
                   <span className="text-right text-muted-foreground">{value.toLocaleString(locale === "bn" ? "bn-BD" : "en-US")}</span>
                 </div>

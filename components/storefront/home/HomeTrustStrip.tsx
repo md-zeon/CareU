@@ -26,7 +26,7 @@ export function HomeTrustStrip({
     <section className="border-b bg-background">
       <PageContainer className="py-8 sm:py-10">
         <div className="space-y-5">
-          <h2 className="text-sm font-semibold tracking-[0.14em] text-muted-foreground uppercase">{title}</h2>
+          <h2 className="text-sm font-semibold tracking-label text-muted-foreground uppercase">{title}</h2>
           <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {items.map((item) => {
               const Icon = icons[item.icon];

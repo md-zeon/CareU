@@ -14,7 +14,7 @@ import type {
   PaymentMethodView,
 } from "@/lib/mock/checkout";
 import { CardContent, CardHeader, CardShell } from "@/components/storefront/primitives";
-import { ErrorState, InlineHint } from "@/components/storefront/states";
+import { ErrorState, InlineHint } from "@/components/storefront/primitives";
 import { pickText } from "@/components/storefront/home/home-utils";
 
 /** Snapshot review, money summary, and the single mock placement action. */

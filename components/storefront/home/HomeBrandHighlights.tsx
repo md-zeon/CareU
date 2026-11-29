@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { StoreIcon } from "lucide-react";
 import { PageContainer, Section } from "@/components/storefront/primitives";
-import { EmptyState } from "@/components/storefront/states";
+import { EmptyState } from "@/components/storefront/primitives";
 import type { Locale } from "@/lib/i18n/routing";
 import type { HomeFeaturedBrand } from "@/lib/mock/home";
 import { pickText, withLocale } from "./home-utils";

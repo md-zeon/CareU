@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { CardContent, CardHeader, CardShell, ListShell, ListItem } from "@/components/storefront/primitives";
-import { InlineHint } from "@/components/storefront/states";
+import { InlineHint } from "@/components/storefront/primitives";
 import type { Locale } from "@/lib/i18n/routing";
 import type { MockSellerShipmentDetail } from "@/lib/mock/orders";
 import { getSellerPartialAction, SELLER_PARTIAL_ACTIONS } from "@/lib/mock/seller";

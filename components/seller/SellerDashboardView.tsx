@@ -16,7 +16,7 @@ import {
   ResponsiveGrid,
   Stack,
 } from "@/components/storefront/primitives";
-import { SuccessState } from "@/components/storefront/states";
+import { SuccessState } from "@/components/storefront/primitives";
 import { pickText, withLocale } from "@/components/storefront/home/home-utils";
 import type { Locale } from "@/lib/i18n/routing";
 import { formatPrice } from "@/lib/catalog/price";
