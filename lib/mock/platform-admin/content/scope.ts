@@ -20,6 +20,7 @@ const allActions: ContentActionId[] = [
   "publish_content_draft",
   "apply_theme",
   "restore_theme",
+  "restore_theme_default",
   "save_template",
   "activate_template",
   "send_test_notice",
@@ -121,7 +122,7 @@ export function isContentReadOnly(personaId: string | null | undefined): boolean
 }
 
 export function contentAreaForAction(action: ContentActionId): ContentAreaId {
-  if (action === "apply_theme" || action === "restore_theme") return "theme";
+  if (action === "apply_theme" || action === "restore_theme" || action === "restore_theme_default") return "theme";
   if (action === "save_template" || action === "activate_template" || action === "send_test_notice" || action === "retry_delivery") {
     return "notifications";
   }

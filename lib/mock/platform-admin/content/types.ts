@@ -11,6 +11,7 @@ export const CONTENT_ACTIONS = [
   "publish_content_draft",
   "apply_theme",
   "restore_theme",
+  "restore_theme_default",
   "save_template",
   "activate_template",
   "send_test_notice",
@@ -126,11 +127,29 @@ export type ContentPage = {
 export const THEME_TOKEN_NAMES = [
   "--background",
   "--foreground",
+  "--card",
+  "--card-foreground",
+  "--popover",
+  "--popover-foreground",
   "--primary",
   "--primary-foreground",
+  "--secondary",
+  "--secondary-foreground",
   "--accent",
+  "--accent-foreground",
   "--muted",
-  "--card",
+  "--muted-foreground",
+  "--border",
+  "--input",
+  "--ring",
+  "--sidebar",
+  "--sidebar-foreground",
+  "--sidebar-primary",
+  "--sidebar-primary-foreground",
+  "--sidebar-accent",
+  "--sidebar-accent-foreground",
+  "--sidebar-border",
+  "--sidebar-ring",
   "--radius",
 ] as const;
 export type ThemeTokenName = (typeof THEME_TOKEN_NAMES)[number];
@@ -146,11 +165,22 @@ export type ThemePreset = {
   sortOrder: number;
 };
 
+export type ThemePalette = {
+  paletteId: string;
+  label: LocalizedText;
+  description: LocalizedText;
+  tokens: ThemeTokenOverrides;
+  sortOrder: number;
+  isDefault?: boolean;
+};
+
 export type ThemeSettingStatus = "DRAFT" | "APPLIED";
+export type ThemeVersionSourceKind = "preset" | "palette" | "restore_version" | "restore_default" | "custom";
 
 export type ThemeSetting = {
   draftId: string;
-  basePresetId: string;
+  basePresetId: string | null;
+  basePaletteId: string | null;
   overrides: ThemeTokenOverrides;
   rawCss: string;
   status: ThemeSettingStatus;
@@ -162,7 +192,9 @@ export type ThemeSetting = {
 export type ThemeVersion = {
   versionId: string;
   version: number;
-  presetId: string;
+  presetId: string | null;
+  paletteId: string | null;
+  sourceKind: ThemeVersionSourceKind;
   overrides: ThemeTokenOverrides;
   rawCss: string;
   appliedByPersonaId: string | null;

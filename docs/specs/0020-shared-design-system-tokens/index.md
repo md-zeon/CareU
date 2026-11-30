@@ -19,13 +19,13 @@ This decision makes `app/globals.css` the one place where color, type, spacing, 
 
 **Acceptance criteria** (the contract, each criterion is independently checkable):
 
-- **AC-1**: `app/globals.css` is the only declaration site for canonical color, type, spacing, radius, shadow and state token values. No feature file, TypeScript token object or JSON file becomes a second source.
+- **AC-1**: `app/globals.css` is the only declaration site for canonical color, type, spacing, radius, shadow and state token values used by product surfaces. No feature file, TypeScript token object or JSON file becomes a second source for styling. The spec 0019 prototype keeps a narrow fixture snapshot for restore and platform-scope comparison; it is not a UI token source and does not change CSS values.
 - **AC-2**: Every token in the inventory under **Standard definition > Token inventory** has a light declaration in `:root`, a dark declaration in `.dark` or an explicit theme invariant note, and a declared fallback using the fallback convention in that section. The completeness check in `token-audit.md` passes in both themes.
-- **AC-3**: The eight theme names from spec 0019 (`--background`, `--foreground`, `--primary`, `--primary-foreground`, `--accent`, `--muted`, `--card`, `--radius`) stay valid. They resolve to semantic tokens as listed in **Standard definition > Theme alias map**, the theme workspace whitelist and sanitizer are unchanged, and injected CSS stays inside the scoped preview wrapper.
+- **AC-3**: The theme tokens used by the spec 0019 admin theme workspace stay valid and aligned with this spec. The whitelist includes the original eight names (`--background`, `--foreground`, `--primary`, `--primary-foreground`, `--accent`, `--muted`, `--card`, `--radius`) and the expanded brand/chrome set defined by spec 0019: surfaces, brand/emphasis, chrome/forms, sidebar, and radius tokens. Each whitelisted token resolves to a canonical semantic token declared in `app/globals.css`, the whitelist and sanitizer stay in lockstep across spec 0019 and spec 0020, and injected CSS stays inside the locale theme scope. Canonical light values are omitted from that scope so `.dark` remains authoritative for uncustomized tokens.
 - **AC-4**: Shared primitives cover grouping, lists, forms, feedback and layout. The barrel exports at least the named minimum set in **Standard definition > Primitive contract**. Feature files import them from `components/storefront/primitives`, and `components/ui/` stays generated with thin wrappers where needed. Form primitives use a native `<label htmlFor>` and slot generated `components/ui/input`; a generated label wrapper may be added later through the normal UI component workflow.
 - **AC-5**: Feature files contain no raw color, type size, spacing, radius or shadow literal, except entries in the named legacy baseline and the structural exceptions in `rationale.md`. The `no-raw-design-values` rule in `eslint.config.mjs` reports an error with the token or primitive to use, and only those recorded exceptions pass.
 - **AC-6**: Shared primitives hold at small widths when Bangla strings grow, and every token consumer keeps a safe value when a custom property is missing.
-- **AC-7**: No new dependency, no new client JavaScript, no backend change and no persona gate change. New wrappers are server rendered by default and feedback primitives take translated strings as props. User facing strings remain in next-intl for both locales.
+- **AC-7**: No new dependency, no backend change and no persona gate change. New wrappers are server rendered by default; the one approved exception is the narrow locale theme scope, a single `use client` boundary that subscribes only to the theme override map and mounts no content store. Feedback primitives take translated strings as props. User facing strings remain in next-intl for both locales.
 - **AC-8**: `rationale.md` records compact evidence and a decision for all eight audit areas in the scope, including customer storefront, browse and account, seller and admin surfaces, alongside the current system, the four reference products, Daraz Bangladesh, usability heuristics and WCAG 2.2 AA.
 - **AC-9**: `design.md` keeps its role as a short direction note, and its token section points to `app/globals.css` and this spec.
 - **AC-10**: Rollout migrates the shared base and one complete customer path, home to order confirmation as listed in scope rows 36 to 40, before seller and admin surfaces, so the pattern is proven before it spreads.
@@ -34,7 +34,7 @@ This decision makes `app/globals.css` the one place where color, type, spacing, 
 
 **Chosen option**: Option 2, CSS single source with focused lint enforcement and gradual migration.
 
-Declare tokens once in `app/globals.css`, expose them through Tailwind v4, consume them through the existing primitives barrel, and fail lint when a feature file introduces a raw value. Keep the eight theme names from spec 0019 as aliases so the prototype theme workspace continues to work.
+Declare tokens once in `app/globals.css`, expose them through Tailwind v4, consume them through the existing primitives barrel, and fail lint when a feature file introduces a raw value. Keep the spec 0019 theme workspace whitelist aligned with canonical tokens so the prototype theme workspace continues to work as its scope expands.
 
 **Implementation skills**: no project skill applies to this standard, and no implementation skill was used in the design. Follow root `AGENTS.md` for server and client boundaries, next-intl usage, integer BDT and prototype constraints.
 
@@ -91,18 +91,25 @@ Only the token names in this table are canonical. Families supplied by Tailwind 
 
 **Theme alias map**:
 
+The spec 0019 admin theme workspace whitelist is aligned with this spec. It includes the original eight names and the expanded brand/chrome token set below. Semantic feedback, chart, and font tokens remain outside simple pickers unless explicitly added by a later spec.
+
 | Theme name from spec 0019 | Semantic target | Declaration |
 |---|---|---|
-| `--background` | Surface background token | `:root` and `.dark`, mapped in `@theme inline` |
-| `--foreground` | Primary text token | `:root` and `.dark`, mapped in `@theme inline` |
-| `--primary` | Brand fill token | `:root` and `.dark`, mapped in `@theme inline` |
-| `--primary-foreground` | Brand fill text token | `:root` and `.dark`, mapped in `@theme inline` |
-| `--accent` | Accent surface token | `:root` and `.dark`, mapped in `@theme inline` |
-| `--muted` | Muted surface token | `:root` and `.dark`, mapped in `@theme inline` |
-| `--card` | Card surface token | `:root` and `.dark`, mapped in `@theme inline` |
+| `--background`, `--foreground` | App surface and primary text | `:root` and `.dark`, mapped in `@theme inline` |
+| `--card`, `--card-foreground` | Card surface and text | `:root` and `.dark`, mapped in `@theme inline` |
+| `--popover`, `--popover-foreground` | Popover surface and text | `:root` and `.dark`, mapped in `@theme inline` |
+| `--primary`, `--primary-foreground` | Brand fill and text | `:root` and `.dark`, mapped in `@theme inline` |
+| `--secondary`, `--secondary-foreground` | Secondary fill and text | `:root` and `.dark`, mapped in `@theme inline` |
+| `--accent`, `--accent-foreground` | Accent surface and text | `:root` and `.dark`, mapped in `@theme inline` |
+| `--muted`, `--muted-foreground` | Muted surface and text | `:root` and `.dark`, mapped in `@theme inline` |
+| `--border`, `--input`, `--ring` | Borders, inputs, focus ring | `:root` and `.dark`, mapped in `@theme inline` |
+| `--sidebar`, `--sidebar-foreground` | Sidebar surface and text | `:root` and `.dark`, mapped in `@theme inline` |
+| `--sidebar-primary`, `--sidebar-primary-foreground` | Sidebar brand fill and text | `:root` and `.dark`, mapped in `@theme inline` |
+| `--sidebar-accent`, `--sidebar-accent-foreground` | Sidebar accent and text | `:root` and `.dark`, mapped in `@theme inline` |
+| `--sidebar-border`, `--sidebar-ring` | Sidebar border and focus ring | `:root` and `.dark`, mapped in `@theme inline` |
 | `--radius` | Base radius scale | `:root` and `.dark`, derived radii in `@theme inline` |
 
-The whitelist in `lib/mock/platform-admin/content/types.ts` and the sanitizer in `lib/store/admin/content-sanitize.ts` keep these exact names. Aliases are declared in `app/globals.css`; no new list is introduced.
+The whitelist in `lib/mock/platform-admin/content/types.ts` and the sanitizer in `lib/store/admin/content-sanitize.ts` must keep these exact names in lockstep with spec 0019. Aliases are declared in `app/globals.css`; no second token source is introduced.
 
 **Primitive contract**:
 
@@ -144,7 +151,7 @@ Structural values only, listed in `rationale.md`, plus the named legacy baseline
 | Dark token value | `.dark` in `app/globals.css` |
 | Fallback literal for each alias | Fallback column of the token inventory above |
 | Tailwind utility mapped to a token | `@theme inline` in `app/globals.css` |
-| Eight theme names used by the admin workspace | `lib/mock/platform-admin/content/types.ts` and the alias map above |
+| Theme workspace whitelist used by spec 0019 | `lib/mock/platform-admin/content/types.ts`, `lib/store/admin/content-sanitize.ts`, and the alias map above |
 | Primitive component used by a feature file | `components/storefront/primitives/` barrel and primitive contract above |
 | Raw value exception decision | `rationale.md` exception list |
 | Frozen legacy violations allowed during migration | `legacyBaseline` in `eslint/no-raw-design-values.mjs` |

@@ -7,8 +7,8 @@
 - [x] Every semantic color custom property is declared in `:root` and `.dark`.
 - [x] Every `@theme inline` color alias reads `var(--token, <fallback>)`, so a missing property still has a safe value.
 - [x] Type, spacing and built-in shadow families are marked as theme invariants instead of inventing a second declaration site.
-- [x] The eight theme names from spec 0019 remain declared in both themes and keep their alias targets.
-- [x] `tests/platform-admin-content-prototype.test.ts` asserts the eight theme declarations and keeps the scoped preview boundary; `tests/no-raw-design-values.test.ts` asserts fallbacks and structural exceptions.
+- [x] The spec 0019 theme workspace whitelist tokens remain declared in both themes and keep their alias targets, including the original eight names and the expanded brand/chrome set.
+- [x] `tests/platform-admin-content-prototype.test.ts` asserts theme whitelist declarations and keeps the scoped preview boundary; `tests/no-raw-design-values.test.ts` asserts fallbacks and structural exceptions.
 
 ## Color: surfaces
 
@@ -133,15 +133,22 @@ No feature file writes a raw alpha hex or hand picked state palette; the state p
 
 ## Theme alias map check
 
+Spec 0019 theme workspace whitelist (aligned with spec 0020). All names below are declared in `:root` and `.dark` and mapped in `@theme inline`.
+
 | Name from spec 0019 | Semantic target | `:root` | `.dark` |
 |---|---|---|---|
-| `--background` | Surface background | Declared | Declared |
-| `--foreground` | Primary text | Declared | Declared |
-| `--primary` | Brand fill | Declared | Declared |
-| `--primary-foreground` | Brand fill text | Declared | Declared |
-| `--accent` | Accent surface | Declared | Declared |
-| `--muted` | Muted surface | Declared | Declared |
-| `--card` | Card surface | Declared | Declared |
+| `--background`, `--foreground` | App surface and primary text | Declared | Declared |
+| `--card`, `--card-foreground` | Card surface and text | Declared | Declared |
+| `--popover`, `--popover-foreground` | Popover surface and text | Declared | Declared |
+| `--primary`, `--primary-foreground` | Brand fill and text | Declared | Declared |
+| `--secondary`, `--secondary-foreground` | Secondary fill and text | Declared | Declared |
+| `--accent`, `--accent-foreground` | Accent surface and text | Declared | Declared |
+| `--muted`, `--muted-foreground` | Muted surface and text | Declared | Declared |
+| `--border`, `--input`, `--ring` | Border, input, focus ring | Declared | Declared |
+| `--sidebar`, `--sidebar-foreground` | Sidebar surface and text | Declared | Declared |
+| `--sidebar-primary`, `--sidebar-primary-foreground` | Sidebar brand fill and text | Declared | Declared |
+| `--sidebar-accent`, `--sidebar-accent-foreground` | Sidebar accent and text | Declared | Declared |
+| `--sidebar-border`, `--sidebar-ring` | Sidebar border and focus ring | Declared | Declared |
 | `--radius` | Base radius scale | Declared | Declared |
 
-The whitelist in `lib/mock/platform-admin/content/types.ts` and the sanitizer in `lib/store/admin/content-sanitize.ts` still use these exact names. `components/admin/content/ContentThemeView.tsx` applies them only to its scoped preview wrapper.
+The whitelist in `lib/mock/platform-admin/content/types.ts` and the sanitizer in `lib/store/admin/content-sanitize.ts` must stay in lockstep with this list. `components/admin/content/ContentThemeView.tsx` applies them only to its scoped preview wrapper.

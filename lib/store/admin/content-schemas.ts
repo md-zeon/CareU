@@ -115,7 +115,8 @@ export function createApplyThemeSchema(messages: ContentValidationMessages) {
   return withReasonRefinement(
     z
       .object({
-        presetId: z.string().trim().min(1, messages.presetRequired),
+        presetId: z.string().trim().min(1, messages.presetRequired).optional(),
+        paletteId: z.string().trim().min(1, messages.presetRequired).optional(),
         overrides: themeOverridesSchema,
         rawCss: z.string().max(4000, messages.rawCssTooLong),
         version: z.number().int().positive(messages.versionRequired),
@@ -123,7 +124,11 @@ export function createApplyThemeSchema(messages: ContentValidationMessages) {
         reason: z.string().trim().min(3, messages.reasonRequired).max(280, messages.reasonTooLong),
         stale: z.boolean().optional(),
       })
-      .strict(),
+      .strict()
+      .refine((data) => Boolean(data.presetId || data.paletteId), {
+        path: ["presetId"],
+        message: messages.presetRequired,
+      }),
     "apply_theme",
     messages,
   );
@@ -139,6 +144,20 @@ export function createRestoreThemeSchema(messages: ContentValidationMessages) {
       })
       .strict(),
     "restore_theme",
+    messages,
+  );
+}
+
+export function createRestoreThemeDefaultSchema(messages: ContentValidationMessages) {
+  return withReasonRefinement(
+    z
+      .object({
+        version: z.number().int().positive(messages.versionRequired),
+        reasonCode: reasonCodeSchema,
+        reason: z.string().trim().min(3, messages.reasonRequired).max(280, messages.reasonTooLong),
+      })
+      .strict(),
+    "restore_theme_default",
     messages,
   );
 }
@@ -242,7 +261,8 @@ const contentDraftSchema = z.object({
 
 const themeSettingSchema = z.object({
   draftId: z.string(),
-  basePresetId: z.string(),
+  basePresetId: z.string().nullable().optional().default(null),
+  basePaletteId: z.string().nullable().optional().default(null),
   overrides: themeOverridesSchema,
   rawCss: z.string(),
   status: z.enum(["DRAFT", "APPLIED"]),
@@ -254,7 +274,9 @@ const themeSettingSchema = z.object({
 const themeVersionSchema = z.object({
   versionId: z.string(),
   version: z.number().int().positive(),
-  presetId: z.string(),
+  presetId: z.string().nullable().optional().default(null),
+  paletteId: z.string().nullable().optional().default(null),
+  sourceKind: z.enum(["preset", "palette", "restore_version", "restore_default", "custom"]).optional().default("preset"),
   overrides: themeOverridesSchema,
   rawCss: z.string(),
   appliedByPersonaId: z.string().nullable(),
@@ -349,6 +371,7 @@ const activitySchema = z.object({
     "publish_content_draft",
     "apply_theme",
     "restore_theme",
+    "restore_theme_default",
     "save_template",
     "activate_template",
     "send_test_notice",

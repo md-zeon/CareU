@@ -21,6 +21,8 @@ import { SellerFulfillmentStoreProvider } from "@/lib/store/seller/fulfillment-p
 import { SellerMoneyStoreProvider } from "@/lib/store/seller/money-provider";
 import { SellerSupportDraftStoreProvider } from "@/lib/store/seller/support-draft-provider";
 import { PrototypeChrome } from "@/components/prototype/PrototypeChrome";
+import { PrototypeThemeInitScript } from "@/components/prototype/PrototypeThemeInitScript";
+import { PrototypeThemeScope } from "@/components/prototype/PrototypeThemeScope";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -98,7 +100,11 @@ export default async function LocaleLayout({ children }: LocaleLayoutProps) {
     <html
       lang={locale}
       className={`${inter.variable} ${hindSiliguri.variable}`}
+      suppressHydrationWarning
     >
+      <head>
+        <PrototypeThemeInitScript />
+      </head>
       <body>
         <NextIntlClientProvider locale={locale} messages={clientMessages}>
           <PrototypeSessionProvider>
@@ -112,8 +118,10 @@ export default async function LocaleLayout({ children }: LocaleLayoutProps) {
                           <AccountStoreProvider>
                             <CustomerReturnStoreProvider>
                               <SupportStoreProvider>
-                                {children}
-                                <PrototypeChrome />
+                                <PrototypeThemeScope>
+                                  {children}
+                                  <PrototypeChrome />
+                                </PrototypeThemeScope>
                               </SupportStoreProvider>
                             </CustomerReturnStoreProvider>
                           </AccountStoreProvider>

@@ -8,7 +8,10 @@ import { persist } from "zustand/middleware";
 import { createStore } from "zustand/vanilla";
 import { z } from "zod";
 import {
+  CANONICAL_CAREU_THEME_TOKENS,
   CONTENT_MOCK_RECIPIENT_LABEL,
+  THEME_TOKEN_NAMES,
+  contentFixturePalettes,
   contentFixturePresets,
   fixtureContentState,
   roleKeyForContentPersona,
@@ -21,6 +24,7 @@ import {
   type NotificationDelivery,
   type NotificationTemplate,
   type ThemeSetting,
+  type ThemeTokenOverrides,
   type ThemeVersion,
   type TemplateVersion,
 } from "../../mock/platform-admin/content/index.ts";
@@ -33,6 +37,7 @@ import {
   createContentDraftSchema,
   createPreviewDraftSchema,
   createPublishDraftSchema,
+  createRestoreThemeDefaultSchema,
   createRestoreThemeSchema,
   createRetryDeliverySchema,
   createSaveTemplateSchema,
@@ -41,6 +46,7 @@ import {
 } from "./content-schemas.ts";
 import type { ContentValidationMessages } from "./content-schemas-messages.ts";
 import { CONTENT_STORAGE_KEY, CONTENT_STORAGE_VERSION } from "./content-types.ts";
+import { publishPrototypeThemeOverrides } from "./prototype-theme.ts";
 import type {
   ActivateTemplateInput,
   ApplyThemeInput,
@@ -52,6 +58,7 @@ import type {
   ContentStore,
   PreviewContentDraftInput,
   PublishContentDraftInput,
+  RestoreThemeDefaultInput,
   RestoreThemeInput,
   RetryDeliveryInput,
   SaveTemplateInput,
@@ -64,6 +71,7 @@ const previewSchema = createPreviewDraftSchema(validationMessages);
 const publishSchema = createPublishDraftSchema(validationMessages);
 const applyThemeSchema = createApplyThemeSchema(validationMessages);
 const restoreThemeSchema = createRestoreThemeSchema(validationMessages);
+const restoreThemeDefaultSchema = createRestoreThemeDefaultSchema(validationMessages);
 const saveTemplateSchema = createSaveTemplateSchema(validationMessages);
 const activateTemplateSchema = createActivateTemplateSchema(validationMessages);
 const sendNoticeSchema = createSendNoticeSchema(validationMessages);
@@ -106,11 +114,37 @@ function fieldErrors(error: z.ZodError): Record<string, string[]> {
   return z.flattenError(error).fieldErrors as Record<string, string[]>;
 }
 
+function normalizeThemeOverrides(overrides: ThemeTokenOverrides): ThemeTokenOverrides {
+  const complete: ThemeTokenOverrides = { ...CANONICAL_CAREU_THEME_TOKENS };
+  for (const token of THEME_TOKEN_NAMES) {
+    const value = overrides[token];
+    if (typeof value === "string" && value.trim()) {
+      complete[token] = value;
+    }
+  }
+  return complete;
+}
+
+function normalizeThemeSetting(setting: ThemeSetting): ThemeSetting {
+  const overrides = normalizeThemeOverrides(setting.overrides);
+  return { ...setting, overrides, rawCss: themeCssFor(overrides) };
+}
+
+function normalizeThemeVersion(version: ThemeVersion): ThemeVersion {
+  const overrides = normalizeThemeOverrides(version.overrides);
+  return { ...version, overrides, rawCss: themeCssFor(overrides) };
+}
+
 function normalizeState(persisted: unknown): ContentStoredState {
   const parsed = storedContentStateSchema.safeParse(persisted);
   if (!parsed.success) return fixtureState();
   const personaId = roleKeyForContentPersona(parsed.data.personaId) ? parsed.data.personaId : null;
-  return { ...parsed.data, personaId };
+  return {
+    ...parsed.data,
+    personaId,
+    themeSetting: normalizeThemeSetting(parsed.data.themeSetting),
+    themeVersions: parsed.data.themeVersions.map(normalizeThemeVersion),
+  };
 }
 
 export function guardContentAction(
@@ -153,6 +187,12 @@ function makeEvent(
 function themeCssFor(overrides: Record<string, string>): string {
   const declarations = Object.entries(overrides).map(([name, value]) => `  ${name}: ${value};`);
   return declarations.length ? `:root {\n${declarations.join("\n")}\n}` : "";
+}
+
+/** Notify the locale-level theme scope without mounting another content store. */
+function publishThemeChange(overrides: ThemeTokenOverrides): void {
+  if (typeof window === "undefined") return;
+  publishPrototypeThemeOverrides(overrides);
 }
 
 function findDraft(state: ContentStoredState, pageKey: string, locale: string): ContentDraft | null {
@@ -356,13 +396,18 @@ export function createContentStore() {
           if (!parsed.success) {
             return failure("invalid", CONTENT_MESSAGE_KEYS.invalid, fieldErrors(parsed.error));
           }
-          const preset = contentFixturePresets.find(
-            (item) => item.presetId === parsed.data.presetId,
-          ) ?? null;
-          if (!preset) return failure("not_found", CONTENT_MESSAGE_KEYS.notFound);
+          const preset = parsed.data.presetId
+            ? contentFixturePresets.find((item) => item.presetId === parsed.data.presetId) ?? null
+            : null;
+          if (parsed.data.presetId && !preset) return failure("not_found", CONTENT_MESSAGE_KEYS.notFound);
+          const palette = parsed.data.paletteId
+            ? contentFixturePalettes.find((item) => item.paletteId === parsed.data.paletteId) ?? null
+            : null;
+          if (parsed.data.paletteId && !palette) return failure("not_found", CONTENT_MESSAGE_KEYS.notFound);
           if (parsed.data.version !== state.themeSetting.version) {
             return failure("stale", CONTENT_MESSAGE_KEYS.stale);
           }
+          const baseTokens = palette?.tokens ?? preset?.tokens ?? CANONICAL_CAREU_THEME_TOKENS;
           const validated = validateThemeInput(parsed.data.overrides, parsed.data.rawCss);
           if (!validated.ok) {
             const errors: Record<string, string[]> = {};
@@ -374,11 +419,13 @@ export function createContentStore() {
           }
 
           const version = state.themeSetting.version + 1;
-          const overrides = { ...preset.tokens, ...validated.overrides };
+          const overrides = { ...baseTokens, ...validated.overrides };
           const rawCss = themeCssFor(overrides);
+          const sourceKind = palette ? "palette" : preset ? "preset" : "custom";
           const setting: ThemeSetting = {
             draftId: state.themeSetting.draftId,
-            basePresetId: preset.presetId,
+            basePresetId: preset?.presetId ?? null,
+            basePaletteId: palette?.paletteId ?? null,
             overrides,
             rawCss,
             status: "APPLIED",
@@ -389,7 +436,9 @@ export function createContentStore() {
           const versionRecord: ThemeVersion = {
             versionId: nextId("theme-version", state),
             version,
-            presetId: preset.presetId,
+            presetId: preset?.presetId ?? null,
+            paletteId: palette?.paletteId ?? null,
+            sourceKind,
             overrides,
             rawCss,
             appliedByPersonaId: activePersonaId,
@@ -403,13 +452,14 @@ export function createContentStore() {
             activePersonaId,
             parsed.data.reasonCode,
             parsed.data.reason,
-            `v${state.themeSetting.version} ${state.themeSetting.basePresetId}`,
+            `v${state.themeSetting.version} ${state.themeSetting.basePresetId ?? state.themeSetting.basePaletteId ?? "custom"}`,
           );
           set({
             themeSetting: setting,
             themeVersions: [...state.themeVersions, versionRecord],
             activity: [...state.activity, event],
           });
+          publishThemeChange(setting.overrides);
           return { ok: true, data: setting };
         },
 
@@ -434,7 +484,8 @@ export function createContentStore() {
           const rawCss = themeCssFor(overrides);
           const setting: ThemeSetting = {
             draftId: state.themeSetting.draftId,
-            basePresetId: target.presetId,
+            basePresetId: target.presetId ?? null,
+            basePaletteId: target.paletteId ?? null,
             overrides,
             rawCss,
             status: "APPLIED",
@@ -445,7 +496,9 @@ export function createContentStore() {
           const versionRecord: ThemeVersion = {
             versionId: nextId("theme-version", state),
             version,
-            presetId: target.presetId,
+            presetId: target.presetId ?? null,
+            paletteId: target.paletteId ?? null,
+            sourceKind: "restore_version",
             overrides,
             rawCss,
             appliedByPersonaId: activePersonaId,
@@ -459,13 +512,69 @@ export function createContentStore() {
             activePersonaId,
             parsed.data.reasonCode,
             parsed.data.reason,
-            `v${state.themeSetting.version} ${state.themeSetting.basePresetId}`,
+            `v${state.themeSetting.version} ${state.themeSetting.basePresetId ?? state.themeSetting.basePaletteId ?? "custom"}`,
           );
           set({
             themeSetting: setting,
             themeVersions: [...state.themeVersions, versionRecord],
             activity: [...state.activity, event],
           });
+          publishThemeChange(setting.overrides);
+          return { ok: true, data: setting };
+        },
+
+        restoreThemeDefault: (input: RestoreThemeDefaultInput, activePersonaId): ContentResult<ThemeSetting> => {
+          const state = get();
+          const blocked = guardContentAction(state, activePersonaId, "restore_theme_default");
+          if (blocked) return blocked;
+          const parsed = restoreThemeDefaultSchema.safeParse(input);
+          if (!parsed.success) {
+            return failure("invalid", CONTENT_MESSAGE_KEYS.invalid, fieldErrors(parsed.error));
+          }
+          if (parsed.data.version !== state.themeSetting.version) {
+            return failure("stale", CONTENT_MESSAGE_KEYS.stale);
+          }
+          const overrides = { ...CANONICAL_CAREU_THEME_TOKENS };
+          const rawCss = themeCssFor(overrides);
+          const version = state.themeSetting.version + 1;
+          const setting: ThemeSetting = {
+            draftId: state.themeSetting.draftId,
+            basePresetId: "preset-careu-default",
+            basePaletteId: "palette-careu-calm-teal",
+            overrides,
+            rawCss,
+            status: "APPLIED",
+            version,
+            appliedByPersonaId: activePersonaId,
+            appliedAtLabel: fixedTimeLabel,
+          };
+          const versionRecord: ThemeVersion = {
+            versionId: nextId("theme-version", state),
+            version,
+            presetId: "preset-careu-default",
+            paletteId: "palette-careu-calm-teal",
+            sourceKind: "restore_default",
+            overrides,
+            rawCss,
+            appliedByPersonaId: activePersonaId,
+            appliedAtLabel: fixedTimeLabel,
+          };
+          const event = makeEvent(
+            state,
+            "restore_theme_default",
+            "theme",
+            setting.draftId,
+            activePersonaId,
+            parsed.data.reasonCode,
+            parsed.data.reason,
+            `v${state.themeSetting.version} ${state.themeSetting.basePresetId ?? state.themeSetting.basePaletteId ?? "custom"}`,
+          );
+          set({
+            themeSetting: setting,
+            themeVersions: [...state.themeVersions, versionRecord],
+            activity: [...state.activity, event],
+          });
+          publishThemeChange(setting.overrides);
           return { ok: true, data: setting };
         },
 
@@ -698,7 +807,11 @@ export function createContentStore() {
           return { ok: true, data: delivery };
         },
 
-        clear: () => set(fixtureState()),
+        clear: () => {
+          const fixture = fixtureState();
+          set(fixture);
+          publishThemeChange(fixture.themeSetting.overrides);
+        },
       }),
       {
         name: CONTENT_STORAGE_KEY,

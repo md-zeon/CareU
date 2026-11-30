@@ -1,6 +1,21 @@
-# Verify: shared design system and tokens standard · spec 0020 · updated 2026-11-29
+# Verify: shared design system and tokens standard · spec 0020 · updated 2026-11-30
 
 Use this checklist when the standard has been applied. It maps each acceptance criterion to a check you can run or observe. This is a frontend only refinement, so there is no migration, schema change or real auth to verify.
+
+**Contract delta (2026-11-30, re-verified):** spec 0019 theme workspace whitelist expanded from the original eight names to the aligned brand/chrome token set (surfaces, brand/emphasis, chrome/forms, sidebar, radius). AC-3 checks assert the expanded whitelist, sanitizer, and scoped preview boundary; historical 2026-11-29 execution below predates this delta.
+
+**Platform theme scope delta (2026-11-30, re-verified):** the canonical prototype snapshot previously declared in `lib/mock/platform-admin/content/fixtures.ts` moved to `lib/mock/platform-admin/content/canonical-theme.ts` and is re-exported from the fixture barrel. The values are unchanged; `app/globals.css` remains the authoritative token source. The new locale-level `PrototypeThemeScope` omits overrides equal to that canonical light snapshot so uncustomized tokens, including `.dark`, keep resolving from the CSS contract. The scope is a theme-only client boundary and does not mount the content store.
+
+## Executed verification record — platform theme scope delta (2026-11-30)
+
+| Check | Command or method | Result |
+|---|---|---|
+| Lint | `npm run lint` | Exit 0, no warnings or errors. |
+| Types | `npm run typecheck` | Exit 0. |
+| Tests | `npm run test` | Exit 0. 289 tests, 280 pass, 0 fail, 9 skipped T3–T7 gates. Includes the 9 `tests/prototype-theme-scope.test.ts` contract tests and the expanded-whitelist assertions. |
+| Build | `npm run build` | Exit 0. 356 static pages generated. After removing timing-only lines, the route table matched the saved pre-fix baseline build; this build emits no `First Load JS` column, so no numeric bundle delta is available from stdout. |
+| Token contract at runtime | Playwright computed styles on `/en`, `/en/admin`, `/en/seller/dashboard`, `/en/login`, `/en/register`, `/en/support`, `/en/admin/orders/delivery`, `/bn` | With Indigo then Mint applied, every route had `[data-prototype-theme-scope]` and matching primary/accent/ring values; `:root` stayed canonical. After reset, inline style was empty and canonical light values returned. With `.dark`, uncustomized surfaces resolved to the dark CSS tokens while custom brand tokens stayed scoped. |
+| Console / hydration | Playwright console messages and init-script early-frame probe | 189 messages, 0 errors, 0 warnings. No hydration error. A brief canonical first-paint flash precedes the persisted theme after hydration; no pre-hydration script was added in this delta. |
 
 ## Automated checks
 
@@ -12,7 +27,7 @@ Use this checklist when the standard has been applied. It maps each acceptance c
 ## Token and theme checks
 
 5. `docs/specs/0020-shared-design-system-tokens/token-audit.md` records every token in the `index.md` inventory with its `:root` value, its `.dark` value or an explicit theme invariant note, and its fallback literal. The completeness check passes for both themes. Covers **AC-1**, **AC-2**, **AC-6**.
-6. `tests/platform-admin-content-prototype.test.ts` is extended to assert that all eight theme names are in `THEME_TOKEN_NAMES` and declared in `:root` and `.dark`. Applying a preset and raw CSS still works as before, and no declaration appears outside the scoped preview wrapper. Covers **AC-3**.
+6. `tests/platform-admin-content-prototype.test.ts` is extended to assert that the spec 0019 theme workspace whitelist (`THEME_TOKEN_NAMES` / expanded contract) is declared in `:root` and `.dark`, includes the original eight names, and stays aligned with the sanitizer. Applying a palette/preset, restoring CareU default, and applying raw CSS still work as before, and no declaration appears outside the scoped preview wrapper. Covers **AC-3**.
 7. `FormField`, `InlineHint` and `SuccessState` render with token backed values in both themes, take translated strings as props, and a long Bangla label does not overflow a card, button or navigation item at a phone width. Covers **AC-4**, **AC-6**, **AC-7**.
 
 ## Surface checks

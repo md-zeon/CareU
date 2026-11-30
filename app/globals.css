@@ -219,3 +219,12 @@
     animation: none !important;
   }
 }
+
+/* Persisted prototype theme tokens are applied before hydration. Suppress
+   transitions only until the narrow theme scope completes initialization. */
+[data-prototype-theme-initializing],
+[data-prototype-theme-initializing] *,
+[data-prototype-theme-initializing] *::before,
+[data-prototype-theme-initializing] *::after {
+  transition: none !important;
+}

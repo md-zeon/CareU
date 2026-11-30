@@ -1,11 +1,10 @@
 /** Rich text and theme CSS guards for the browser only content prototype. */
 
 import DOMPurify from "isomorphic-dompurify";
-import {
-  THEME_TOKEN_NAMES,
-  type ThemeTokenName,
-  type ThemeTokenOverrides,
-} from "../../mock/platform-admin/content/index.ts";
+import { isValidThemeTokenName, isValidThemeTokenValue } from "./prototype-theme.ts";
+import type { ThemeTokenOverrides } from "../../mock/platform-admin/content/types.ts";
+
+export { isValidThemeTokenName, isValidThemeTokenValue, themePreviewStyle } from "./prototype-theme.ts";
 
 const allowedTags = ["p", "br", "strong", "em", "u", "s", "h2", "h3", "blockquote", "ul", "ol", "li", "code", "a"];
 const allowedAttributes = ["href", "title", "target", "rel"];
@@ -18,26 +17,6 @@ export function sanitizeRichHtml(html: string): string {
     ALLOW_DATA_ATTR: false,
   });
   return typeof cleaned === "string" ? cleaned : "";
-}
-
-const unsafePattern = /[<>;{}]|(?:url\s*\()|(?:expression\s*\()|javascript:/i;
-const cssValuePattern = /^[\w\s#.,%+\-/()'"[\]]+$/;
-
-export function isValidThemeTokenName(name: string): name is ThemeTokenName {
-  return (THEME_TOKEN_NAMES as readonly string[]).includes(name);
-}
-
-export function isValidThemeTokenValue(name: string, value: string): boolean {
-  const trimmed = value.trim();
-  if (!trimmed || unsafePattern.test(trimmed)) return false;
-  if (typeof CSS !== "undefined" && typeof CSS.supports === "function") {
-    try {
-      if (CSS.supports(name, trimmed)) return true;
-    } catch {
-      return false;
-    }
-  }
-  return cssValuePattern.test(trimmed);
 }
 
 export type ThemeValidationIssue = {
@@ -125,17 +104,6 @@ export function validateThemeInput(
     overrides: { ...safeOverrides, ...parsed.overrides },
     issues,
   };
-}
-
-/** React safe custom property map for the scoped preview wrapper only. */
-export function themePreviewStyle(overrides: ThemeTokenOverrides): Record<string, string> {
-  const style: Record<string, string> = {};
-  for (const [name, value] of Object.entries(overrides)) {
-    if (isValidThemeTokenName(name) && value && !unsafePattern.test(value)) {
-      style[name] = value;
-    }
-  }
-  return style;
 }
 
 export function isPersonalDataLike(value: string): boolean {

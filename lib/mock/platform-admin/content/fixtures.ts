@@ -1,6 +1,9 @@
 /** Seeded browser only fixtures for the content, theme, notice and report journey. */
 
 import { l, type LocalizedText } from "../../types.ts";
+import { CANONICAL_CAREU_THEME_TOKENS } from "./canonical-theme.ts";
+
+export { CANONICAL_CAREU_THEME_TOKENS };
 import {
   ANALYTICS_PERIODS,
   CONTENT_ACTIONS,
@@ -19,6 +22,7 @@ import {
   type NotificationDelivery,
   type NotificationTemplate,
   type PolicySection,
+  type ThemePalette,
   type ThemePreset,
   type ThemeSetting,
   type ThemeVersion,
@@ -200,22 +204,62 @@ export const contentFixtureDrafts: ContentDraft[] = pageMeta.slice(0, 3).flatMap
   }),
 );
 
+const canonicalRawCss = `:root {\n  --primary: ${CANONICAL_CAREU_THEME_TOKENS["--primary"]};\n  --ring: ${CANONICAL_CAREU_THEME_TOKENS["--ring"]};\n  --radius: ${CANONICAL_CAREU_THEME_TOKENS["--radius"]};\n}`;
+
+export const contentFixturePalettes: ThemePalette[] = [
+  {
+    paletteId: "palette-careu-calm-teal",
+    label: l("CareU calm teal", "CareU শান্ত টিল"),
+    description: l("The canonical CareU default brand palette.", "ক্যানোনিকাল CareU ডিফল্ট ব্র্যান্ড প্যালেট।"),
+    tokens: { ...CANONICAL_CAREU_THEME_TOKENS },
+    sortOrder: 1,
+    isDefault: true,
+  },
+  {
+    paletteId: "palette-indigo-trust",
+    label: l("Indigo trust", "ইন্ডিগো ট্রাস্ট"),
+    description: l("A muted indigo palette for review.", "পর্যালোচনার জন্য নরম ইন্ডিগো প্যালেট।"),
+    tokens: {
+      ...CANONICAL_CAREU_THEME_TOKENS,
+      "--primary": "oklch(0.52 0.14 265)",
+      "--primary-foreground": "oklch(0.985 0 0)",
+      "--accent": "oklch(0.96 0.02 265)",
+      "--accent-foreground": "oklch(0.35 0.08 265)",
+      "--ring": "oklch(0.52 0.14 265)",
+      "--sidebar-primary": "oklch(0.52 0.14 265)",
+      "--sidebar-accent": "oklch(0.96 0.02 265)",
+      "--sidebar-accent-foreground": "oklch(0.35 0.08 265)",
+      "--sidebar-ring": "oklch(0.52 0.14 265)",
+    },
+    sortOrder: 2,
+  },
+  {
+    paletteId: "palette-warm-sand",
+    label: l("Warm sand", "উষ্ণ বালি"),
+    description: l("A warm neutral palette for review.", "পর্যালোচনার জন্য উষ্ণ নিরপেক্ষ প্যালেট।"),
+    tokens: {
+      ...CANONICAL_CAREU_THEME_TOKENS,
+      "--primary": "oklch(0.58 0.11 55)",
+      "--primary-foreground": "oklch(0.985 0 0)",
+      "--accent": "oklch(0.97 0.02 75)",
+      "--accent-foreground": "oklch(0.38 0.06 55)",
+      "--ring": "oklch(0.58 0.11 55)",
+      "--sidebar-primary": "oklch(0.58 0.11 55)",
+      "--sidebar-accent": "oklch(0.97 0.02 75)",
+      "--sidebar-accent-foreground": "oklch(0.38 0.06 55)",
+      "--sidebar-ring": "oklch(0.58 0.11 55)",
+    },
+    sortOrder: 3,
+  },
+];
+
 export const contentFixturePresets: ThemePreset[] = [
   {
-    presetId: "preset-vega",
-    label: l("Vega neutral", "ভেগা নিউট্রাল"),
-    description: l("The current neutral Base UI direction.", "বর্তমান নিউট্রাল বেস ইউআই দিকনির্দেশ।"),
-    tokens: {
-      "--background": "#ffffff",
-      "--foreground": "#111827",
-      "--primary": "#6d5efc",
-      "--primary-foreground": "#ffffff",
-      "--accent": "#f1f0ff",
-      "--muted": "#f4f4f5",
-      "--card": "#ffffff",
-      "--radius": "0.75rem",
-    },
-    rawCss: ":root {\n  --primary: #6d5efc;\n  --radius: 0.75rem;\n}",
+    presetId: "preset-careu-default",
+    label: l("CareU calm teal", "CareU শান্ত টিল"),
+    description: l("The canonical CareU default theme.", "ক্যানোনিকাল CareU ডিফল্ট থিম।"),
+    tokens: { ...CANONICAL_CAREU_THEME_TOKENS },
+    rawCss: canonicalRawCss,
     sortOrder: 1,
   },
   {
@@ -223,16 +267,18 @@ export const contentFixturePresets: ThemePreset[] = [
     label: l("Mint calm", "মিন্ট ক্যালম"),
     description: l("A restrained green accent for review only.", "পর্যালোচনার জন্য সংযত সবুজ অ্যাকসেন্ট।"),
     tokens: {
-      "--background": "#ffffff",
-      "--foreground": "#14211b",
-      "--primary": "#0f766e",
-      "--primary-foreground": "#ffffff",
-      "--accent": "#e7f6f2",
-      "--muted": "#f1f5f4",
-      "--card": "#ffffff",
-      "--radius": "1rem",
+      ...CANONICAL_CAREU_THEME_TOKENS,
+      "--primary": "oklch(0.56 0.11 173)",
+      "--primary-foreground": "oklch(0.985 0 0)",
+      "--accent": "oklch(0.96 0.02 173)",
+      "--accent-foreground": "oklch(0.36 0.06 173)",
+      "--ring": "oklch(0.56 0.11 173)",
+      "--sidebar-primary": "oklch(0.56 0.11 173)",
+      "--sidebar-accent": "oklch(0.96 0.02 173)",
+      "--sidebar-accent-foreground": "oklch(0.36 0.06 173)",
+      "--sidebar-ring": "oklch(0.56 0.11 173)",
     },
-    rawCss: ":root {\n  --primary: #0f766e;\n  --radius: 1rem;\n}",
+    rawCss: ":root {\n  --primary: oklch(0.56 0.11 173);\n  --ring: oklch(0.56 0.11 173);\n}",
     sortOrder: 2,
   },
   {
@@ -240,25 +286,28 @@ export const contentFixturePresets: ThemePreset[] = [
     label: l("Sunset warm", "সানসেট ওয়ার্ম"),
     description: l("A warm accent that stays inside the scoped preview.", "উষ্ণ অ্যাকসেন্ট যা স্কোপড প্রিভিউয়ের বাইরে যায় না।"),
     tokens: {
-      "--background": "#fffdf9",
-      "--foreground": "#241b14",
-      "--primary": "#c2410c",
-      "--primary-foreground": "#ffffff",
-      "--accent": "#ffedd5",
-      "--muted": "#f6f2ec",
-      "--card": "#fffdf9",
-      "--radius": "0.5rem",
+      ...CANONICAL_CAREU_THEME_TOKENS,
+      "--primary": "oklch(0.6 0.17 40)",
+      "--primary-foreground": "oklch(0.985 0 0)",
+      "--accent": "oklch(0.97 0.03 60)",
+      "--accent-foreground": "oklch(0.4 0.08 40)",
+      "--ring": "oklch(0.6 0.17 40)",
+      "--sidebar-primary": "oklch(0.6 0.17 40)",
+      "--sidebar-accent": "oklch(0.97 0.03 60)",
+      "--sidebar-accent-foreground": "oklch(0.4 0.08 40)",
+      "--sidebar-ring": "oklch(0.6 0.17 40)",
     },
-    rawCss: ":root {\n  --primary: #c2410c;\n  --radius: 0.5rem;\n}",
+    rawCss: ":root {\n  --primary: oklch(0.6 0.17 40);\n  --ring: oklch(0.6 0.17 40);\n}",
     sortOrder: 3,
   },
 ];
 
 export const contentFixtureThemeSetting: ThemeSetting = {
   draftId: "theme-current",
-  basePresetId: "preset-vega",
-  overrides: contentFixturePresets[0]?.tokens ?? {},
-  rawCss: contentFixturePresets[0]?.rawCss ?? "",
+  basePresetId: "preset-careu-default",
+  basePaletteId: "palette-careu-calm-teal",
+  overrides: { ...CANONICAL_CAREU_THEME_TOKENS },
+  rawCss: canonicalRawCss,
   status: "APPLIED",
   version: 1,
   appliedByPersonaId: "persona-platform-admin",
@@ -269,9 +318,11 @@ export const contentFixtureThemeVersions: ThemeVersion[] = [
   {
     versionId: "theme-version-1",
     version: 1,
-    presetId: "preset-vega",
-    overrides: contentFixturePresets[0]?.tokens ?? {},
-    rawCss: contentFixturePresets[0]?.rawCss ?? "",
+    presetId: "preset-careu-default",
+    paletteId: "palette-careu-calm-teal",
+    sourceKind: "preset",
+    overrides: { ...CANONICAL_CAREU_THEME_TOKENS },
+    rawCss: canonicalRawCss,
     appliedByPersonaId: "persona-platform-admin",
     appliedAtLabel: fixedEarly,
   },
@@ -491,6 +542,7 @@ export const CONTENT_ACTION_REASON_CODES: Partial<Record<ContentActionId, readon
   publish_content_draft: ["policy_review", "locale_complete", "other"],
   apply_theme: ["theme_review", "theme_restore", "other"],
   restore_theme: ["theme_restore", "theme_review", "other"],
+  restore_theme_default: ["theme_restore", "theme_review", "other"],
   save_template: ["template_update", "other"],
   activate_template: ["template_activation", "template_update", "other"],
   send_test_notice: ["notice_rehearsal", "other"],

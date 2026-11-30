@@ -9,7 +9,7 @@
 
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import type { Locale } from "@/lib/i18n/routing";
 import {
   CONTENT_PAGE_KEYS,
@@ -17,7 +17,7 @@ import {
 } from "@/lib/mock/platform-admin/content";
 import { useContentStoreState } from "@/lib/store/admin/content-hooks";
 import { ContentStoreProvider } from "@/lib/store/admin/content-provider";
-import { sanitizeRichHtml, themePreviewStyle } from "@/lib/store/admin/content-sanitize";
+import { sanitizeRichHtml } from "@/lib/store/admin/content-sanitize";
 
 const SLUG_PAGE_KEYS: Record<string, ContentPageKey> = {
   "/": "home",
@@ -88,11 +88,9 @@ function PreviewSurface({
   children: ReactNode;
 }) {
   const pathname = usePathname();
-  const state = useContentStoreState();
-  const style = themePreviewStyle(state.themeSetting.overrides) as CSSProperties;
 
   return (
-    <div style={style} className="flex min-h-dvh flex-col">
+    <div className="flex min-h-dvh flex-col">
       <PreviewOverlay locale={locale} pageKey={pageKeyForPath(pathname)} />
       {children}
     </div>

@@ -23,6 +23,7 @@ import {
   CONTENT_PAGE_KEYS,
   CONTENT_REASON_CODES,
   CONTENT_SCENARIOS,
+  contentFixturePalettes,
   contentFixturePresets,
   contentPreviewSlug,
   fixtureContentState,
@@ -101,6 +102,7 @@ function reason(action: string): { reasonCode: never; reason: string } {
     publish_content_draft: "policy_review",
     apply_theme: "theme_review",
     restore_theme: "theme_restore",
+    restore_theme_default: "theme_restore",
     save_template: "template_update",
     activate_template: "template_activation",
     send_test_notice: "notice_rehearsal",
@@ -215,7 +217,8 @@ describe("Content contracts and scenario helpers", () => {
     assert.deepEqual([...ANALYTICS_PERIODS], ["last_7_days", "last_30_days", "last_90_days"]);
     assert.equal(CONTENT_PAGE_KEYS.includes("home"), true);
     assert.equal(CONTENT_PAGE_KEYS.includes("cash-on-delivery"), true);
-    assert.equal(CONTENT_ACTIONS.length, 9);
+    assert.equal(CONTENT_ACTIONS.length, 10);
+    assert.ok(CONTENT_ACTIONS.includes("restore_theme_default"));
     assert.equal(CONTENT_REASON_CODES.includes("theme_restore"), true);
   });
 
@@ -308,6 +311,7 @@ describe("Content persona rehearsal", () => {
   test("permissions follow the duty split and are display gates only", () => {
     const scope = (id: string) => scopeForContentPersona(id);
     assert.equal(scope(SUPER)?.allowedActions.includes("restore_theme"), true);
+    assert.equal(scope(SUPER)?.allowedActions.includes("restore_theme_default"), true);
     assert.equal(scope(ADMIN)?.allowedActions.includes("publish_content_draft"), true);
     assert.equal(scope(ADMIN)?.allowedActions.includes("apply_theme"), false);
     assert.equal(scope(CATALOG)?.allowedActions.includes("save_content_draft"), true);
@@ -334,12 +338,15 @@ describe("Content persona rehearsal", () => {
     }
     assert.equal(contentActionAllowed(ADMIN, "publish_content_draft"), true);
     assert.equal(contentActionAllowed(ADMIN, "send_test_notice"), true);
+    assert.equal(contentActionAllowed(SUPER, "restore_theme"), true);
+    assert.equal(contentActionAllowed(SUPER, "restore_theme_default"), true);
+    assert.equal(contentActionAllowed(ADMIN, "apply_theme"), false);
+    assert.equal(contentActionAllowed(ADMIN, "restore_theme"), false);
+    assert.equal(contentActionAllowed(ADMIN, "restore_theme_default"), false);
     assert.equal(contentActionAllowed(CATALOG, "save_content_draft"), true);
     assert.equal(contentActionAllowed(CATALOG, "publish_content_draft"), false);
     assert.equal(contentActionAllowed(SUPPORT, "activate_template"), true);
     assert.equal(contentActionAllowed(SUPPORT, "send_test_notice"), false);
-    assert.equal(contentActionAllowed(SUPER, "restore_theme"), true);
-    assert.equal(contentActionAllowed(ADMIN, "apply_theme"), false);
     assert.equal(contentActionAllowed(FINANCE, "apply_theme"), false);
     assert.equal(contentActionAllowed("persona-platform-delivery", "save_content_draft"), false);
     assert.equal(contentActionAllowed(CUSTOMER, "save_content_draft"), false);
@@ -376,16 +383,34 @@ describe("Content sanitizing and theme guards", () => {
     assert.equal(isPersonalDataLike("CU-1001"), false);
   });
 
-  test("the eight theme names stay declared in both token themes", () => {
-    assert.equal(THEME_TOKEN_NAMES.length, 8);
+  test("expanded theme whitelist stays aligned with spec 0020 token audit", () => {
+    const expected = [
+      "--background", "--foreground", "--card", "--card-foreground",
+      "--popover", "--popover-foreground", "--primary", "--primary-foreground",
+      "--secondary", "--secondary-foreground", "--accent", "--accent-foreground",
+      "--muted", "--muted-foreground", "--border", "--input", "--ring",
+      "--sidebar", "--sidebar-foreground", "--sidebar-primary", "--sidebar-primary-foreground",
+      "--sidebar-accent", "--sidebar-accent-foreground", "--sidebar-border", "--sidebar-ring",
+      "--radius",
+    ] as const;
+    assert.deepEqual([...THEME_TOKEN_NAMES], [...expected]);
     const css = readFileSync(new URL("../app/globals.css", import.meta.url), "utf8");
     const root = css.match(/:root\s*\{([\s\S]*?)\n\}/)?.[1] ?? "";
     const dark = css.match(/\.dark\s*\{([\s\S]*?)\n\}/)?.[1] ?? "";
-    assert.ok(root.length > 0);
-    assert.ok(dark.length > 0);
     for (const token of THEME_TOKEN_NAMES) {
-      assert.match(root, new RegExp(`${token}\\s*:`), `missing ${token} in :root`);
-      assert.match(dark, new RegExp(`${token}\\s*:`), `missing ${token} in .dark`);
+      assert.match(root, new RegExp(`${token.replace("--", "--")}\\s*:`), `missing ${token} in :root`);
+      assert.match(dark, new RegExp(`${token.replace("--", "--")}\\s*:`), `missing ${token} in .dark`);
+    }
+  });
+
+  test("palette fixtures include the canonical CareU default and fill draft tokens only", () => {
+    assert.ok(Array.isArray(contentFixturePalettes));
+    assert.ok(contentFixturePalettes.length >= 1);
+    const canonical = contentFixturePalettes.find((p) => p.isDefault === true);
+    assert.ok(canonical, "canonical default palette missing");
+    assert.equal(canonical.label.en, "CareU calm teal");
+    for (const token of THEME_TOKEN_NAMES) {
+      assert.equal(typeof canonical.tokens[token], "string");
     }
   });
 
@@ -567,6 +592,51 @@ describe("Content store: theme", () => {
     }, SUPER));
     assert.equal(restored.version, 3);
     assert.equal(store.getState().activity.length, before + 2);
+  });
+
+  test("super admin restores the CareU default theme as a forward version", () => {
+    const store = storeFor(SUPER);
+    const preset = contentFixturePresets[1];
+    assert.ok(preset);
+    ok(store.getState().applyTheme({
+      presetId: preset.presetId,
+      overrides: preset.tokens,
+      rawCss: preset.rawCss,
+      version: 1,
+      ...reason("apply_theme"),
+    }, SUPER));
+    const beforeVersions = store.getState().themeVersions.length;
+    const beforeActivity = store.getState().activity.length;
+    const beforeVersion = store.getState().themeSetting.version;
+
+    const restored = ok(store.getState().restoreThemeDefault({
+      version: beforeVersion,
+      ...reason("restore_theme_default"),
+    }, SUPER));
+
+    assert.equal(restored.version, beforeVersion + 1);
+    assert.equal(store.getState().themeVersions.length, beforeVersions + 1);
+    assert.equal(store.getState().activity.length, beforeActivity + 1);
+    const event = store.getState().activity.at(-1);
+    assert.ok(event);
+    assert.equal(event.action, "restore_theme_default");
+    assert.equal(event.entityType, "theme");
+    assert.equal(event.reasonCode, "theme_restore");
+    // no history rewrite: older versions still exist
+    assert.ok(store.getState().themeVersions.length >= beforeVersions + 1);
+    assert.ok(store.getState().themeVersions.some((v) => v.version === 1));
+  });
+
+  test("restore CareU default is super admin only and stale checked", () => {
+    const store = storeFor(SUPER);
+    failed(store.getState().restoreThemeDefault({
+      version: 1,
+      ...reason("restore_theme_default"),
+    }, ADMIN), "forbidden");
+    failed(store.getState().restoreThemeDefault({
+      version: 99,
+      ...reason("restore_theme_default"),
+    }, SUPER), "stale");
   });
 
   test("AC-16 a theme action appends a complete local activity event", () => {

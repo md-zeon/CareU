@@ -36,6 +36,7 @@ const KNOWN_ACTIONS = new Set<ContentActionId>([
   "publish_content_draft",
   "apply_theme",
   "restore_theme",
+  "restore_theme_default",
   "save_template",
   "activate_template",
   "send_test_notice",

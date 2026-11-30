@@ -4,10 +4,12 @@ import Image from "next/image";
 import { useMemo, useState, type ReactNode } from "react";
 import type { Locale } from "@/lib/i18n/routing";
 import {
+  contentFixturePalettes,
   contentFixturePresets,
   THEME_TOKEN_NAMES,
   type ContentReasonCode,
   type ContentScenario,
+  type ThemePalette,
   type ThemePreset,
   type ThemeTokenName,
   type ThemeTokenOverrides,
@@ -43,6 +45,7 @@ import {
 type Translator = (key: string) => string;
 
 const presetImages: Record<string, string> = {
+  "preset-careu-default": "/content/content-hero.svg",
   "preset-vega": "/content/content-hero.svg",
   "preset-mint": "/content/content-mint.svg",
   "preset-sunset": "/content/content-sunset.svg",
@@ -55,11 +58,29 @@ function presetImage(presetId: string): string {
 const THEME_TOKEN_LABEL_KEYS: Record<ThemeTokenName, string> = {
   "--background": "content.theme.tokens.background",
   "--foreground": "content.theme.tokens.foreground",
+  "--card": "content.theme.tokens.card",
+  "--card-foreground": "content.theme.tokens.cardForeground",
+  "--popover": "content.theme.tokens.popover",
+  "--popover-foreground": "content.theme.tokens.popoverForeground",
   "--primary": "content.theme.tokens.primary",
   "--primary-foreground": "content.theme.tokens.primaryForeground",
+  "--secondary": "content.theme.tokens.secondary",
+  "--secondary-foreground": "content.theme.tokens.secondaryForeground",
   "--accent": "content.theme.tokens.accent",
+  "--accent-foreground": "content.theme.tokens.accentForeground",
   "--muted": "content.theme.tokens.muted",
-  "--card": "content.theme.tokens.card",
+  "--muted-foreground": "content.theme.tokens.mutedForeground",
+  "--border": "content.theme.tokens.border",
+  "--input": "content.theme.tokens.input",
+  "--ring": "content.theme.tokens.ring",
+  "--sidebar": "content.theme.tokens.sidebar",
+  "--sidebar-foreground": "content.theme.tokens.sidebarForeground",
+  "--sidebar-primary": "content.theme.tokens.sidebarPrimary",
+  "--sidebar-primary-foreground": "content.theme.tokens.sidebarPrimaryForeground",
+  "--sidebar-accent": "content.theme.tokens.sidebarAccent",
+  "--sidebar-accent-foreground": "content.theme.tokens.sidebarAccentForeground",
+  "--sidebar-border": "content.theme.tokens.sidebarBorder",
+  "--sidebar-ring": "content.theme.tokens.sidebarRing",
   "--radius": "content.theme.tokens.radius",
 };
 
@@ -251,19 +272,24 @@ function ContentThemeViewBody({ locale, scenario }: ContentThemeViewProps) {
   const personaId = useContentPersonaId();
 
   const appliedPresetId = state.themeSetting.basePresetId;
+  const appliedPaletteId = state.themeSetting.basePaletteId;
   const appliedRawCss = state.themeSetting.rawCss;
   const appliedOverrides = state.themeSetting.overrides;
 
-  const [selectedPresetId, setSelectedPresetId] = useState<string>(appliedPresetId);
+  const [selectedPresetId, setSelectedPresetId] = useState<string | null>(appliedPresetId);
+  const [selectedPaletteId, setSelectedPaletteId] = useState<string | null>(appliedPaletteId);
   const [overrides, setOverrides] = useState<ThemeTokenOverrides>({ ...appliedOverrides });
   const [rawCss, setRawCss] = useState(appliedRawCss);
   const [applyReasonCode, setApplyReasonCode] = useState<ContentReasonCode | "">("");
   const [applyReason, setApplyReason] = useState("");
+  const [defaultReasonCode, setDefaultReasonCode] = useState<ContentReasonCode | "">("");
+  const [defaultReason, setDefaultReason] = useState("");
   const [tokenErrors, setTokenErrors] = useState<Record<string, string>>({});
   const [formError, setFormError] = useState<ContentError | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
 
   const presets = contentFixturePresets;
+  const palettes = contentFixturePalettes;
   const versionsDesc = useMemo(() => sortVersionsDesc(state.themeVersions), [state.themeVersions]);
   const themeEvents = useMemo(
     () => state.activity.filter((event) => event.entityType === "theme"),
@@ -276,8 +302,19 @@ function ContentThemeViewBody({ locale, scenario }: ContentThemeViewProps) {
 
   const selectPreset = (preset: ThemePreset) => {
     setSelectedPresetId(preset.presetId);
+    setSelectedPaletteId(null);
     setOverrides({ ...preset.tokens });
     setRawCss(preset.rawCss);
+    setTokenErrors({});
+    setFormError(null);
+    setSuccess(null);
+  };
+
+  const selectPalette = (palette: ThemePalette) => {
+    setSelectedPaletteId(palette.paletteId);
+    setSelectedPresetId(null);
+    setOverrides({ ...palette.tokens });
+    setRawCss("");
     setTokenErrors({});
     setFormError(null);
     setSuccess(null);
@@ -335,7 +372,8 @@ function ContentThemeViewBody({ locale, scenario }: ContentThemeViewProps) {
     const canonicalRawCss = cssFromOverrides(safeOverrides);
     const result = state.applyTheme(
       {
-        presetId: selectedPresetId || appliedPresetId,
+        presetId: selectedPresetId ?? undefined,
+        paletteId: selectedPaletteId ?? undefined,
         overrides: safeOverrides,
         rawCss: canonicalRawCss,
         version: state.themeSetting.version,
@@ -383,6 +421,37 @@ function ContentThemeViewBody({ locale, scenario }: ContentThemeViewProps) {
     return null;
   };
 
+  const handleRestoreDefault = (): ContentError | null => {
+    setFormError(null);
+    setSuccess(null);
+    if (!personaId) return { code: "forbidden", messageKey: "content.errors.forbidden" };
+    if (!defaultReasonCode || defaultReason.trim().length < 3) {
+      const err: ContentError = {
+        code: "invalid",
+        messageKey: "content.validation.reasonRequired",
+        fieldErrors: { reason: ["content.validation.reasonRequired"] },
+      };
+      setFormError(err);
+      return err;
+    }
+    const result = state.restoreThemeDefault(
+      {
+        version: state.themeSetting.version,
+        reasonCode: defaultReasonCode,
+        reason: defaultReason.trim(),
+      },
+      personaId,
+    );
+    if (!result.ok) {
+      setFormError(result.error);
+      return result.error;
+    }
+    setDefaultReason("");
+    setDefaultReasonCode("");
+    setSuccess(tr("content.state.successMessage"));
+    return null;
+  };
+
   const selectedPreset = presets.find((preset) => preset.presetId === selectedPresetId) ?? null;
   const previewOverrides = { ...appliedOverrides, ...overrides };
   const showEmptyHistory = scenario === "empty" || versionsDesc.length === 0;
@@ -411,6 +480,58 @@ function ContentThemeViewBody({ locale, scenario }: ContentThemeViewProps) {
         <ContentScenarioGate scenario={scenarioForGate} t={tr}>
           <div className="grid gap-6 xl:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
             <div className="space-y-6">
+              <ContentPanel
+                title={tr("content.theme.paletteTitle")}
+                description={tr("content.theme.paletteHelp")}
+              >
+                <div className="grid gap-4 sm:grid-cols-3">
+                  {palettes.map((palette) => {
+                    const selected = palette.paletteId === selectedPaletteId;
+                    const current = palette.paletteId === appliedPaletteId;
+                    return (
+                      <button
+                        key={palette.paletteId}
+                        type="button"
+                        onClick={() => selectPalette(palette)}
+                        className={`rounded-xl border p-3 text-left transition-colors ${
+                          selected ? "border-primary ring-2 ring-primary/20" : "hover:bg-muted/30"
+                        }`}
+                      >
+                        <div className="mb-3 flex gap-1.5">
+                          {["--primary", "--accent", "--background", "--foreground"].map((token) => (
+                            <span
+                              key={token}
+                              className="size-5 rounded-full border"
+                              style={{ background: palette.tokens[token as ThemeTokenName] ?? "transparent" }}
+                              aria-hidden="true"
+                            />
+                          ))}
+                        </div>
+                        <div className="flex flex-wrap gap-1">
+                          {selected ? (
+                            <span className="rounded-full bg-primary/10 px-2 py-0.5 text-micro font-medium text-primary">
+                              {tr("content.theme.selectedPreset")}
+                            </span>
+                          ) : null}
+                          {current ? (
+                            <span className="rounded-full bg-muted px-2 py-0.5 text-micro font-medium text-muted-foreground">
+                              {tr("content.theme.currentPreset")}
+                            </span>
+                          ) : null}
+                          {palette.isDefault ? (
+                            <span className="rounded-full bg-secondary px-2 py-0.5 text-micro font-medium text-secondary-foreground">
+                              {tr("content.theme.defaultBadge")}
+                            </span>
+                          ) : null}
+                        </div>
+                        <p className="mt-2 text-sm font-medium">{contentText(palette.label, locale)}</p>
+                        <p className="text-xs text-muted-foreground">{contentText(palette.description, locale)}</p>
+                      </button>
+                    );
+                  })}
+                </div>
+              </ContentPanel>
+
               <ContentPanel
                 title={tr("content.theme.presetTitle")}
                 description={tr("content.theme.selectedPreset")}
@@ -571,6 +692,33 @@ function ContentThemeViewBody({ locale, scenario }: ContentThemeViewProps) {
                     ))}
                   </ul>
                 )}
+              </ContentPanel>
+
+              <ContentPanel
+                title={tr("content.theme.restoreDefaultTitle")}
+                description={tr("content.theme.restoreDefaultNotice")}
+                actions={<ContentReadOnlyNote action="restore_theme_default" />}
+              >
+                <div className="space-y-4">
+                  <ContentReasonFields
+                    action="restore_theme_default"
+                    reasonCode={defaultReasonCode}
+                    reason={defaultReason}
+                    onReasonCodeChange={setDefaultReasonCode}
+                    onReasonChange={setDefaultReason}
+                    error={
+                      formError?.fieldErrors?.reason?.[0] && defaultReasonCode !== undefined
+                        ? tr(formError.fieldErrors.reason[0])
+                        : undefined
+                    }
+                    idPrefix="theme-restore-default"
+                  />
+                  <div className="flex flex-wrap items-center gap-2">
+                    <ContentActionButton action="restore_theme_default" onClick={handleRestoreDefault}>
+                      {tr("content.theme.restoreDefault")}
+                    </ContentActionButton>
+                  </div>
+                </div>
               </ContentPanel>
 
               <ContentPanel

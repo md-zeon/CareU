@@ -79,7 +79,8 @@ export type PreviewContentDraftInput = Pick<ContentDraftInput, "pageKey" | "loca
 export type PublishContentDraftInput = PreviewContentDraftInput;
 
 export type ApplyThemeInput = {
-  presetId: string;
+  presetId?: string;
+  paletteId?: string;
   overrides: ThemeTokenOverrides;
   rawCss: string;
   version: number;
@@ -90,6 +91,12 @@ export type ApplyThemeInput = {
 
 export type RestoreThemeInput = {
   versionId: string;
+  reasonCode: ContentReasonCode;
+  reason: string;
+};
+
+export type RestoreThemeDefaultInput = {
+  version: number;
   reasonCode: ContentReasonCode;
   reason: string;
 };
@@ -135,6 +142,7 @@ export type ContentActions = {
   publishContentDraft: (input: PublishContentDraftInput, activePersonaId: string) => ContentResult<ContentPage>;
   applyTheme: (input: ApplyThemeInput, activePersonaId: string) => ContentResult<ThemeSetting>;
   restoreThemeVersion: (input: RestoreThemeInput, activePersonaId: string) => ContentResult<ThemeSetting>;
+  restoreThemeDefault: (input: RestoreThemeDefaultInput, activePersonaId: string) => ContentResult<ThemeSetting>;
   saveTemplate: (input: SaveTemplateInput, activePersonaId: string) => ContentResult<NotificationTemplate>;
   activateTemplate: (input: ActivateTemplateInput, activePersonaId: string) => ContentResult<NotificationTemplate>;
   sendTestNotice: (input: SendNoticeInput, activePersonaId: string) => ContentResult<NotificationDelivery>;
