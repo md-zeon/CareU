@@ -31,19 +31,24 @@ export default function DrawerPanel({
   children,
 }: DrawerPanelProps) {
   return (
-    <Drawer open={open} onOpenChange={onOpenChange} swipeDirection="left">
+    <Drawer
+      open={open}
+      onOpenChange={onOpenChange}
+      swipeDirection="down"
+      showSwipeHandle
+    >
       <DrawerContent className="w-full rounded-none!">
         <DrawerHeader className="flex-row items-center justify-between gap-2 border-b pb-4">
           <DrawerTitle>{title}</DrawerTitle>
           <DrawerClose
             aria-label={closeLabel}
-            className="inline-flex size-9 items-center justify-center rounded-md transition-colors outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="inline-flex size-11 items-center justify-center rounded-md transition-colors outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
           >
             <XIcon aria-hidden="true" className="size-5" />
           </DrawerClose>
         </DrawerHeader>
 
-        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-6">
+        <div className="overlay-scroll min-h-0 flex-1 overflow-y-auto px-4 pb-6">
           {children}
         </div>
       </DrawerContent>

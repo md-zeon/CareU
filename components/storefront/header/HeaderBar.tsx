@@ -1,46 +1,49 @@
-import { Suspense } from "react";
-import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { StoreIcon } from "lucide-react";
-import AccountArea, { AccountAreaSkeleton } from "./AccountArea";
-import CartButton from "./CartButton";
+import { CommandPalette } from "@/components/navigation/CommandPalette";
+import AccountArea from "./AccountArea";
 import HeaderLogo from "./HeaderLogo";
+import HeaderNavLinks from "./HeaderNavLinks";
 import LocaleSwitcher from "./LocaleSwitcher";
+import MobileSearch from "./MobileSearch";
 import MobileNav from "./MobileNav";
 import MobileNavContent from "./MobileNavContent";
 import SearchBar from "./SearchBar";
-import TrackOrderLink from "./TrackOrderLink";
-import WishlistButton from "./WishlistButton";
-import type { MenuCategory } from "@/lib/catalog/menu.types";
 import type { Locale } from "@/lib/i18n/routing";
 
 type HeaderBarProps = {
   locale: Locale;
-  categories: MenuCategory[];
 };
 
 /**
  * Main header row (logo · search · actions).
  *
- * Desktop: single row with centered search.
- * Mobile: icon row + full-width search row underneath; hamburger, locale,
- * account and track-order live in the drawer (see MobileNavContent).
+ * Desktop: one centered search input; quick links are keyboard-only (Cmd/Ctrl+K).
+ * Mobile: compact icon row — search sits beside wishlist and opens a full-screen
+ * sheet; the rest of the destinations live in the drawer (see MobileNavContent).
  */
-export default async function HeaderBar({
-  locale,
-  categories,
-}: HeaderBarProps) {
+export default async function HeaderBar({ locale }: HeaderBarProps) {
   const t = await getTranslations("Header");
+  const searchLabels = {
+    placeholder: t("searchPlaceholder"),
+    label: t("searchLabel"),
+    suggestions: t("searchSuggestions"),
+    seeAllResults: t.raw("seeAllResults") as string,
+    noSuggestions: t("noSuggestions"),
+    typeToSearch: t("typeToSearch"),
+    open: t("mobileSearchOpen"),
+    close: t("mobileSearchClose"),
+    title: t("mobileSearchTitle"),
+  };
 
   return (
     <div className="border-b bg-background lg:border-b-0">
-      <div className="mx-auto flex h-16 max-w-360 items-center gap-2 px-4 sm:px-6 lg:px-8">
+      <div className="shell-height mx-auto flex max-w-360 items-center gap-2 px-4 sm:px-6 lg:px-8">
         <MobileNav
           menuLabel={t("menu")}
           closeLabel={t("closeMenu")}
           title={t("brand")}
         >
-          <MobileNavContent locale={locale} categories={categories} />
+          <MobileNavContent locale={locale} />
         </MobileNav>
 
         <HeaderLogo locale={locale} brand={t("brand")} />
@@ -58,39 +61,13 @@ export default async function HeaderBar({
             labels={{ en: t("localeEn"), bn: t("localeBn") }}
             className="hidden lg:flex"
           />
-          <Link
-            href={`/${locale}/shop`}
-            className="hidden lg:inline-flex items-center gap-1.5 rounded-md px-2.5 py-2 text-sm font-medium transition-colors outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
-          >
-            <StoreIcon aria-hidden="true" className="size-4" />
-            <span>{t("shop")}</span>
-          </Link>
-          <Link
-            href={`/${locale}/support`}
-            className="hidden xl:inline-flex items-center gap-1.5 rounded-md px-2.5 py-2 text-sm font-medium transition-colors outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
-          >
-            {t("help")}
-          </Link>
-          <Link
-            href={`/${locale}/seller`}
-            className="hidden xl:inline-flex items-center gap-1.5 rounded-md px-2.5 py-2 text-sm font-medium transition-colors outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
-          >
-            <span>{t("sellOnCareu")}</span>
-          </Link>
-          <TrackOrderLink locale={locale} className="hidden md:inline-flex" />
+          <CommandPalette showTrigger={false} />
+          <MobileSearch locale={locale} labels={searchLabels} />
+          <HeaderNavLinks locale={locale} />
           <div className="hidden sm:block">
-            <Suspense fallback={<AccountAreaSkeleton />}>
-              <AccountArea locale={locale} />
-            </Suspense>
+            <AccountArea locale={locale} />
           </div>
-          <WishlistButton href={`/${locale}/wishlist`} label={t("wishlist")} />
-          <CartButton href={`/${locale}/cart`} label={t("cart")} />
         </div>
-      </div>
-
-      {/* Mobile search row */}
-      <div className="px-4 pb-3 lg:hidden">
-        <SearchBar locale={locale} />
       </div>
     </div>
   );

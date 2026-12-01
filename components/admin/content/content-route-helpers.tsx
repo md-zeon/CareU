@@ -52,6 +52,7 @@ const AREA_KEYS: Record<ContentAreaId | "hub", string> = {
   theme: "content.area.theme",
   notifications: "content.area.notifications",
   analytics: "content.area.analytics",
+  navigation: "content.area.navigation",
 };
 
 async function contentMetadata(area: ContentAreaId | "hub", id?: string): Promise<Metadata> {

@@ -51,7 +51,7 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | 31 | Employee affiliate marketing | Future | planned |
 | 32 | Virtual tryout room with a dummy mannequin | Future | planned |
 | 33 | Shared design system and tokens refinement | Refinement foundation | in-progress |
-| 34 | Global navigation and shell refinement | Refinement foundation | planned |
+| 34 | Global navigation and shell refinement | Refinement foundation | done |
 | 35 | Shared states and interaction feedback refinement | Refinement foundation | planned |
 | 36 | Customer home and discovery refinement | Phase 4 · Customer experience | planned |
 | 37 | Customer browse, search, and collection refinement | Phase 4 · Customer experience | planned |
@@ -478,10 +478,18 @@ spec [0020](../specs/0020-shared-design-system-tokens/index.md) · code in `app/
 - [x] Review it (fresh model): `/check review shared design system and tokens refinement`
 - [ ] Document it: `/document shared design system and tokens refinement`
 
-### 34. Global navigation and shell refinement · needs a decision
+### 34. Global navigation and shell refinement · done
 Refine the announcement bar, header, mega menu, search entry, mobile drawer, footer, breadcrumbs, and the shells used by customer, seller, and admin areas, while preserving the persona switcher and its gates.
 **Done when:** navigation is consistent and keyboard reachable at all breakpoints, active items are marked, the switcher stays visible and honest, and the three areas share one visual language.
-- [ ] Design it (spec): `/architect global navigation and shell refinement`
+spec [0021](../specs/0021-global-navigation-shell-refinement/index.md) · verify [0021](../specs/0021-global-navigation-shell-refinement/verify.md) · code in `lib/navigation/`, `components/navigation/`, `lib/store/admin/navigation-store.ts`, `components/storefront/header/`, `components/storefront/StorefrontFooter.tsx`, `components/seller/SellerShell.tsx`, `components/admin/AdminShell.tsx`
+- [x] Design it (spec): `/architect global navigation and shell refinement`
+- [x] Build it: `/develop global navigation and shell refinement`
+  - [x] Milestone 1: add the registry baseline, presentation schemas, resolver, labels, and active-state tests, satisfies **AC-1**, **AC-2**, **AC-3**, **AC-10**, **AC-14**
+  - [x] Milestone 2: add the versioned navigation store, publish and reset flow, activity history, admin gate, mounted bridge, and config-store tests, satisfies **AC-3**, **AC-4**, **AC-5**
+  - [x] Milestone 3: generate the Dialog, compose the command palette with grouped results, keyboard and ARIA rules, shell level states, and palette tests, satisfies **AC-7**, **AC-8**, **AC-9**, **AC-14**
+  - [x] Milestone 4: refine the storefront shell, mega menu, mobile drawer, footer, skip link, sticky compact state, and shared breadcrumbs, satisfies **AC-6**, **AC-10**, **AC-11**, **AC-12**, **AC-13**, **AC-14**
+  - [x] Milestone 5: migrate seller and admin shells, add the Navigation editor, and complete the bilingual and accessibility pass, satisfies **AC-2**, **AC-3**, **AC-4**, **AC-5**, **AC-6**, **AC-12**, **AC-14**, **AC-15**, **AC-16**
+- [x] Verify it: `/check verify global navigation and shell refinement`
 
 ### 35. Shared states and interaction feedback refinement · needs a decision
 Standardize loading, empty, error, success, validation, and retry presentations, plus announcements and focus behavior, across all three areas.
@@ -626,6 +634,7 @@ Out of scope for the current roadmap pass, kept so the plan stays honest.
 - **Guest checkout**: buying without a customer account · needs a decision (confirmed not in launch policy; UI prototype follows sign in required checkout)
 - **Confirmed commerce policy values**: replace mock delivery charges and align payout and return rules once those policies are approved · from spec 0010
 - **Confirmed governance and reporting policy values**: confirm the pending commission, return, refund, delivery pricing, payout, and retention values before any analytics figure is treated as approved · from spec 0019
+- **Server backed authorized navigation configuration**: decide in feature 25 whether prototype navigation overrides should ever move to an authorized server store · from spec 0021
 - **Backorders and preorders**: selling items before stock is available · needs a decision
 
 ## References

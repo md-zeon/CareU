@@ -13,7 +13,7 @@ import {
 
 export { CONTENT_PERSONA_IDS };
 
-const allAreas: ContentAreaId[] = ["hub", "site", "theme", "notifications", "analytics"];
+const allAreas: ContentAreaId[] = ["hub", "site", "theme", "notifications", "analytics", "navigation"];
 const allActions: ContentActionId[] = [
   "save_content_draft",
   "preview_content_draft",

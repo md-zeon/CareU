@@ -122,6 +122,11 @@
   --tracking-label-value: 0.14em;
   --tracking-display-value: 0.18em;
   --shadow-overlay-value: 0 10px 15px -3px oklch(0 0 0 / 0.1), 0 4px 6px -4px oklch(0 0 0 / 0.1);
+  --shell-sticky-height: 4rem;
+  --shell-sticky-height-compact: 3.5rem;
+  --shell-scroll-padding: 5rem;
+  --shell-compact-threshold: 24px;
+  --shell-transition: 160ms;
 }
 
 .dark {
@@ -168,6 +173,11 @@
   --tracking-label-value: 0.14em;
   --tracking-display-value: 0.18em;
   --shadow-overlay-value: 0 10px 15px -3px oklch(0 0 0 / 0.4), 0 4px 6px -4px oklch(0 0 0 / 0.4);
+  --shell-sticky-height: 4rem;
+  --shell-sticky-height-compact: 3.5rem;
+  --shell-scroll-padding: 5rem;
+  --shell-compact-threshold: 24px;
+  --shell-transition: 160ms;
 }
 
 @layer base {
@@ -179,6 +189,77 @@
   }
   html {
     @apply font-sans;
+    scroll-padding-top: var(--shell-scroll-padding);
+  }
+}
+
+/* Shell chrome: all heights, offsets and motion come from the token baseline. */
+.shell-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  transition:
+    box-shadow var(--shell-transition) ease,
+    background-color var(--shell-transition) ease;
+}
+
+.shell-sticky[data-compact="true"] {
+  box-shadow: var(--shadow-overlay);
+}
+
+.shell-height {
+  height: var(--shell-sticky-height);
+  transition: height var(--shell-transition) ease;
+}
+
+.shell-sticky[data-compact="true"] .shell-height {
+  height: var(--shell-sticky-height-compact);
+}
+
+.skip-link {
+  position: fixed;
+  top: var(--spacing-sm, 0.5rem);
+  left: var(--spacing-sm, 0.5rem);
+  z-index: 100;
+  transform: translateY(-200%);
+  border-radius: var(--radius-md);
+  background: var(--background);
+  color: var(--foreground);
+  padding: var(--spacing-sm, 0.5rem) var(--spacing-md, 0.75rem);
+  font-size: var(--text-sm, 0.875rem);
+  font-weight: 600;
+  box-shadow: var(--shadow-overlay);
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+/* Breadcrumbs keep only the parent and current page on phone widths. */
+.breadcrumb-item[data-mobile-hidden="true"] {
+  display: none;
+}
+
+@media (min-width: 40rem) {
+  .breadcrumb-item[data-mobile-hidden="true"] {
+    display: inline-flex;
+  }
+}
+
+/* Shared scroll surface for dialogs, drawers and switcher panels. Prevents
+   scroll chaining to the page and keeps content clear of the home indicator. */
+.overlay-scroll {
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shell-sticky,
+  .shell-height {
+    transition: none;
   }
 }
 
@@ -215,6 +296,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .announcement-viewport {
+    height: auto;
+    overflow: visible;
+  }
+
   .announcement-track {
     animation: none !important;
   }

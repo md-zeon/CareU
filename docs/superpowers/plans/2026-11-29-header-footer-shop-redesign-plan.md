@@ -230,7 +230,7 @@ git commit -m "feat: add shop browse page"
 - Modify: `components/storefront/header/MobileNavContent.tsx`
 - Modify: `components/storefront/header/CategoryNav.tsx` (only if needed for Shop link/active styling)
 - Modify: `components/storefront/header/StorefrontHeader.tsx` (only if needed)
-- Modify: `components/storefront/header/TrackOrderLink.tsx` or small header components as needed for visual consistency
+- Modify: `components/storefront/header/HeaderNavLinks.tsx` (registry-driven public links superseded the standalone order-tracking link)
 - Modify: `lib/i18n/messages/en.json`
 - Modify: `lib/i18n/messages/bn.json`
 

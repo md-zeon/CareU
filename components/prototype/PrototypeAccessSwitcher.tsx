@@ -43,13 +43,17 @@ export function PrototypeAccessSwitcher() {
   const pathWithoutLocale = pathname.replace(new RegExp(`^/${locale}(?=/|$)`), "") || "/";
 
   return (
-    <div className="fixed bottom-4 right-4 z-50 flex max-w-[calc(100vw-2rem)] flex-col items-end gap-2 sm:bottom-6 sm:right-6">
+    <div className="fixed inset-x-0 bottom-0 z-50 flex max-w-full flex-col items-center gap-2 p-2 sm:inset-x-auto sm:right-6 sm:bottom-6 sm:items-end sm:p-0">
       {session.isPanelOpen ? (
         <section
           aria-label={t("title")}
-          className="max-h-[min(80vh,44rem)] w-[min(24rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-border bg-background/95 shadow-xl backdrop-blur supports-[backdrop-filter]:bg-background/90"
+          className="flex max-h-[min(70dvh,36rem)] w-full flex-col overflow-hidden rounded-t-2xl border border-b-0 border-border bg-background/95 shadow-xl backdrop-blur supports-[backdrop-filter]:bg-background/90 sm:w-[min(24rem,calc(100vw-2rem))] sm:rounded-2xl sm:border-b"
         >
-          <div className="flex items-start justify-between gap-3 border-b border-border px-4 py-3">
+          <div
+            aria-hidden="true"
+            className="mx-auto mt-2 h-1 w-10 shrink-0 rounded-full bg-muted-foreground/30 sm:hidden"
+          />
+          <div className="flex shrink-0 items-start justify-between gap-3 border-b border-border px-4 py-3">
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
                 <Badge variant="secondary" className="gap-1">
@@ -60,12 +64,18 @@ export function PrototypeAccessSwitcher() {
               </div>
               <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{t("description")}</p>
             </div>
-            <Button variant="ghost" size="icon-sm" onClick={closePanel} aria-label={t("close")}>
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              className="size-11!"
+              onClick={closePanel}
+              aria-label={`${t("badge")}: ${t("close")}`}
+            >
               <X className="size-4" aria-hidden="true" />
             </Button>
           </div>
 
-          <div className="space-y-4 overflow-y-auto px-4 py-3">
+          <div className="overlay-scroll min-h-0 flex-1 overflow-y-auto px-4 py-3">
             <div className="rounded-xl border border-border bg-muted/30 p-3">
               <p className="text-xs font-medium text-muted-foreground">{t("currentPersona")}</p>
               <div className="mt-1 flex items-start gap-2">
@@ -77,7 +87,7 @@ export function PrototypeAccessSwitcher() {
               </div>
             </div>
 
-            <div>
+            <div className="mt-4">
               <p className="mb-2 text-xs font-medium text-muted-foreground">{t("personas")}</p>
               <div className="grid gap-1.5">
                 {prototypePersonaOptions.map((persona) => {
@@ -106,7 +116,7 @@ export function PrototypeAccessSwitcher() {
               </div>
             </div>
 
-            <div>
+            <div className="mt-4">
               <button
                 type="button"
                 className="mb-2 flex w-full items-center justify-between rounded-md text-left text-xs font-medium text-muted-foreground focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
@@ -160,14 +170,16 @@ export function PrototypeAccessSwitcher() {
       <Button
         type="button"
         onClick={togglePanel}
-        className="rounded-full shadow-lg"
-        size="lg"
+        className="max-w-[calc(100vw-1rem)] gap-1.5 rounded-full px-3 shadow-lg"
+        size="sm"
         aria-expanded={session.isPanelOpen}
-        aria-label={session.isPanelOpen ? t("close") : t("open")}
+        aria-label={`${t("badge")}: ${session.isPanelOpen ? t("close") : t("open")}`}
       >
-        <FlaskConical className="size-4" aria-hidden="true" />
-        <span>{t("badge")}</span>
-        <span className="hidden text-xs font-normal opacity-90 sm:inline">{labelFor(locale, activePersona.label)}</span>
+        <FlaskConical className="size-4 shrink-0" aria-hidden="true" />
+        <span className="shrink-0">{t("badge")}</span>
+        <span className="max-w-20 truncate text-xs font-normal opacity-90 sm:max-w-32">
+          {labelFor(locale, activePersona.label)}
+        </span>
       </Button>
     </div>
   );

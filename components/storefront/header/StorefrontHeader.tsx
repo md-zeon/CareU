@@ -1,4 +1,5 @@
 import { locale as getRootLocale } from "next/root-params";
+import { CompactChrome } from "@/components/navigation/CompactChrome";
 import AnnouncementBar from "./AnnouncementBar";
 import CategoryNav from "./CategoryNav";
 import HeaderBar from "./HeaderBar";
@@ -25,10 +26,12 @@ export default async function StorefrontHeader() {
   return (
     <>
       <AnnouncementBar locale={locale} />
-      <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
-        <HeaderBar locale={locale} categories={categories} />
-        <CategoryNav locale={locale} categories={categories} />
-      </header>
+      <CompactChrome>
+        <header className="border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
+          <HeaderBar locale={locale} />
+          <CategoryNav locale={locale} categories={categories} />
+        </header>
+      </CompactChrome>
     </>
   );
 }

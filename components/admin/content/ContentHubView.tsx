@@ -30,6 +30,7 @@ const workAreas: Array<{ id: Exclude<ContentAreaId, "hub">; path: string }> = [
   { id: "theme", path: "/admin/content/theme" },
   { id: "notifications", path: "/admin/content/notifications" },
   { id: "analytics", path: "/admin/content/analytics" },
+  { id: "navigation", path: "/admin/content/navigation" },
 ];
 
 export function ContentHubView({

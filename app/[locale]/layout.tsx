@@ -23,6 +23,7 @@ import { SellerSupportDraftStoreProvider } from "@/lib/store/seller/support-draf
 import { PrototypeChrome } from "@/components/prototype/PrototypeChrome";
 import { PrototypeThemeInitScript } from "@/components/prototype/PrototypeThemeInitScript";
 import { PrototypeThemeScope } from "@/components/prototype/PrototypeThemeScope";
+import { NavigationConfigScope } from "@/components/navigation/NavigationConfigScope";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -66,6 +67,7 @@ export default async function LocaleLayout({ children }: LocaleLayoutProps) {
   }
 
   const messages = (await import(`@/lib/i18n/messages/${locale}.json`)).default as AbstractIntlMessages & {
+    Header?: AbstractIntlMessages;
     PrototypeAccess?: AbstractIntlMessages;
     Cart?: AbstractIntlMessages;
     Wishlist?: AbstractIntlMessages;
@@ -79,8 +81,10 @@ export default async function LocaleLayout({ children }: LocaleLayoutProps) {
     Support?: AbstractIntlMessages;
     Seller?: AbstractIntlMessages;
     Admin?: AbstractIntlMessages;
+    Navigation?: AbstractIntlMessages;
   };
   const clientMessages = {
+    Header: messages.Header ?? {},
     PrototypeAccess: messages.PrototypeAccess ?? {},
     Cart: messages.Cart ?? {},
     Wishlist: messages.Wishlist ?? {},
@@ -94,6 +98,7 @@ export default async function LocaleLayout({ children }: LocaleLayoutProps) {
     Support: messages.Support ?? {},
     Seller: messages.Seller ?? {},
     Admin: messages.Admin ?? {},
+    Navigation: messages.Navigation ?? {},
   };
 
   return (
@@ -119,8 +124,10 @@ export default async function LocaleLayout({ children }: LocaleLayoutProps) {
                             <CustomerReturnStoreProvider>
                               <SupportStoreProvider>
                                 <PrototypeThemeScope>
-                                  {children}
-                                  <PrototypeChrome />
+                                  <NavigationConfigScope>
+                                    {children}
+                                    <PrototypeChrome />
+                                  </NavigationConfigScope>
                                 </PrototypeThemeScope>
                               </SupportStoreProvider>
                             </CustomerReturnStoreProvider>

@@ -698,9 +698,13 @@ export function getShopBrowseResult(
   return { scenario, data: result };
 }
 
-export function getSearchSuggestions(query: string, limit = 8): SearchSuggestion[] {
+export function getSearchSuggestions(
+  query: string,
+  limit = 8,
+  minimumLength = 2,
+): SearchSuggestion[] {
   const q = query.trim();
-  if (q.length < 2) return [];
+  if (q.length < minimumLength) return [];
   const suggestions: SearchSuggestion[] = [];
 
   for (const product of resolveAllProductCards()) {

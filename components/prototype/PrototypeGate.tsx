@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { CardShell, CardContent, CardHeader, PageContainer } from "@/components/storefront/primitives";
 import { prototypePersonaOptions } from "@/lib/prototype/config";
-import { usePrototypeSession } from "@/lib/prototype/session";
+import { usePrototypeMounted, usePrototypeSession } from "@/lib/prototype/session";
 import type { PrototypeJourneyScope } from "@/lib/prototype/types";
 import { LockKeyhole } from "lucide-react";
 
@@ -32,11 +32,14 @@ export function PrototypeGate({
 }) {
   const locale = useLocale();
   const t = useTranslations("PrototypeAccess");
+  const mounted = usePrototypeMounted();
   const { activePersona, setActivePersona, openPanel } = usePrototypeSession();
 
-  const allowed = !requiresSignIn
-    ? true
-    : activePersona.kind !== "guest" && (!allowedScopes || allowedScopes.includes(activePersona.journeyScope));
+  const allowed = !mounted
+    ? !requiresSignIn
+    : !requiresSignIn
+      ? true
+      : activePersona.kind !== "guest" && (!allowedScopes || allowedScopes.includes(activePersona.journeyScope));
 
   if (allowed) return <>{children}</>;
 

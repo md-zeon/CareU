@@ -9,7 +9,7 @@
 
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 import type { Locale } from "@/lib/i18n/routing";
 import {
   CONTENT_PAGE_KEYS,
@@ -106,7 +106,11 @@ export function ContentPrototypePreview({
 }) {
   return (
     <ContentStoreProvider managePersona={false}>
-      <PreviewSurface locale={locale}>{children}</PreviewSurface>
+      <Suspense
+        fallback={<div className="flex min-h-dvh flex-col">{children}</div>}
+      >
+        <PreviewSurface locale={locale}>{children}</PreviewSurface>
+      </Suspense>
     </ContentStoreProvider>
   );
 }

@@ -2,7 +2,7 @@
 
 import type { LocalizedText } from "../../../mock/types.ts";
 
-export const CONTENT_AREAS = ["hub", "site", "theme", "notifications", "analytics"] as const;
+export const CONTENT_AREAS = ["hub", "site", "theme", "notifications", "analytics", "navigation"] as const;
 export type ContentAreaId = (typeof CONTENT_AREAS)[number];
 
 export const CONTENT_ACTIONS = [

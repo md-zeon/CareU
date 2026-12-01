@@ -213,7 +213,7 @@ describe("Content contracts and scenario helpers", () => {
   });
 
   test("stable routes, page keys, periods and reason codes stay fixed", () => {
-    assert.deepEqual([...CONTENT_AREAS], ["hub", "site", "theme", "notifications", "analytics"]);
+    assert.deepEqual([...CONTENT_AREAS], ["hub", "site", "theme", "notifications", "analytics", "navigation"]);
     assert.deepEqual([...ANALYTICS_PERIODS], ["last_7_days", "last_30_days", "last_90_days"]);
     assert.equal(CONTENT_PAGE_KEYS.includes("home"), true);
     assert.equal(CONTENT_PAGE_KEYS.includes("cash-on-delivery"), true);

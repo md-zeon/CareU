@@ -1,12 +1,8 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
+import { withLocale } from "@/lib/i18n/url";
+import { navigationRegistry } from "@/lib/navigation/registry.ts";
 import type { Locale } from "@/lib/i18n/routing";
-
-/** Fallback shown only if the translation file has no announcement items. */
-const FALLBACK_ITEMS: AnnouncementItem[] = [
-  { text: "Free delivery on orders over ৳999" },
-  { text: "Cash on delivery available nationwide" },
-];
 
 /** Seconds each message stays on screen. */
 const SECONDS_PER_MESSAGE = 5;
@@ -50,10 +46,19 @@ function parseItems(raw: unknown): AnnouncementItem[] {
   });
 }
 
-/** Locale-aware href for internal paths; external URLs pass through. */
-function resolveHref(href: string, locale: Locale): string {
-  if (/^https?:\/\//.test(href)) return href;
-  return `/${locale}${href.startsWith("/") ? href : `/${href}`}`;
+/**
+ * Announcement copy stays in the message catalog, but every linked destination
+ * must be an allowed announcement entry in the registry. Unknown targets become
+ * plain text instead of anonymous links.
+ */
+function resolveRegistryHref(href: string, locale: Locale): string | null {
+  const entry = navigationRegistry.find(
+    (candidate) =>
+      candidate.area === "storefront" &&
+      candidate.surfaces.includes("announcement") &&
+      candidate.href === href,
+  );
+  return entry ? withLocale(locale, entry.href) : null;
 }
 
 /**
@@ -76,8 +81,7 @@ export default async function AnnouncementBar({
 }: AnnouncementBarProps) {
   const t = await getTranslations("Announcement");
 
-  const messages = parseItems(t.raw("items"));
-  const items = messages.length > 0 ? messages : FALLBACK_ITEMS;
+  const items = parseItems(t.raw("items"));
   const rotating = items.length > 1;
 
   return (
@@ -104,19 +108,17 @@ export default async function AnnouncementBar({
                   {item.text}
                 </span>
               );
+              const href = item.href ? resolveRegistryHref(item.href, locale) : null;
 
               return (
                 <p
                   key={`${index}-${item.text}`}
                   className="flex h-10 shrink-0 items-center justify-center px-1 text-center text-xs leading-snug transition-colors hover:bg-muted-foreground/5 sm:text-sm"
                 >
-                  {item.href ? (
+                  {href ? (
                     <Link
-                      href={resolveHref(item.href, locale)}
+                      href={href}
                       className="max-w-full rounded-sm outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
-                      {...(/^https?:\/\//.test(item.href)
-                        ? { target: "_blank", rel: "noopener noreferrer" }
-                        : {})}
                     >
                       {inner}
                     </Link>

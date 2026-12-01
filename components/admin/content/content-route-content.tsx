@@ -1,8 +1,10 @@
-import { getLocale } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import type { Locale } from "@/lib/i18n/routing";
 import type { ContentScenario } from "@/lib/mock/platform-admin/content";
+import { navigationRegistry } from "@/lib/navigation/registry";
 import { ContentAnalyticsView } from "./ContentAnalyticsView";
 import { ContentHubView } from "./ContentHubView";
+import { ContentNavigationView } from "./ContentNavigationView";
 import { ContentNotificationsView } from "./ContentNotificationsView";
 import { ContentSiteView } from "./ContentSiteView";
 import { ContentTemplateDetailView } from "./ContentTemplateDetailView";
@@ -25,6 +27,19 @@ async function routeData(searchParams: Promise<ContentSearchParams>) {
     locale: (await getLocale()) as Locale,
     query: parseContentRouteQuery(await searchParams),
   };
+}
+
+async function navigationDefaultLabels() {
+  const en = await getTranslations({ locale: "en" });
+  const bn = await getTranslations({ locale: "bn" });
+  const labels: Record<string, { en: string; bn: string }> = {};
+  for (const entry of navigationRegistry) {
+    labels[entry.routeId] = {
+      en: en(entry.defaultLabelKey as never),
+      bn: bn(entry.defaultLabelKey as never),
+    };
+  }
+  return labels;
 }
 
 export async function ContentHubRouteContent({ searchParams }: RouteProps) {
@@ -75,6 +90,18 @@ export async function ContentAnalyticsRouteContent({ searchParams }: RouteProps)
       periodKey={query.periodKey}
       view={query.view}
       invalidView={query.invalidView}
+    />
+  );
+}
+
+export async function ContentNavigationRouteContent({ searchParams }: RouteProps) {
+  const { locale, query } = await routeData(searchParams);
+  const defaultLabels = await navigationDefaultLabels();
+  return (
+    <ContentNavigationView
+      locale={locale}
+      scenario={query.scenario}
+      defaultLabels={defaultLabels}
     />
   );
 }

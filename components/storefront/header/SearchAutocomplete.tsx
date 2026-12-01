@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { SearchIcon } from "lucide-react";
@@ -11,7 +11,7 @@ import type { Locale } from "@/lib/i18n/routing";
 import { getSearchSuggestions } from "@/lib/mock/browse";
 import { pickText, withLocale } from "@/components/storefront/home/home-utils";
 
-type Labels = {
+export type SearchAutocompleteLabels = {
   placeholder: string;
   label: string;
   suggestions: string;
@@ -20,11 +20,27 @@ type Labels = {
   typeToSearch: string;
 };
 
-export function SearchAutocomplete({ locale, labels }: { locale: Locale; labels: Labels }) {
+export type SearchAutocompleteProps = {
+  locale: Locale;
+  labels: SearchAutocompleteLabels;
+  /** Keeps desktop and mobile-sheet instances from sharing DOM ids. */
+  idPrefix?: string;
+};
+
+export function SearchAutocomplete({
+  locale,
+  labels,
+  idPrefix,
+}: SearchAutocompleteProps) {
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
   const rootRef = useRef<HTMLDivElement | null>(null);
+  const generatedId = useId().replace(/:/g, "");
+  const prefix = idPrefix ?? `header-search-${generatedId}`;
+  const listId = `${prefix}-suggestions`;
+  const optionId = (index: number) => `${prefix}-option-${index}`;
+  const seeAllId = `${prefix}-see-all`;
 
   const suggestions = useMemo(() => (query.trim().length >= 2 ? getSearchSuggestions(query, 8) : []), [query]);
   const showPanel = open && query.trim().length >= 2;
@@ -38,6 +54,8 @@ export function SearchAutocomplete({ locale, labels }: { locale: Locale; labels:
   }, []);
 
   const seeAllHref = withLocale(locale, `/search?q=${encodeURIComponent(query.trim())}`);
+  const activeDescendant =
+    active < 0 ? undefined : active < suggestions.length ? optionId(active) : seeAllId;
 
   return (
     <div ref={rootRef} className="relative w-full">
@@ -79,9 +97,13 @@ export function SearchAutocomplete({ locale, labels }: { locale: Locale; labels:
             autoComplete="off"
             placeholder={labels.placeholder}
             aria-label={labels.label}
+            role="combobox"
+            aria-autocomplete="list"
+            aria-haspopup="listbox"
             aria-expanded={showPanel}
-            aria-controls="header-search-suggestions"
-            className="h-11 rounded-full border-transparent bg-muted pl-10 pr-28 focus-visible:border-ring focus-visible:bg-background"
+            aria-controls={listId}
+            aria-activedescendant={activeDescendant}
+            className="h-11 rounded-full border-transparent bg-muted pl-10 pr-28 focus-visible:border-ring focus-visible:bg-background focus-visible:ring-3 focus-visible:ring-ring/50"
           />
           <Button type="submit" size="sm" className="absolute right-1.5 top-1/2 h-8 -translate-y-1/2 rounded-full px-4">
             {labels.label}
@@ -91,7 +113,7 @@ export function SearchAutocomplete({ locale, labels }: { locale: Locale; labels:
 
       {showPanel ? (
         <div
-          id="header-search-suggestions"
+          id={listId}
           role="listbox"
           aria-label={labels.suggestions}
           className="absolute left-0 right-0 top-[calc(100%+0.5rem)] z-50 overflow-hidden rounded-2xl border bg-popover shadow-lg"
@@ -101,12 +123,15 @@ export function SearchAutocomplete({ locale, labels }: { locale: Locale; labels:
           ) : (
             <ul className="max-h-96 overflow-auto py-2">
               {suggestions.map((s, idx) => (
-                <li key={`${s.kind}-${s.id}`} role="option" aria-selected={idx === active}>
+                <li key={`${s.kind}-${s.id}`} role="none">
                   <Link
+                    id={optionId(idx)}
+                    role="option"
+                    aria-selected={idx === active}
                     href={withLocale(locale, s.href)}
                     className={cn(
-                      "flex items-center gap-3 px-4 py-2.5 hover:bg-muted focus-visible:bg-muted focus-visible:outline-none",
-                      idx === active && "bg-muted",
+                      "flex items-center gap-3 px-4 py-2.5 outline-none hover:bg-muted focus-visible:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50",
+                      idx === active && "bg-accent text-accent-foreground",
                     )}
                     onClick={() => setOpen(false)}
                   >
@@ -132,10 +157,13 @@ export function SearchAutocomplete({ locale, labels }: { locale: Locale; labels:
           )}
           <div className="border-t p-2">
             <Link
+              id={seeAllId}
+              role="option"
+              aria-selected={active === suggestions.length}
               href={seeAllHref}
               className={cn(
-                "flex items-center justify-center rounded-lg px-3 py-2 text-sm font-medium hover:bg-muted focus-visible:bg-muted focus-visible:outline-none",
-                active === suggestions.length && "bg-muted",
+                "flex items-center justify-center rounded-lg px-3 py-2 text-sm font-medium outline-none hover:bg-muted focus-visible:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50",
+                active === suggestions.length && "bg-accent text-accent-foreground",
               )}
               onClick={() => setOpen(false)}
             >

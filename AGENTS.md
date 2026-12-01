@@ -580,6 +580,7 @@ Use these as inspiration to compare against when planning or designing features.
 
 - [lib/authz/AGENTS.md](lib/authz/AGENTS.md): roles, permissions, actor resolution, guards, audited authz actions, and rate limiting (spec 0002)
 - [lib/money/AGENTS.md](lib/money/AGENTS.md): integer-poisha money primitives, basis-point rounding, largest-remainder allocation, and discount pipeline
+- [lib/navigation/AGENTS.md](lib/navigation/AGENTS.md): navigation registry, resolver, browser config bridge, shell boundaries, palette, breadcrumbs, and editor contracts (spec 0021)
 - [tests/AGENTS.md](tests/AGENTS.md): test runner setup, seven acceptance gates (T1–T7), and rules for when a gate must pass before a milestone is done
 
 ## Build approach
